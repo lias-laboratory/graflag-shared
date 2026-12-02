@@ -7,7 +7,7 @@
   },
   "gpu": true,
   "build": false,
-  "label": "scaling"
+  "label": "scaling-s1"
  },
  {
   "method": "bond_anomalous",
@@ -17,7 +17,7 @@
   },
   "gpu": true,
   "build": false,
-  "label": "scaling"
+  "label": "scaling-s2"
  },
  {
   "method": "bond_anomalous",
@@ -27,7 +27,7 @@
   },
   "gpu": true,
   "build": false,
-  "label": "scaling"
+  "label": "scaling-s3"
  },
  {
   "method": "bond_anomalous",
@@ -37,7 +37,7 @@
   },
   "gpu": true,
   "build": false,
-  "label": "scaling"
+  "label": "scaling-s4"
  },
  {
   "method": "bond_anomalous",
@@ -47,7 +47,7 @@
   },
   "gpu": true,
   "build": false,
-  "label": "scaling"
+  "label": "scaling-s5"
  },
  {
   "method": "bond_anomalous",
@@ -57,6 +57,6 @@
   },
   "gpu": true,
   "build": false,
-  "label": "scaling"
+  "label": "scaling-s6"
  }
 ]

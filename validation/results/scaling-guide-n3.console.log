@@ -1,0 +1,13 @@
+[INFO] 14:24:38 worker 0: bond_guide on bond_inj_cora
+[INFO] 14:24:40 worker 1: bond_guide on bond_inj_cora
+[INFO] 14:24:42 worker 2: bond_guide on bond_inj_cora
+[INFO] 14:24:44 worker 3: bond_guide on bond_inj_cora
+[INFO] 14:24:46 worker 4: bond_guide on bond_inj_cora
+[INFO] 14:24:48 worker 5: bond_guide on bond_inj_cora
+[INFO] 14:33:06 done exp__bond_guide__bond_inj_cora__20261202_142438: status=completed run_ok=True verify_failed=0 
+[INFO] 14:33:33 done exp__bond_guide__bond_inj_cora__20261202_142442: status=completed run_ok=True verify_failed=0 
+[INFO] 14:33:36 done exp__bond_guide__bond_inj_cora__20261202_142440: status=completed run_ok=True verify_failed=0 
+[INFO] 14:41:03 done exp__bond_guide__bond_inj_cora__20261202_142448: status=completed run_ok=True verify_failed=0 
+[INFO] 14:41:27 done exp__bond_guide__bond_inj_cora__20261202_142444: status=completed run_ok=True verify_failed=0 
+[INFO] 14:41:58 done exp__bond_guide__bond_inj_cora__20261202_142446: status=completed run_ok=True verify_failed=0 
+[OK] campaign finished

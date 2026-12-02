@@ -1,0 +1,8553 @@
+[
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "build": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "build": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 0
+  },
+  "gpu": false,
+  "build": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_100",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_500",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_1000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_5000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_10000",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_time",
+  "label": "phase-a-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "huge_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "huge_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "huge_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "huge_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "huge_gad",
+  "dataset": "bond_reddit",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "normal",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "relational",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "phase-a",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false
+ }
+]

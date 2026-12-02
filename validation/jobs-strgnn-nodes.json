@@ -1,0 +1,9 @@
+[
+ {
+  "method": "strgnn",
+  "dataset": "uci_snapshot",
+  "from_config": "cfg/strgnn.json",
+  "repeat": 6,
+  "label": "strgnn-nodes"
+ }
+]

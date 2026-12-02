@@ -1,0 +1,3009 @@
+[
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_100",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_500",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_1000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_5000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_10000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_gen_time",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_100",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_500",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_1000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_5000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_10000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_gen_time",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_disney",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_enron",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_reddit",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_weibo",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_100",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_500",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_1000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_5000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_10000",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_gen_time",
+  "label": "a2-alone-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "normal",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "relational",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "a2-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_enron",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-alone",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_enron",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_reddit",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_weibo",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_gen_10000",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_flickr",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_amazon",
+  "label": "a2-oom-cpu",
+  "params": {
+   "GPU": -1,
+   "SEED": 4
+  },
+  "gpu": true
+ }
+]

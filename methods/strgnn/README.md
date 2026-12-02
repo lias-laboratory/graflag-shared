@@ -85,6 +85,7 @@ Same configuration, same seed, `uci_snapshot`, three-node GPU cluster, 2026-11-1
 | Runs | Device | Scores | AUC-ROC |
 |---|---|---|---|
 | 4 (the original and three `run --from-config` replays) | GPU | differ by up to 0.415 | 0.9027, 0.9077, 0.9060, 0.9034 |
+| 6 more replays, 2026-12-02, each with its node (`validation/results/strgnn-nodes*`) | GPU | differ by up to 0.50 from the original | node-2: 0.9064, 0.9073, 0.8963; node-3: 0.9003, 0.9034; node-1: 0.9088 |
 | 2 (`exp__strgnn__uci_snapshot__20261117_141244`, `..._151728`) | CPU | **bit-identical**, all 777 | 0.9109, 0.9109 |
 
 So STRGNN's own randomness is fully seeded: on a CPU two runs produce the
@@ -93,7 +94,9 @@ on node-2, one of the two nodes whose pinned-memory copies are corrupted
 (`validation/platform/README.md`), but STRGNN never pins host memory, so that
 fault is not it. The likely cause is GPU kernels whose floating-point
 summation order is not fixed, amplified by training; which kernel has not been
-isolated. In practice a
-STRGNN number from a GPU run is one draw from a band about 0.005 wide (mean
-0.905, standard deviation 0.002 over these four), and the CPU is the way to
-get an exactly repeatable one. The CPU runs need the patch above.
+isolated. The six replays of 2026-12-02 rule out the node as the cause: runs
+on the same node differ as much as runs on different nodes. In practice a
+STRGNN number from a GPU run is one draw from a band about 0.013 wide (0.8963
+to 0.9088; mean 0.904, standard deviation 0.004 over all ten GPU runs, whose
+scores differ pairwise by up to 0.62), and the CPU is the way to get an
+exactly repeatable one. The CPU runs need the patch above.

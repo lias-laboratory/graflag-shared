@@ -1,0 +1,223 @@
+{
+ "strgnn": {
+  "original": {
+   "experiment": "exp__strgnn__uci_snapshot__20261117_113639",
+   "node": null,
+   "auc_roc": 0.9027,
+   "exec_time_ms": 431615.54,
+   "n_scores": 777
+  },
+  "replays": [
+   {
+    "experiment": "exp__strgnn__uci_snapshot__20261202_124025",
+    "node": null,
+    "status": "completed",
+    "verify": {
+     "failed": 0,
+     "findings": [
+      {
+       "level": "OK",
+       "message": "result_type EDGE_STREAM_ANOMALY_SCORES"
+      },
+      {
+       "level": "OK",
+       "message": "777 scored samples, 37 positive (4.76%)"
+      },
+      {
+       "level": "OK",
+       "message": "scored_split 'test' over 777 samples"
+      },
+      {
+       "level": "OK",
+       "message": "evaluator AUC 0.9064 matches the method's training_info.final_auc"
+      }
+     ],
+     "passed": 4,
+     "warned": 0
+    },
+    "n_scores": 777,
+    "same_length": true,
+    "max_abs_diff": 0.3801768124103546,
+    "identical": false,
+    "auc_roc": 0.9064,
+    "exec_time_ms": 433822.83
+   },
+   {
+    "experiment": "exp__strgnn__uci_snapshot__20261202_124829",
+    "node": null,
+    "status": "completed",
+    "verify": {
+     "failed": 0,
+     "findings": [
+      {
+       "level": "OK",
+       "message": "result_type EDGE_STREAM_ANOMALY_SCORES"
+      },
+      {
+       "level": "OK",
+       "message": "777 scored samples, 37 positive (4.76%)"
+      },
+      {
+       "level": "OK",
+       "message": "scored_split 'test' over 777 samples"
+      },
+      {
+       "level": "OK",
+       "message": "evaluator AUC 0.9073 matches the method's training_info.final_auc"
+      }
+     ],
+     "passed": 4,
+     "warned": 0
+    },
+    "n_scores": 777,
+    "same_length": true,
+    "max_abs_diff": 0.49566948413848877,
+    "identical": false,
+    "auc_roc": 0.9073,
+    "exec_time_ms": 432652.5
+   },
+   {
+    "experiment": "exp__strgnn__uci_snapshot__20261202_124833",
+    "node": null,
+    "status": "completed",
+    "verify": {
+     "failed": 0,
+     "findings": [
+      {
+       "level": "OK",
+       "message": "result_type EDGE_STREAM_ANOMALY_SCORES"
+      },
+      {
+       "level": "OK",
+       "message": "777 scored samples, 37 positive (4.76%)"
+      },
+      {
+       "level": "OK",
+       "message": "scored_split 'test' over 777 samples"
+      },
+      {
+       "level": "OK",
+       "message": "evaluator AUC 0.9003 matches the method's training_info.final_auc"
+      }
+     ],
+     "passed": 4,
+     "warned": 0
+    },
+    "n_scores": 777,
+    "same_length": true,
+    "max_abs_diff": 0.3296408951282501,
+    "identical": false,
+    "auc_roc": 0.9003,
+    "exec_time_ms": 457301.24
+   },
+   {
+    "experiment": "exp__strgnn__uci_snapshot__20261202_124857",
+    "node": null,
+    "status": "completed",
+    "verify": {
+     "failed": 0,
+     "findings": [
+      {
+       "level": "OK",
+       "message": "result_type EDGE_STREAM_ANOMALY_SCORES"
+      },
+      {
+       "level": "OK",
+       "message": "777 scored samples, 37 positive (4.76%)"
+      },
+      {
+       "level": "OK",
+       "message": "scored_split 'test' over 777 samples"
+      },
+      {
+       "level": "OK",
+       "message": "evaluator AUC 0.9088 matches the method's training_info.final_auc"
+      }
+     ],
+     "passed": 4,
+     "warned": 0
+    },
+    "n_scores": 777,
+    "same_length": true,
+    "max_abs_diff": 0.30665862560272217,
+    "identical": false,
+    "auc_roc": 0.9088,
+    "exec_time_ms": 457407.68
+   },
+   {
+    "experiment": "exp__strgnn__uci_snapshot__20261202_125622",
+    "node": null,
+    "status": "completed",
+    "verify": {
+     "failed": 0,
+     "findings": [
+      {
+       "level": "OK",
+       "message": "result_type EDGE_STREAM_ANOMALY_SCORES"
+      },
+      {
+       "level": "OK",
+       "message": "777 scored samples, 37 positive (4.76%)"
+      },
+      {
+       "level": "OK",
+       "message": "scored_split 'test' over 777 samples"
+      },
+      {
+       "level": "OK",
+       "message": "evaluator AUC 0.8963 matches the method's training_info.final_auc"
+      }
+     ],
+     "passed": 4,
+     "warned": 0
+    },
+    "n_scores": 777,
+    "same_length": true,
+    "max_abs_diff": 0.44838863611221313,
+    "identical": false,
+    "auc_roc": 0.8963,
+    "exec_time_ms": 425106.52
+   },
+   {
+    "experiment": "exp__strgnn__uci_snapshot__20261202_125651",
+    "node": null,
+    "status": "completed",
+    "verify": {
+     "failed": 0,
+     "findings": [
+      {
+       "level": "OK",
+       "message": "result_type EDGE_STREAM_ANOMALY_SCORES"
+      },
+      {
+       "level": "OK",
+       "message": "777 scored samples, 37 positive (4.76%)"
+      },
+      {
+       "level": "OK",
+       "message": "scored_split 'test' over 777 samples"
+      },
+      {
+       "level": "OK",
+       "message": "evaluator AUC 0.9034 matches the method's training_info.final_auc"
+      }
+     ],
+     "passed": 4,
+     "warned": 0
+    },
+    "n_scores": 777,
+    "same_length": true,
+    "max_abs_diff": 0.32809725403785706,
+    "identical": false,
+    "auc_roc": 0.9034,
+    "exec_time_ms": 435898.49
+   }
+  ],
+  "auc_range": [
+   0.8963,
+   0.9088
+  ],
+  "all_identical": false,
+  "nodes": []
+ }
+}

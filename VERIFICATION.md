@@ -443,10 +443,11 @@ of the same configuration and seed:
 |---|---|---|
 | The 17 PyGOD detectors | the detector class itself (`validation/reference/pygod_direct.py`), `bond_inj_cora`, seed 42 | 16 bit-identical over all 2,708 nodes. DMGD within 1.6e-6, and two direct DMGD runs differ from each other by 2.1e-6 |
 | MIDAS | upstream's `Demo.cpp` at the pinned commit (`validation/reference/midas_upstream.sh`) | identical, as upstream prints them, for all 4,554,344 edges; ROC-AUC 0.9844 on both sides |
+| AnoGraph | upstream's `demo.sh` path at the pinned commit (`process_data.py ISCX 60 100`, `./main anograph ISCX 60 100 2 32`), on the ISCX file upstream ships, byte-identical to `anograph_iscx` | the same 2,751 window scores in the same order, max difference 0; AUC-ROC 0.9480 on both sides (`methods/anograph/README.md`) |
 | TADDY | upstream's `0_prepare_data.py` and `1_train.py --seed 1`, unmodified (`validation/reference/taddy_upstream.sh`) | the 20 test AUCs upstream prints, one every 10 epochs, equal the GraFlag run's `validation.csv` to the four digits printed; 0.8387 at the end |
 
-The records are `validation/results/reference/`. The other 14 methods were not
-compared this way. For those, `graflag verify` checks that the published scores
+The records are `validation/results/reference/` (AnoGraph's is in its README).
+The other 13 methods were not compared this way. For those, `graflag verify` checks that the published scores
 reproduce the AUC the method computed for itself, where it computes one. That
 shows GraFlag publishes what the method measured. It does not show the method
 is upstream's.
@@ -474,30 +475,41 @@ Same configuration and seed, replayed with `graflag run --from-config`
 | StrGNN | CPU | 2 | bit-identical | 0.9109 |
 | TADDY | GPU | 4 | bit-identical | 0.8388 |
 | DOMINANT | GPU | 4 | within 8.6e-6 | 0.7673 |
-| StrGNN | GPU | 4 | differ by up to 0.415 | 0.9027 to 0.9077 |
+| StrGNN | GPU | 10 (6 recorded with their node: 3 on node-2, 2 on node-3, 1 on node-1) | differ by up to 0.62 | 0.8963 to 0.9088 |
 | DiffGAD | GPU | 2 | differ by up to 0.047 | 0.6743 |
 
-Each method's own randomness is fully seeded through GraFlag. What is left is
-GPU floating point, and for StrGNN training amplifies it: a StrGNN number from
-a GPU is one draw from a band about 0.005 wide
-(`methods/strgnn/README.md`).
+The randomness of these six methods is seeded through GraFlag. What is left
+is GPU floating point, and for StrGNN training amplifies it: runs on the same
+node differ as much as runs on different nodes, and a StrGNN number from a GPU
+is one draw from a band about 0.013 wide (`methods/strgnn/README.md`;
+`validation/results/strgnn-nodes-summary.json`).
 
 ### More nodes
 
-Six GPU jobs, `bond_anomalous` on `bond_inj_cora` with seeds 1 to 6, each
-reserving its node's one GPU, so a node runs one job at a time and the swarm
-queues the rest. Workers were drained to shrink the cluster
-(`validation/scaling.sh`; `validation/results/scaling-summary.jsonl`):
+Six GPU jobs on `bond_inj_cora` with seeds 1 to 6, each reserving its node's
+one GPU, so a node runs one job at a time and the swarm queues the rest.
+Workers were drained to shrink the cluster (`validation/scaling.sh`). It was
+measured with two methods, one whose jobs are short and one whose jobs are not:
 
-| Active nodes | Makespan (s) | Speed-up |
-|---|---|---|
-| 1 | 135.5 | 1.00 |
-| 2 | 84.6 | 1.60 |
-| 3 | 73.3 | 1.85 |
+| Active nodes | `bond_anomalous`, makespan (s) | Speed-up | `bond_guide`, makespan (s) | Speed-up |
+|---|---|---|---|---|
+| 1 | 135.5 | 1.00 | 3003.4 | 1.00 |
+| 2 | 84.6 | 1.60 | 1527.7 | 1.97 |
+| 3 | 73.3 | 1.85 | 1040.1 | 2.89 |
 
-The jobs are short, about 13.5 s of method time each, so the fixed cost of
-each service is a large part of the makespan. That is why three nodes give
-1.85 times, not three.
+`bond_anomalous` (2026-11-18, `validation/results/scaling-summary.jsonl`) runs
+for about 13.5 s of method time per job, and starting a service costs about
+10 s, so the fixed cost is a large part of the makespan: that is why three
+nodes give 1.85 times, not three. `bond_guide` (2026-12-02,
+`validation/jobs-scaling-guide.json`, `validation/results/scaling-guide*.jsonl`)
+runs for 465 to 511 s per job, and the same fixed cost all but disappears:
+three nodes give 2.89 times. All 18 `bond_guide` runs completed and passed
+`graflag verify`.
+
+`campaign.py` holds back the other seeds of a (method, dataset, label,
+parameters) group until its first seed has finished, so a scaling job list
+gives every job its own label; with one shared label the first job would run
+alone and the measurement would understate what more nodes buy.
 
 ### A fault in the platform, not in GraFlag
 
