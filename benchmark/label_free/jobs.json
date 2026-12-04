@@ -1,0 +1,253 @@
+[
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 0
+  },
+  "build": true
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_weibo",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_reddit",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_enron",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_books",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "label-free",
+  "gpu": true,
+  "params": {
+   "SELECT": "mean_over_timesteps",
+   "SEED": 4
+  }
+ }
+]

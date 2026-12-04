@@ -50,6 +50,9 @@ def main():
 
     scores, truth = evaluate_on_the_test_split(...)
     writer.save_scores("EDGE_STREAM_ANOMALY_SCORES", scores, ground_truth=truth)
+    # A score of -1 or -2 is a score. Only a method that writes those values
+    # to mean "could not score" (-1) or "absent at this step" (-2) passes
+    # markers=[-1] / [-2] / [-1, -2], and then only those entries are dropped.
     writer.add_metadata(method_name="yourmethod", summary={
         "dataset_info": {"scored_split": "test", "scored_samples": len(scores)},
         "training_info": {"test_auc": float(auc)},

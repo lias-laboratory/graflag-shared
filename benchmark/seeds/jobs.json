@@ -1,0 +1,503 @@
+[
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 0
+  },
+  "gpu": true,
+  "build": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "build": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "seeds-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anograph",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anographk",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_iscx",
+  "label": "seeds",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "f_fade",
+  "dataset": "anograph_darpa",
+  "label": "seeds",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true
+ }
+]

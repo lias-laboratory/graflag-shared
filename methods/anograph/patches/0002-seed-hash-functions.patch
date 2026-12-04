@@ -1,0 +1,37 @@
+AnoGraph's hash functions are drawn with rand() (hcms.cpp:19-20, 33-34), and
+upstream never calls srand. Every run therefore drew the same hash functions,
+whatever seed GraFlag was given: Phase A's 40 AnoGraph runs (4 algorithms, 2
+datasets, 5 seeds) were 8 runs repeated, and a benchmark reporting a spread
+over seeds would have reported none.
+
+This seeds rand() from ANOGRAPH_SEED when it is set, and only then. Unset, the
+binary behaves exactly as upstream's: a rand() never seeded produces the
+sequence srand(1) produces (C standard, 7.22.2.2). train_graflag.py passes
+_SEED + 1, because glibc also treats srand(0) as srand(1): passing the seed
+itself would make seeds 0 and 1 the same run. With the offset, seed 0 (the
+default) draws the hash functions upstream's own run draws, so the published
+comparison against upstream (2751 identical window scores on ISCX) still
+holds, and seeds 0-4 are five different draws.
+
+Applies to SOURCE_REF=6e8bcd85a39ac49de01ea58d4d15690add8f69c8, after
+0001-add-missing-includes.patch.
+
+diff --git a/code/main.cpp b/code/main.cpp
+index b9fabae..4a3bfe5 100644
+--- a/code/main.cpp
++++ b/code/main.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include <iostream>
+ 
+ #include "anoedgeglobal.hpp"
+@@ -74,6 +75,9 @@ void run_anographk(int argc, char** argv) {
+ }
+ 
+ int main(int argc, char** argv) {
++	if (const char* seed = std::getenv("ANOGRAPH_SEED")) {
++		std::srand(static_cast<unsigned>(std::strtoul(seed, nullptr, 10)));
++	}
+ 	if (argc < 2) {
+ 		cout << "Expected at least two arguments but got " + to_string(argc) << endl;
+ 		return 0;

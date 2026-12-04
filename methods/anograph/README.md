@@ -60,6 +60,81 @@ there is as quiet as everywhere else in this codebase — the binary runs, print
 its timings, and leaves nothing behind. `mkdir -p ../results` first. The
 container has always created it; only a manual run is exposed.
 
+## The seed reaches the hash functions
+
+Upstream draws its count-min hash functions with `rand()` (`hcms.cpp:19-20,
+33-34`) and never calls `srand`, so before 2026-12-03 every run drew the same
+ones whatever `_SEED` said: Phase A's 40 AnoGraph runs (four algorithms, two
+datasets, five seeds) were eight runs repeated, and a spread over seeds
+measured nothing. `patches/0002-seed-hash-functions.patch` seeds `rand()` from
+`ANOGRAPH_SEED`, which `train_graflag.py` sets to `_SEED + 1`; it is the only
+change to upstream's code besides the missing includes.
+
+The offset is there because glibc reads `srand(0)` as `srand(1)`: handing the
+binary the seed itself would make seeds 0 and 1 the same run. And a `rand()`
+never seeded gives the sequence `srand(1)` gives (C standard, 7.22.2.2), so
+seed 0, now the default instead of 42, draws exactly the hash functions
+upstream's own run draws, and the comparison above still holds score for
+score.
+
+### What the seed changes: less than a random sketch
+
+The hash family is `hash(x) = (a*x + b) mod buckets` (`hcms.cpp:19-20,41-44`),
+with `a` drawn from 1 to 31 and `b` from 0 to 31, and `buckets` is 32, a power
+of two. When `a` is odd it is invertible mod 32, so the row puts node `x` in
+the bucket of `x mod 32`: every odd `a` gives the same partition of the nodes,
+and `a` and `b` only relabel its buckets. An even `a = 2^k * m` partitions by
+`x mod 2^(5-k)`, a coarser one. So the seed does not draw a random partition
+of the nodes; per row it draws how many trailing zero bits `a` has, and a row
+with an odd `a` buckets by node id whatever the seed.
+
+Measured on 2026-12-03 (`benchmark/seeds/`, seeds 0-4, which are `srand(1)` to
+`srand(5)`):
+
+| seed | row 0 `a` | row 1 `a` |
+|---|---|---|
+| 0 | 11 | 4 |
+| 1 | 29 | 23 |
+| 2 | 25 | 21 |
+| 3 | 26 | 26 |
+| 4 | 22 | 28 |
+
+- Seeds 1 and 2, both rows odd, published byte-identical AnoEdge-L scores on
+  DARPA and on ISCX.
+- AnoEdge-G on DARPA gave AUC 0.9707 at seeds 0, 1 and 2 (at least one row
+  odd) and 0.9692 at seeds 3 and 4 (both rows even).
+- On a 3,000-edge synthetic stream, AnoEdge-L at `srand(2)` and `srand(3)`
+  (both rows odd) differed on 18 edges, at `srand(1)` and `srand(2)` on 8,
+  and at `srand(5)` (both rows even) on 2,994.
+
+The spread GraFlag reports over AnoGraph's seeds is therefore mostly whether
+both rows lost resolution, not variation over random sketches. It is
+reported as measured, because this is upstream's sketch.
+
+**A prime number of buckets does not fix this.** With 31 buckets every `a`
+from 1 to 30 is invertible mod 31, so every row of every seed puts node `x`
+in the bucket of `x mod 31`, relabelled. That holds for any id below 2^31/31,
+and the largest ids here are 25,524 (DARPA) and 30,916 (ISCX); simulating the
+hash on them gives one partition for every draw. The benchmark ran it anyway
+(2026-12-03, `benchmark/prime_buckets/`, `_NUM_BUCKETS=31`, seeds 0-4, each
+run alone on its node, all 40 verified), expecting five different sketches
+per configuration, on the wrong premise that a prime count makes the family
+random. The seed then changes almost nothing, as it should:
+
+| Variant | DARPA, 32 buckets | DARPA, 31 | ISCX, 32 buckets | ISCX, 31 |
+|---|---|---|---|---|
+| AnoGraph | 0.8214 +- 0.0052 | 0.8233 +- 0.0001 | 0.9484 +- 0.0009 | 0.9369 +- 0.0000 |
+| AnoGraph-K | 0.8236 +- 0.0053 | 0.8261 +- 0.0000 | 0.9474 +- 0.0008 | 0.9370 +- 0.0000 |
+| AnoEdge-G | 0.9701 +- 0.0008 | 0.9705 +- 0.0000 | 0.9539 +- 0.0001 | 0.9473 +- 0.0000 |
+| AnoEdge-L | 0.9639 +- 0.0008 | 0.9632 +- 0.0000 | 0.9540 +- 0.0059 | 0.9297 +- 0.0000 |
+
+On ISCX every variant scores 0.007 to 0.024 lower with the nodes split by id
+mod 31 than by id mod 32. These runs cannot say whether that is the bucket
+lost or the particular split, since node ids are arbitrary labels and both
+splits are fixed by them. A hash that draws a different split per seed,
+`((a*x + b) mod P) mod 32` with `P` a large prime, would; it needs a patch to
+`hcms.cpp`, not a parameter.
+
 ## The sketch is 32 buckets, not 1024
 
 `_NUM_BUCKETS` was `1024` in this `.env`, a number with no upstream provenance:

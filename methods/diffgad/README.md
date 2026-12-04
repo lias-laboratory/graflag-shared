@@ -73,12 +73,63 @@ number, and not its best trial. `training_info.trial_auc_roc` records all 20
 maxima and `published_trial` which one was published, so a reader can compute
 upstream's summary and see where the published trial sits in it.
 
+## A label-free configuration
+
+`_SELECT=mean_over_timesteps` publishes the mean of the 500 per-timestep score
+vectors of the last trial instead of the one with the highest AUC. It looks at
+no label, so its AUC is a measurement rather than an upper bound. The training,
+the 20 trials and the 500 timesteps are exactly upstream's; only the choice of
+which computed scores to publish differs, and that choice is GraFlag's, not the
+authors'. Each timestep is a noise level (the latent is noised to level t, then
+denoised in `_SAMPLE_STEPS` steps and decoded), so there is no final step that
+a sampler would naturally output; averaging the 500 picks none of them.
+
+The same run records, for its published trial, the timestep and AUC upstream's
+rule would have chosen (`label_selected_timestep`, `label_selected_roc`) and
+the AUC at every timestep (`roc_by_timestep`), so the selection gain is
+measured on one training rather than across two. Those keys avoid the substring
+`auc` on purpose: `graflag verify` accepts a run when any scalar `*auc*` value
+in the summary matches the evaluator, and the label-selected AUC must not be
+the value a wrong score vector gets checked against.
+
+The rule was fixed on 2026-12-03, before any run with it.
+
+**Result** (2026-12-03 and 04, `benchmark/label_free/`). The configuration
+ran at seeds 0 to 4 on the five graphs, under the benchmark protocol, and
+`benchmark/label_free/compare.py` reads each run's own record. 13 runs
+completed and passed `graflag verify`. Weibo's seed 0 ran out of its 4 h, as
+the as-published run had, so its other seeds were skipped. Seven runs never
+started: one node's NVIDIA kernel driver no longer matched its user-space
+library, and the container could not be created. They are to be rerun, and
+until then those graphs have three or four seeds.
+
+| Dataset | Label-free AUROC (seeds) | As published, 5 seeds | Gain from selecting on the labels, same run (min to max) |
+|---|---|---|---|
+| `bond_books` | 0.570 +- 0.067 (4) | 0.634 +- 0.078 | +0.053 (+0.042 to +0.058) |
+| `bond_disney` | 0.513 +- 0.006 (3) | 0.538 +- 0.007 | +0.025 (+0.023 to +0.028) |
+| `bond_enron` | 0.606 +- 0.030 (3) | 0.636 +- 0.001 | +0.030 (+0.005 to +0.064) |
+| `bond_reddit` | 0.559 +- 0.004 (3) | 0.562 +- 0.001 | +0.004 (+0.001 to +0.008) |
+
+Picking the timestep by the test labels raised the AUROC in every run, by
+0.001 to 0.064. The mean over timesteps scores like a typical single
+timestep: in the median run 56% of the 500 timesteps scored above it (1% to
+73% across runs). So the gain is what an oracle choice among 500 candidates
+adds, not a cost of averaging.
+
+Each run's label-selected AUROC can also be checked against the as-published
+run at the same seed, a separate training on the image built before the
+patch's label-free lines. On Disney, Enron and Reddit the two agree to 0.0014.
+On Books they differ by up to 0.036 (seed 2: 0.665 against 0.701): two
+trainings at one seed do not give the same maximum there. The same-seed
+repeats measured DiffGAD on Disney only.
+
 ## The patch
 
-`patches/expose-scores.patch` adds five lines to `sample()` -- a list, an
-append, and three assignments onto `self` (the selected timestep, its scores
-and the AUC upstream measured for them) -- and one to `forward()`, which keeps
-the 20 per-trial AUCs before they become a tensor. Upstream keeps only
+`patches/expose-scores.patch` adds seven lines to `sample()` -- a list, an
+append, three assignments onto `self` (the selected timestep, its scores and
+the AUC upstream measured for them), and two for the label-free configuration
+(every timestep's AUC, and the mean of the 500 score vectors) -- and one to
+`forward()`, which keeps the 20 per-trial AUCs before they become a tensor. Upstream keeps only
 `np.max` of the metrics and discards every score vector behind them; GraFlag
 publishes the scores a method computed rather than recomputing them.
 

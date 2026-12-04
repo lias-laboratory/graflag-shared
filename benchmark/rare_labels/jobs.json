@@ -1,0 +1,152 @@
+[
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_amazon",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_flickr",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-all-labels",
+  "gpu": true,
+  "params": {
+   "TASK": "all-anomaly",
+   "SEED": 4
+  }
+ }
+]

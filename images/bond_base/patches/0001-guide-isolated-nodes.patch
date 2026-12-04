@@ -1,0 +1,31 @@
+PyGOD's GUIDE cannot fit a graph that has an isolated node. calc_gdd builds
+its networkx graph with from_edgelist, which never sees a node without edges,
+so the motif matrix has one row per node *with* an edge, and the first
+assignment into the (num_nodes x 6) structure matrix stops with "The expanded
+size of the tensor (N) must match the existing size (M)". In GraFlag's Phase A
+this failed GUIDE on all five generated graphs (bond_gen_500 to 10000, and
+bond_gen_time).
+
+The fix adds every node to the motif graph. An isolated node is in no motif,
+so its row is zeros. On a graph without isolated nodes the matrix is
+unchanged: add_nodes_from adds nothing, and rows are sorted by node id either
+way (checked on a 40-node graph: torch.equal before and after).
+
+Applies to PyGOD c84dccafa9bf587cd03cfd3e89b9be7a8f3337e8 as installed in
+site-packages (git apply from the directory that holds pygod/).
+
+diff --git a/pygod/nn/guide.py b/pygod/nn/guide.py
+index 4af6ba1..e99a4a0 100644
+--- a/pygod/nn/guide.py
++++ b/pygod/nn/guide.py
+@@ -166,6 +166,10 @@ class GUIDEBase(torch.nn.Module):
+         else:
+             edge_index = data.edge_index
+             g = nx.from_edgelist(edge_index.T.tolist())
++            # from_edgelist never sees a node without edges: the motif matrix
++            # then had fewer rows than the graph has nodes and fit() stopped
++            # with a size mismatch. An isolated node is in no motif.
++            g.add_nodes_from(range(data.num_nodes))
+ 
+             # create edge subsets
+             edge_subsets = dict()

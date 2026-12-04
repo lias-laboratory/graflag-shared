@@ -1,0 +1,32 @@
+[
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-repeat",
+  "params": {
+   "SEED": 42
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "rare",
+  "dataset": "bond_inj_cora",
+  "label": "rare-repeat",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "repeat": 3
+ }
+]

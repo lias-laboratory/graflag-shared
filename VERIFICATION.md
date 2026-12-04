@@ -478,11 +478,48 @@ Same configuration and seed, replayed with `graflag run --from-config`
 | StrGNN | GPU | 10 (6 recorded with their node: 3 on node-2, 2 on node-3, 1 on node-1) | differ by up to 0.62 | 0.8963 to 0.9088 |
 | DiffGAD | GPU | 2 | differ by up to 0.047 | 0.6743 |
 
-The randomness of these six methods is seeded through GraFlag. What is left
+The randomness of five of these methods is seeded through GraFlag. AnoGraph's
+was not reached by the seed at all: its hash functions came from a `rand()`
+upstream never seeds, the same in every run, so its replays agree for that
+reason (2026-12-03: `methods/anograph/patches/0002-seed-hash-functions.patch`
+now seeds it, with the default seed 0 drawing upstream's own hash functions).
+F-FADE, not replayed here, ran upstream's `main.py` unseeded in a subprocess;
+since the same date it is seeded there and runs single-threaded, because with
+torch's 20 CPU threads three runs at one seed on one node gave three AUCs
+(`methods/f_fade/README.md`). `validation/seed_check.py` now finds such cases
+from the published scores: over the 964 completed runs of the benchmark's
+Phase A it flagged AnoGraph, RADAR, SCAN (deterministic by design) and
+ANOMALOUS on Books as giving one score vector at every seed, and MIDAS's seeds
+0 and 1 as identical (its driver called `srand(seed)`, and glibc reads
+`srand(0)` as `srand(1)`; it now calls `srand(seed + 1)`). What is left
 is GPU floating point, and for StrGNN training amplifies it: runs on the same
 node differ as much as runs on different nodes, and a StrGNN number from a GPU
 is one draw from a band about 0.013 wide (`methods/strgnn/README.md`;
 `validation/results/strgnn-nodes-summary.json`).
+
+The benchmark repeated every static-node GPU method the same way
+(2026-12-03, `benchmark/gpu_repeat/jobs.json`): 20 configurations, three
+runs each at seed 0, each run alone on its node, on Cora (DiffGAD on Disney,
+HUGE-GAD on Reddit). All 60 completed. The rule was fixed before the runs,
+and `benchmark/tables.py` prints the result beside each method's spread over
+seeds 0 to 4 ("Same-seed repeats"):
+
+- **One score vector (6):** ANOMALOUS, GAAN, GAD-NR, ONE, Radar and SCAN.
+  It is also the vector of the seed-0 run in the benchmark tables, from
+  Phase A or A-2, four to six days earlier.
+- **Different vectors, AUROC equal to the evaluator's 4 decimals (7):**
+  ADA-GAD, AnomalyDAE, CoNAD, DMGD, DOMINANT, GAE and DiffGAD.
+- **AUROC differs (6):** AdONE (by 0.0008), HUGE-GAD (0.0004), GUIDE
+  (0.0003), CARD (0.0002), CoLA and DONE (0.0001). Each range is at most a
+  ninth of the same method's standard deviation over seeds.
+- **OCGNN** published a constant score in all three runs, as in Phase A, and
+  fails verification each time.
+
+So for these methods, on these graphs, the spread over seeds already
+contains the run-to-run variation, and one run per seed is enough. RARE is
+the exception: two runs at one seed differed by up to 0.036 in AUROC on Cora
+and 0.055 on Amazon, about its standard deviation over seeds on Amazon
+(`methods/rare/README.md`).
 
 ### More nodes
 

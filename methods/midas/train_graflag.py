@@ -44,6 +44,8 @@ def main():
             f"_CORE must be one of {sorted(CORES)}, got {config.core!r}. "
             "These are the three published variants; a typo would otherwise "
             "reach the driver and fail there with less context.")
+    if config.seed < 0:
+        raise ValueError(f"_SEED must be >= 0, got {config.seed}")
     seed_all(config.seed)
 
     p = paths()
@@ -71,7 +73,9 @@ def main():
     score_file = Path(os.environ.get("EXP", ".")) / "midas_scores.txt"
     command = [str(DEMO), str(data_file), str(n_records), str(score_file),
                config.core, str(config.num_row), str(config.num_column),
-               str(config.factor), str(config.threshold), str(config.seed),
+               # srand(seed + 1): glibc reads srand(0) as srand(1), so passing the
+               # seed itself made seeds 0 and 1 the same run (see README).
+               str(config.factor), str(config.threshold), str(config.seed + 1),
                str(label_file)]
     info(f"[INFO] {CORES[config.core]}: {' '.join(command[1:])}")
 
@@ -128,6 +132,7 @@ def main():
             "factor": config.factor,
             "threshold": config.threshold if config.core == "filtering" else None,
             "seed": config.seed,
+            "srand": config.seed + 1,
             "auc_roc": method_auc,
         },
     })

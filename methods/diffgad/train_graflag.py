@@ -39,6 +39,50 @@ class Config:
     lr: float = 0.004          # main.py hardcodes this, not the yaml
     sample_steps: int = 50
     patience: int = 100
+    # Which of the 500 per-timestep score vectors is published (README.md,
+    # "A label-free configuration"): "test_labels" is upstream's argmax of the
+    # AUC against the labels; "mean_over_timesteps" averages all 500 and looks
+    # at no label.
+    select: str = "test_labels"
+
+
+SELECT = ("test_labels", "mean_over_timesteps")
+
+
+def training_info(config, model, scores, truth, seed) -> dict:
+    """What the run selected and on what, for the summary.
+
+    With upstream's selection, `auc_roc` is the AUC upstream printed for the
+    published scores. With the label-free one it is computed here over the
+    published mean, and the label-selected numbers of the same run are kept
+    under keys without "auc" in them: `graflag verify` accepts a run when any
+    scalar `*auc*` number in the summary matches the evaluator, so the
+    label-selected AUC under such a key would let a wrong vector pass by
+    matching it instead.
+    """
+    common = {"seed": seed, "published_trial": len(model.trial_aucs)}
+    if config.select == "test_labels":
+        return dict(common,
+                    # Upstream picks this timestep by argmax of the AUC it
+                    # measured against the labels. See README.md -- it is not
+                    # model selection on a held-out split.
+                    selected_timestep=int(model.selected_timestep),
+                    timestep_selected_on="test_labels",
+                    # The AUC upstream printed for exactly the published scores,
+                    # so `graflag verify` can check the two agree.
+                    auc_roc=float(model.selected_auc),
+                    # Every trial overwrites the selected scores, so the published
+                    # ones are the last trial's; upstream reports the mean of these.
+                    trial_auc_roc=[float(a) for a in model.trial_aucs])
+    from sklearn.metrics import roc_auc_score
+    return dict(common,
+                timestep_selected_on="none: mean over all timesteps",
+                auc_roc=float(roc_auc_score(truth, scores)),
+                # The same trial under upstream's rule, for a paired comparison.
+                label_selected_timestep=int(model.selected_timestep),
+                label_selected_roc=float(model.selected_auc),
+                roc_by_timestep=[float(a) for a in model.auc_by_timestep],
+                trial_label_selected_roc=[float(a) for a in model.trial_aucs])
 
 
 def stage_dataset(dataset_dir: Path) -> str:
@@ -87,6 +131,8 @@ def main():
             "DiffGAD requires CUDA and torch.cuda.is_available() is False.")
 
     config = Config(**params(Config))
+    if config.select not in SELECT:      # before hours of training, not after
+        raise ValueError(f"_SELECT={config.select!r}; expected one of {', '.join(SELECT)}")
     seed = int(os.environ.get("_SEED", 42))
     seed_all(seed)
 
@@ -139,6 +185,13 @@ def main():
             "would have failed the build if it had not applied -- so sample() "
             "was never reached.")
 
+    if config.select == "mean_over_timesteps":
+        scores = getattr(model, "mean_scores", None)
+        if scores is None:
+            raise RuntimeError(
+                "_SELECT=mean_over_timesteps but DiffGAD kept no mean_scores; "
+                "expose-scores.patch sets it in sample(), so the image predates "
+                "that patch. Rebuild with --build.")
     scores = np.asarray(scores, dtype=float).ravel()
 
     # Ground truth comes from the same file the method loaded. BOND encodes the
@@ -165,26 +218,12 @@ def main():
             "scored_samples": int(scores.shape[0]),
             "anomalies": int(truth.sum()),
         },
-        "training_info": {
-            # Upstream picks this timestep by argmax of the AUC it measured
-            # against the labels. See README.md -- it is not model selection
-            # on a held-out split.
-            "selected_timestep": int(model.selected_timestep),
-            "timestep_selected_on": "test_labels",
-            # The AUC upstream printed for exactly the published scores, so
-            # `graflag verify` can check the two agree.
-            "auc_roc": float(model.selected_auc),
-            # Every trial overwrites the selected scores, so the published
-            # ones are the last trial's; upstream reports the mean of these.
-            "trial_auc_roc": [float(a) for a in model.trial_aucs],
-            "published_trial": len(model.trial_aucs),
-            "seed": seed,
-        },
+        "training_info": training_info(config, model, scores, truth, seed),
     })
     writer.finalize()
     info(f"[OK] Published {scores.shape[0]} node scores "
-         f"({int(truth.sum())} anomalies) from timestep "
-         f"{model.selected_timestep}")
+         f"({int(truth.sum())} anomalies), selection {config.select}"
+         + (f", timestep {model.selected_timestep}" if config.select == "test_labels" else ""))
 
 
 if __name__ == "__main__":

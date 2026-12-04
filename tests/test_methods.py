@@ -1123,17 +1123,20 @@ class PinnedUpstreams(unittest.TestCase):
         """
         for d in method_dirs():
             text = dockerfile_text(d)
+            # The patches sit beside the Dockerfile that builds the method: its
+            # own directory, or images/<IMAGE>/ for a shared image.
+            build_dir = dockerfile_path(d).parent
             applies = bool(re.search(r"git\s+(?:-C\s+\S+\s+)?apply\b", text))
-            have = (d / "patches").is_dir() and any((d / "patches").glob("*.patch"))
+            have = (build_dir / "patches").is_dir() and any((build_dir / "patches").glob("*.patch"))
             with self.subTest(method=d.name):
                 self.assertEqual(
                     applies, have,
                     f"{d.name}: Dockerfile applies patches={applies}, "
-                    f"patches/*.patch present={have}")
+                    f"{build_dir.relative_to(ROOT)}/patches/*.patch present={have}")
             if not have:
                 continue
             with self.subTest(method=d.name, copies="patches"):
-                self.assertIn(f"COPY methods/{d.name}/patches/", text)
+                self.assertIn(f"COPY {build_dir.relative_to(ROOT).as_posix()}/patches/", text)
 
 
 

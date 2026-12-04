@@ -21,7 +21,7 @@ class PlotGenerator:
     
     @staticmethod
     def plot_roc_curve(scores: np.ndarray, ground_truth: np.ndarray, 
-                       output_path: Path, title: str = "ROC Curve"):
+                       output_path: Path, title: str = "ROC Curve", markers=()):
         """
         Generate ROC curve plot.
         
@@ -31,7 +31,7 @@ class PlotGenerator:
             output_path: Path to save plot
             title: Plot title
         """
-        scores_valid, gt_valid, _ = prepare_pairs(scores, ground_truth)
+        scores_valid, gt_valid, _ = prepare_pairs(scores, ground_truth, markers)
         
         if len(np.unique(gt_valid)) < 2:
             logger.warning("Cannot plot ROC: only one class present")
@@ -56,7 +56,7 @@ class PlotGenerator:
     
     @staticmethod
     def plot_pr_curve(scores: np.ndarray, ground_truth: np.ndarray,
-                     output_path: Path, title: str = "Precision-Recall Curve"):
+                     output_path: Path, title: str = "Precision-Recall Curve", markers=()):
         """
         Generate Precision-Recall curve plot.
         
@@ -66,7 +66,7 @@ class PlotGenerator:
             output_path: Path to save plot
             title: Plot title
         """
-        scores_valid, gt_valid, _ = prepare_pairs(scores, ground_truth)
+        scores_valid, gt_valid, _ = prepare_pairs(scores, ground_truth, markers)
         
         if len(np.unique(gt_valid)) < 2:
             logger.warning("Cannot plot PR: only one class present")
@@ -92,7 +92,7 @@ class PlotGenerator:
     
     @staticmethod
     def plot_score_distribution(scores: np.ndarray, ground_truth: np.ndarray,
-                                output_path: Path, title: str = "Score Distribution"):
+                                output_path: Path, title: str = "Score Distribution", markers=()):
         """
         Generate score distribution plot (histogram for anomalies vs normal).
         
@@ -102,7 +102,7 @@ class PlotGenerator:
             output_path: Path to save plot
             title: Plot title
         """
-        scores_valid, gt_valid, _ = prepare_pairs(scores, ground_truth)
+        scores_valid, gt_valid, _ = prepare_pairs(scores, ground_truth, markers)
         
         normal_scores = scores_valid[gt_valid == 0]
         anomaly_scores = scores_valid[gt_valid == 1]

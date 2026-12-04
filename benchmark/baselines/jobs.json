@@ -1,0 +1,2027 @@
+[
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  },
+  "build": true
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_amazon",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_reddit",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_weibo",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_cora",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_enron",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_disney",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_10000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_10000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_10000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_10000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_5000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_5000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_5000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_5000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_time",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_time",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_time",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_time",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_1000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_1000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_1000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_1000",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_500",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_500",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_500",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_500",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_100",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_100",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_100",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  }
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_gen_100",
+  "label": "baselines",
+  "gpu": false,
+  "exclusive": true,
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  }
+ }
+]

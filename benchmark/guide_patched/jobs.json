@@ -1,0 +1,66 @@
+[
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_cora",
+  "label": "guide-patched-check",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "build": true
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_cora",
+  "label": "guide-patched-check",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_500",
+  "label": "guide-patched-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_1000",
+  "label": "guide-patched-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_5000",
+  "label": "guide-patched-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_10000",
+  "label": "guide-patched-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_gen_time",
+  "label": "guide-patched-cost",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true
+ }
+]

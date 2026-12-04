@@ -22,6 +22,19 @@ from graflag_runner import (ResultWriter, params, device, paths, upstream,
 
 UPSTREAM = upstream("src")
 
+# main.py runs in its own interpreter and draws from Python's random
+# (random.shuffle, random.choice in model.py) and from torch's initialisation,
+# none of which the seed_all() in this process reaches. Run unseeded, no two
+# F-FADE runs agreed even at the same seed (ISCX at seed 0: AUC 0.5753 in
+# Phase A, 0.5192 in Phase A-2). So the subprocess seeds itself with the run's
+# seed, then executes main.py unchanged as __main__. PYTHONHASHSEED, which
+# must be set before an interpreter starts, it inherits from seed_all().
+SEEDED_MAIN = (
+    "import runpy, sys; from graflag_runner import seed_all; "
+    "seed_all(int(sys.argv.pop(1))); sys.argv[0] = 'main.py'; "
+    "runpy.run_path('main.py', run_name='__main__')"
+)
+
 
 @dataclass
 class Config:
@@ -35,6 +48,7 @@ class Config:
     epochs: int = 5
     online_train_steps: int = 10
     seed: int = 42
+    threads: int = 1            # 1 = reproducible; 0 = torch's default, see README
 
 
 def render_dataset(data_dir: Path, target: Path) -> int:
@@ -100,7 +114,7 @@ def main():
     model_dir.mkdir(parents=True, exist_ok=True)
 
     command = [
-        "python3", "main.py",
+        "python3", "-c", SEEDED_MAIN, str(config.seed),
         "--dataset", str(rendered),
         "--model_dir", str(model_dir) + os.sep,   # upstream concatenates, no join
         "--embedding_size", str(config.embedding_size),
@@ -115,8 +129,15 @@ def main():
         "--gpu", str(dev.index if dev.type == "cuda" else 0),
     ]
     info(f"[INFO] F-FADE: {' '.join(command[1:])}")
+    # torch's multithreaded CPU kernels do not add in a fixed order, and F-FADE's
+    # frequency thresholds turn a difference in the eighth digit into a
+    # different run: at one seed on one node, 20 threads gave three AUCs and
+    # one thread gave three identical runs. Hence one thread by default.
+    env = dict(os.environ)
+    if config.threads > 0:
+        env.update(OMP_NUM_THREADS=str(config.threads), MKL_NUM_THREADS=str(config.threads))
     result = subprocess.run(command, cwd=str(UPSTREAM), capture_output=True,
-                            text=True)
+                            text=True, env=env)
     stdout = (result.stdout or "").strip()
     if stdout:
         info(stdout[-2000:])

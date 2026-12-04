@@ -15,7 +15,9 @@ No cluster and no network: campaign.py runs against a fake GraFlag whose
     experiment older than the campaign; counting the time an adopted run had
     already been running against the limit;
   - --resume refusing to start when the share cannot be scanned;
-  - the drain file.
+  - the drain file;
+  - "exclusive": passed to graflag only when a job sets it, and part of the
+    adoption match.
 """
 import importlib.util, itertools, json, re, sys, tempfile, threading, time
 from datetime import datetime, timedelta, timezone
@@ -47,6 +49,7 @@ KILLED = {"oomnode": 98977.0, "killed": 2000.0}
 SHARE, LOCK = {}, threading.Lock()
 COUNTER = itertools.count(100000)
 RUNS, EVALS, STOPS = [], [], []
+KWARGS = {}                                         # (method, dataset, seed) -> run()'s extra keywords
 FLAGS = {"scan_fails": False}
 
 
@@ -79,7 +82,8 @@ class FakeSSH:
             return SimpleNamespace(returncode=255, stdout="", stderr="ssh: connect timed out")
         with LOCK:
             lines = [json.dumps({"name": n, "method": e["method"], "dataset": e["dataset"],
-                                 "gpu": e["gpu"], "tag": e["tag"], "status": e["status"],
+                                 "gpu": e["gpu"], "exclusive": e.get("exclusive"),
+                                 "tag": e["tag"], "status": e["status"],
                                  "status_ts": e.get("status_ts"), "env": e["env"]})
                      for n, e in SHARE.items()]
         return SimpleNamespace(returncode=0, stdout="\n".join(lines) + "\n", stderr="")
@@ -98,7 +102,9 @@ class FakeGraFlag:
         q, r, final, error, logs = METHODS[method]
         with LOCK:
             RUNS.append((method, dataset, (method_params or {}).get("SEED")))
+            KWARGS[(method, dataset, (method_params or {}).get("SEED"))] = dict(kw)
             SHARE[exp_name] = {"method": method, "dataset": dataset, "gpu": gpu, "tag": tag,
+                               "exclusive": kw.get("exclusive", False),
                                "env": {"_" + k: str(v) for k, v in (method_params or {}).items()},
                                "status": "queued", "logs": logs}
         t0 = time.monotonic()
@@ -270,5 +276,24 @@ main_with(jobs2 + [job("fast", 5)], "--resume")
 assert RUNS == [("fast", "d", 5)] and len(rows_of(OUT)) == n2 + 1
 main_with(jobs2 + [job("fast", 5)], "--resume")
 assert len(rows_of(OUT)) == n2 + 1, "resume re-ran recorded jobs"
+
+# --- 6. exclusive: passed only when asked, and part of the adoption match ------
+OUT = TMP / "out-exclusive.jsonl"
+if OUT.exists():
+    OUT.unlink()
+RUNS.clear(); KWARGS.clear()
+main_with([dict(job("fast", 0, "e"), exclusive=True), job("fast", 1, "e")])
+assert KWARGS[("fast", "e", 0)].get("exclusive") is True, KWARGS
+assert "exclusive" not in KWARGS[("fast", "e", 1)], "passed to a graflag that may not know it"
+rows = rows_of(OUT)
+assert pick(rows, "fast", 0, "e").get("exclusive") is True and "exclusive" not in pick(rows, "fast", 1, "e")
+with LOCK:   # a run that reserved no CPUs, still going: an exclusive job must not adopt it
+    seed("fast", "e2", 0, "running", 300001, end_at=time.monotonic() + 0.3, final="completed")
+RUNS.clear()
+main_with([dict(job("fast", 0, "e"), exclusive=True), job("fast", 1, "e"),
+           dict(job("fast", 0, "e2"), exclusive=True)], "--resume")
+assert RUNS == [("fast", "e2", 0)], f"an exclusive job adopted a run that reserved no CPUs: {RUNS}"
+assert not pick(rows_of(OUT), "fast", 0, "e2").get("adopted")
+
 print(f"[OK] {n2 + 1} rows: time and memory limits, skips, adoption, stale runs, "
-      f"refusal without a scan, drain and resume behave")
+      f"refusal without a scan, drain, resume and exclusive behave")

@@ -187,7 +187,34 @@ every upstream benchmark configuration sets. The `bond_*` methods on the same
 datasets count any non-zero `y`, contextual anomalies included, so their AUC
 and RARE's are not computed over the same positives: on `bond_inj_cora` that
 is 70 against 138. `--params TASK=all-anomaly` evaluates RARE against the
-`bond_*` labels.
+`bond_*` labels. The benchmark's main tables use that setting, so that every
+method on a graph is measured against the same positives
+(`benchmark/PROTOCOL.md`); the default runs appear beside them as "RARE
+(structural only)".
+
+**The labels do not reach the scores.** At the pinned commit the pipeline
+does read them before the search: `_load_or_generate_embeddings()` samples
+and embeds a neighbourhood around every true anomaly (`anom_embs`). Those
+embeddings are cached and never read again; the starting-node detection and
+the beam search use only the tree-sampled ones. The sampler's draws come
+from Python's `random`, which `run()` reseeds, with NumPy and torch, before
+the beam search, and nothing in between draws from it. The per-batch
+statistics computed against the labels go to logs and callbacks only. So
+`_TASK` changes which positives the published scores are measured against,
+not the scores.
+
+That was read from the code, then checked (2026-12-03,
+`benchmark/rare_labels/`): RARE ran at seeds 0 to 4 with `TASK=all-anomaly`
+on the three graphs, and `benchmark/rare_labels/compare.py` read each run's
+published scores, and those of the structural-only run at the same seed,
+against both label sets. The same three Cora seeds (0, 1 and 3) verified
+nothing under either task and were refused. Of the anomalies that only the
+full labels count, BOND's contextual ones (68 on Cora, 344 on Amazon and
+2,174 on Flickr), no run under either task flagged more than 7, and none on
+Cora. So `TASK=all-anomaly` measures the same detector against twice the
+positives, about half of which it never looks for: mean AUROC 0.730 on Cora
+(two seeds), 0.687 on Amazon and 0.696 on Flickr, against 0.932, 0.894 and
+0.886 with the structural anomalies only.
 
 **Unverified nodes tie at 0.** Only verified anchors receive a score, and
 every other node scores exactly 0, so below the verified set the ranking is a
@@ -237,6 +264,27 @@ with identical settings (this script and upstream's CLI) had 59 of 63 in
 common. The image reproduces the native runs to within that variation, and
 the variation is not small: the five seed-42 GPU runs verified 63 to 67
 anchors, AUROC 0.950 to 0.979.
+
+Three GraFlag runs per seed on Cora, on the cluster on 2026-12-03
+(`benchmark/rare_repeat/jobs.json`), separate the two effects. Seed 0
+verified nothing in all three runs (2,153, 2,153 and 2,146 starting nodes), as
+it did in the benchmark's Phase A; seed 42 verified 63 anchors three times
+(AUROC 0.950 each) and seed 2 verified 63, 65 and 65 (0.950, 0.964, 0.964),
+with 2,107 to 2,125 starting nodes. No two of the six published the same
+score vector. So the seed decides whether the search
+verifies anything at all, and the GPU's run-to-run variation then moves the
+AUROC by up to 0.014 at one seed: a spread over RARE's seeds holds both.
+
+The `TASK=all-anomaly` runs (above) give a second run at every seed on Amazon
+and Flickr too, since the task does not reach the scores. Read against the
+structural labels, the two runs at one seed differ by up to 0.055 on Amazon
+(seed 4: 0.867 and 0.812, from 437 and 325 verified anchors), about the
+standard deviation over its seeds (0.048); by up to 0.036 on Cora (seed 2:
+0.929 in Phase A against 0.950 to 0.964 in the four later runs); and by up to
+0.008 on Flickr, where the seed sd is 0.045. The differences go both ways (on
+Amazon the full-label run verified more anchors at two seeds and fewer at
+three). So on Amazon one run per seed does not fix a seed's AUROC, and RARE's
+standard deviation there is as much run-to-run variation as seed variation.
 
 Upstream's README gives AUROC 0.986 for Cora at this operating point. At the
 pinned commit the closest run here is the cluster's 0.979 at seed 42; others

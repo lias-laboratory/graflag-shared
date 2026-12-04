@@ -1,0 +1,303 @@
+[
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 0
+  },
+  "gpu": true,
+  "build": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "filtering",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "relational",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "seeds-midas",
+  "params": {
+   "CORE": "normal",
+   "SEED": 4
+  },
+  "gpu": true
+ }
+]

@@ -1,0 +1,202 @@
+[
+ {
+  "method": "bond_card",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "diffgad",
+  "dataset": "bond_disney",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "ada_gad",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ },
+ {
+  "method": "huge_gad",
+  "dataset": "bond_reddit",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "repeat": 3
+ }
+]

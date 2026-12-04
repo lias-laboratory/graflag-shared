@@ -11,6 +11,7 @@ pair per line, which is the same file upstream's metrics.py reads to produce
 the AUCs in the paper.
 """
 
+import os
 import subprocess
 import sys
 from dataclasses import dataclass, asdict
@@ -76,7 +77,7 @@ class Config:
     edge_threshold: int = 100
     k: int = 5                  # anographk only
     threshold: float = 0.9      # anoedgeg / anoedgel only
-    seed: int = 42
+    seed: int = 0               # 0 = upstream's own hash functions, see README
 
     def __post_init__(self):
         # argparse enforced this with choices=; without the check a typo would
@@ -86,6 +87,8 @@ class Config:
                 f"Unknown algorithm: {self.algorithm!r}. "
                 f"Supported: {', '.join(ALGORITHMS)}"
             )
+        if self.seed < 0:
+            raise ValueError(f"seed must be >= 0, got {self.seed}")
 
 
 def load_anograph_native_data(data_path):
@@ -349,8 +352,14 @@ def run_anograph(dataset_name, config):
     print(f"Running AnoGraph: {' '.join(cmd)}")
     print(f"Working directory: {CODE_DIR}")
 
-    # Run from the code directory (so ../data and ../results resolve correctly)
-    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(CODE_DIR))
+    # Run from the code directory (so ../data and ../results resolve correctly).
+    # ANOGRAPH_SEED reaches srand() through patches/0002; without it every run
+    # draws the same hash functions whatever the seed. The +1 is because glibc
+    # reads srand(0) as srand(1), which would make seeds 0 and 1 one run; with
+    # it, seed 0 is srand(1), the sequence of upstream's never-seeded rand().
+    env = dict(os.environ, ANOGRAPH_SEED=str(config.seed + 1))
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(CODE_DIR),
+                            env=env)
 
     print(f"AnoGraph stdout:\n{result.stdout}")
     if result.stderr:

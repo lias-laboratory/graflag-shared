@@ -184,7 +184,7 @@ def _empty_classification_metrics(**known) -> Dict[str, Any]:
 
 
 def compute_classification_metrics(scores: np.ndarray, ground_truth: np.ndarray,
-                                   k: int = None, **kwargs) -> Dict[str, Any]:
+                                   k: int = None, markers=(), **kwargs) -> Dict[str, Any]:
     """
     Compute standard classification metrics (works for all types).
 
@@ -201,13 +201,13 @@ def compute_classification_metrics(scores: np.ndarray, ground_truth: np.ndarray,
     - Precision@K / Recall@K / F1@K at the chosen K
     - Best F1: Best F1 score across all thresholds
     """
-    scores_valid, gt_valid, report = prepare_pairs(scores, ground_truth)
+    scores_valid, gt_valid, report = prepare_pairs(scores, ground_truth, markers)
 
     filtering = {"filtering": report.to_dict()}
 
     if report.kept == 0:
         logger.warning(
-            "No samples left to evaluate: all %d were sentinel or non-finite values",
+            "No samples left to evaluate: all %d were declared markers or non-finite values",
             report.total,
         )
         return _empty_classification_metrics(num_samples=0, **filtering)

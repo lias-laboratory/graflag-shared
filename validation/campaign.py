@@ -30,6 +30,11 @@ JOBS.json is a list of objects:
     {"method": "bond_dominant", "dataset": "bond_inj_cora",
      "params": {"SEED": 1}, "gpu": true, "build": true, "repeat": 1}
 
+"gpu": true reserves the node's one GPU, which also keeps the run alone on
+its node. "exclusive": true (graflag run --exclusive) instead reserves more
+than half of a node's CPUs, so a CPU method runs alone without holding a GPU;
+the key is passed to graflag only when a job sets it.
+
 or, to replay a finished experiment through the CLI exactly as a user would
 (`graflag run --from-config`), with "from_config" naming a local copy of its
 service_config.json:
@@ -222,6 +227,7 @@ for d in sorted(glob.glob(os.path.join(root, "experiments", "exp__*"))):
     env = cfg.get("env_contents") or {}
     print(json.dumps({"name": name, "method": cfg.get("method_name"),
                       "dataset": cfg.get("dataset"), "gpu": cfg.get("gpu_required"),
+                      "exclusive": cfg.get("exclusive"),
                       "tag": cfg.get("tag"), "status": st.get("status"),
                       "status_ts": st.get("timestamp"),
                       "env": {k: v for k, v in env.items() if k.startswith("_")}}))
@@ -258,6 +264,8 @@ def match_adoptions(jobs: list, candidates: list, known: set) -> int:
             if c["name"] in used or (c["method"], c["dataset"]) != (job["method"], job["dataset"]):
                 continue
             if bool(c.get("gpu")) != bool(job.get("gpu", True)):
+                continue
+            if bool(c.get("exclusive")) != bool(job.get("exclusive")):
                 continue
             if (c.get("tag") or "latest") != job.get("tag", "latest"):
                 continue
@@ -377,6 +385,8 @@ def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
     row = {"method": job["method"], "dataset": job["dataset"],
            "params": job.get("params") or {}, "gpu": job.get("gpu", True),
            "build": build, "label": job.get("label", "")}
+    if job.get("exclusive"):
+        row["exclusive"] = True
     limit_s = float(job.get("timeout_s") or limit_s or 0)
     if limit_s:
         row["timeout_s"] = limit_s
@@ -408,7 +418,9 @@ def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
             else:
                 gf.run(job["method"], job["dataset"], build=build,
                        gpu=job.get("gpu", True), method_params=row["params"] or None,
-                       exp_name=name, follow=False, tag=job.get("tag", "latest"))
+                       exp_name=name, follow=False, tag=job.get("tag", "latest"),
+                       # Only when asked: a graflag older than --exclusive refuses the keyword.
+                       **({"exclusive": True} if job.get("exclusive") else {}))
                 row["run_ok"] = True
         except Exception as exc:  # recorded, not raised: see the module docstring
             row["run_ok"] = False

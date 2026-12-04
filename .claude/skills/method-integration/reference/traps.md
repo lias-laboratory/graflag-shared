@@ -72,6 +72,34 @@ compares it against a method that does hold one out.
 so the scored inputs matched neither training nor test features. Upstream
 draws random features by design; drawing them a *third* time was ours.
 
+**A seed that reaches nothing.** Every method ran at five seeds, and for
+some the seed changed nothing; nothing failed, the five runs simply agreed.
+`anograph`'s C++ draws its hash functions with a `rand()` it never seeds;
+`f_fade`'s `train_graflag.py` called `seed_all()` and then ran upstream's
+`main.py` as a subprocess, which `seed_all()` does not reach (so its runs
+differed even at one seed). Seed every process that draws: pass the seed to a
+binary, and have a Python subprocess call `seed_all()` itself.
+`validation/seed_check.py` hashes the published scores and flags a
+configuration whose seeds all agree, or one seed that gives two results.
+
+**`srand(0)` is `srand(1)`.** glibc treats a zero seed as 1, so a driver that
+calls `srand(seed)` makes seeds 0 and 1 the same run: `midas` did, in all six
+of its configurations. Pass `seed + 1`. (A `rand()` never seeded is also
+`srand(1)`, which is why `anograph`'s seed 0 reproduces upstream's run.)
+
+**A hash mod a power of two.** `anograph` hashes with `(a*x + b) mod 32`,
+`midas` with `mod 1024`. Any odd `a` buckets keys by `x mod 2^k`, so
+different seeds give the same partition: `anograph`'s seeds 1 and 2 publish
+identical AnoEdge-L scores. This is upstream's design and is not patched;
+record it in the README so a spread over seeds is read for what it is.
+
+**Threads that add in no fixed order.** With torch 2.14's default 20 CPU
+threads, `f_fade` at one seed on one node gave three AUCs (0.548, 0.527,
+0.540): the sums differ in the eighth digit and the method's thresholds
+amplify it. One thread gave identical runs on every node, at 1.3 to 2.4
+times the run time; `f_fade` now defaults to `_THREADS=1` and says so. Repeat a run at
+one seed before trusting a spread over seeds.
+
 ## The cluster
 
 The first two are facts about the development cluster (`graflag devcluster`:

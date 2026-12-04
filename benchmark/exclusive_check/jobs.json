@@ -1,0 +1,14 @@
+[
+ {
+  "method": "baselines",
+  "dataset": "bond_inj_flickr",
+  "label": "exclusive-check",
+  "gpu": false,
+  "exclusive": true,
+  "repeat": 6,
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  }
+ }
+]

@@ -45,6 +45,32 @@ class ExpDirFixture(unittest.TestCase):
         return json.loads(path.read_text())["status"] if path.exists() else None
 
 
+class DeclaredMarkers(ExpDirFixture):
+    """save_scores(markers=...) is how a result declares the reserved values
+    (-1, -2) the evaluator drops; without it a -1 or -2 is an ordinary score."""
+
+    def _published(self, **kw):
+        w = ResultWriter(output_dir=self.exp)
+        w.save_scores(result_type="NODE_ANOMALY_SCORES", scores=[0.5, -1.0],
+                      ground_truth=[1, 0], **kw)
+        w.finalize()
+        return json.loads((Path(self.exp) / "results.json").read_text())
+
+    def test_declared_markers_are_written_sorted(self):
+        self.assertEqual(self._published(markers=[-1, -2, -1])["markers"], [-2, -1])
+
+    def test_no_declaration_writes_no_field(self):
+        self.assertNotIn("markers", self._published())
+        self.assertNotIn("markers", self._published(markers=[]))
+
+    def test_other_values_are_refused(self):
+        for bad in ([0], [-3], [True], "-1", -1):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ResultWriter(output_dir=self.exp).save_scores(
+                    result_type="NODE_ANOMALY_SCORES", scores=[0.5],
+                    ground_truth=[1], markers=bad)
+
+
 class AtomicResultWrites(ExpDirFixture):
     """finalize() must leave either a complete file or no file."""
 

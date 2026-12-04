@@ -77,6 +77,45 @@ installs a current CPU build. The operations F-FADE uses are stable across that
 gap, but this is a substitution rather than the authors' declared environment,
 and a number from it should be read with that in mind.
 
+## The seed reaches main.py
+
+Upstream's `main.py` is a separate interpreter, and it draws from Python's
+`random` (`random.shuffle` and `random.choice` in `model.py`) and from torch's
+weight initialisation. The `seed_all()` in `train_graflag.py` seeded only its
+own process, so until 2026-12-03 no two runs agreed, even at the same seed: on
+ISCX at seed 0, Phase A gave AUC 0.5753 and Phase A-2 0.5192. The subprocess
+now seeds itself (`random`, NumPy, torch, and `PYTHONHASHSEED` through the
+environment) and then runs `main.py` unchanged as `__main__`; upstream's code
+is not patched.
+
+The seed alone was not enough. Two runs at seed 0 on ISCX published the same
+first 23,547 of 1,065,539 scores; then one score differed in the eighth
+significant digit (0.82122697 against 0.82122700), and F-FADE's frequency
+thresholds carried the difference on (AUC 0.5423 against 0.5284). Run in its
+own image on one node, three times at seed 0 with torch's default 20 threads,
+F-FADE gave three different runs (AUC 0.548, 0.527 and 0.540); with one
+thread, three byte-identical ones (0.5461), in 150 s instead of 57 s. torch's
+multithreaded CPU kernels do not add in a fixed order (the image runs torch
+2.14.1; on a laptop with torch 2.6 the same code was reproducible threaded),
+and at one seed that noise was larger than the spread across seeds.
+
+So `_THREADS=1` is the default: `train_graflag.py` sets `OMP_NUM_THREADS` and
+`MKL_NUM_THREADS` for upstream's process, and a seed then reproduces a run:
+three `graflag run`s at seed 0 on ISCX, at the same time on the cluster's
+three nodes, published byte-identical scores (AUC 0.5461406549877852, the
+value of the three single-threaded runs on one node).
+
+**F-FADE's run times are single-threaded.** Median over the seeded runs, one
+thread against torch's default: 146 s against 62 s on ISCX, 395 s against
+303 s on DARPA. `_THREADS=0` leaves torch its default, faster and not
+reproducible.
+
+Single-threaded, over seeds 0-4 (`benchmark/seeds/jobs-threads.json`, all
+verified): DARPA 0.9164 +- 0.0077 (0.9036 to 0.9227), ISCX 0.5388 +- 0.0114
+(0.5253 to 0.5537). Each seed published its own score vector, and the three
+repeats of seed 0 on ISCX one vector. These spreads are the seed's alone; the
+spreads measured before, unseeded or threaded, also held the threads' noise.
+
 ## CPU only
 
 `_GPU=-1`. F-FADE trains a small embedding online rather than a GPU model and

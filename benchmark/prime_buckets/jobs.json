@@ -1,0 +1,772 @@
+[
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_iscx",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anograph",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anographk",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgeg",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "anograph",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "ALGORITHM": "anoedgel",
+   "NUM_BUCKETS": 31,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "normal",
+   "NUM_COLUMN": 1021,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "relational",
+   "NUM_COLUMN": 1021,
+   "SEED": 4
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 0
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 1
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 2
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 3
+  },
+  "gpu": true
+ },
+ {
+  "method": "midas",
+  "dataset": "anograph_darpa",
+  "label": "prime-buckets",
+  "params": {
+   "CORE": "filtering",
+   "NUM_COLUMN": 1021,
+   "SEED": 4
+  },
+  "gpu": true
+ }
+]
