@@ -33,6 +33,7 @@ every compared method scored, with each method's coverage beside them.
 """
 
 import argparse
+import importlib.util
 import json
 import math
 import re
@@ -49,6 +50,7 @@ PRIORITY = {
     "seeds": 8, "guide-patched-cost": 8,
     "a2-alone": 7, "a2-alone-cost": 7, "a2-oom-alone": 7,
     "a2b-alone": 7, "a2b-alone-cost": 7, "baselines": 7, "label-free": 7, "rare-all-labels": 7,
+    "sedanspot": 7, "penminer": 7, "static-recent": 7, "track": 7,
     "phase-a": 1, "phase-a-cost": 1,
 }
 # F-FADE's threaded seeded runs ("seeds") are superseded by "seeds-1thread"
@@ -61,6 +63,25 @@ STATIC = ["bond_books", "bond_disney", "bond_enron", "bond_reddit", "bond_weibo"
 GENERATED = ["bond_gen_100", "bond_gen_500", "bond_gen_1000", "bond_gen_5000",
              "bond_gen_10000", "bond_gen_time"]
 STREAMS = ["anograph_darpa", "anograph_iscx"]
+# The dynamic snapshot track (Phase B, datasets/SNAPSHOT_TRACK.md): four graphs,
+# each at 1, 5 and 10% injected anomalies, one shared copy and split.
+TRACK_GRAPHS = (("uci", "UCI"), ("btc_alpha", "BTC-Alpha"), ("btc_otc", "BTC-OTC"), ("digg", "Digg"))
+TRACK = [f"snap_{g}_inj{r}" for g, _ in TRACK_GRAPHS for r in ("01", "05", "10")]
+
+
+def _track_jobs():
+    """snapshot_track/make_jobs.py, where the track's counts and budgets are fixed."""
+    path = Path(__file__).resolve().parent / "snapshot_track" / "make_jobs.py"
+    spec = importlib.util.spec_from_file_location("snapshot_track_make_jobs", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_TRACK_JOBS = _track_jobs()
+TRACK_TEST = _TRACK_JOBS.TEST_EDGES                  # {dataset: (test edges, injected edges)}
+# A label-free GeneralDyG or GADY run's TIME_BUDGET_S (campaign 2b).
+TRACK_LABEL_FREE_BUDGET_S = _TRACK_JOBS.BUDGET_S - _TRACK_JOBS.MARGIN_S
 
 DATASET_NAME = {
     "bond_books": "Books", "bond_disney": "Disney", "bond_enron": "Enron",
@@ -69,6 +90,7 @@ DATASET_NAME = {
     "bond_gen_100": "gen_100", "bond_gen_500": "gen_500", "bond_gen_1000": "gen_1000",
     "bond_gen_5000": "gen_5000", "bond_gen_10000": "gen_10000", "bond_gen_time": "gen_time",
     "anograph_darpa": "DARPA", "anograph_iscx": "ISCX",
+    **{f"snap_{g}_inj{r}": f"{name} {int(r)}%" for g, name in TRACK_GRAPHS for r in ("01", "05", "10")},
 }
 
 BOND_NAME = {
@@ -79,7 +101,10 @@ BOND_NAME = {
     "radar": "Radar", "scan": "SCAN",
 }
 OTHER_NAME = {"ada_gad": "ADA-GAD", "diffgad": "DiffGAD", "rare": "RARE",
-              "huge_gad": "HUGE-GAD", "f_fade": "F-FADE"}
+              "huge_gad": "HUGE-GAD", "f_fade": "F-FADE",
+              "sedanspot": "SedanSpot", "penminer": "PENminer",
+              "prem": "PREM", "gadam": "GADAM", "tam": "TAM",
+              "taddy": "TADDY", "strgnn": "StrGNN", "addgraph": "AddGraph", "dynwalk": "DynWalk"}
 VARIANT_NAME = {
     ("midas", "normal"): "MIDAS", ("midas", "relational"): "MIDAS-R",
     ("midas", "filtering"): "MIDAS-F",
@@ -95,7 +120,8 @@ REFERENCE = ("Random", "Degree", "IForest", "LOF")
 # they publish by the test labels ("Methods that select on test labels"), and
 # ones evaluated against a subset of the positives ("Data and splits"). The
 # comparable configuration carries the method's own name.
-NOT_RANKED = ("DiffGAD (test-selected)", "RARE (structural only)")
+NOT_RANKED = ("DiffGAD (test-selected)", "GeneralDyG (test-selected)", "GADY (test-selected)",
+              "RARE (structural only)")
 GRAPH_STREAM = {"AnoGraph", "AnoGraph-K"}      # score time windows, not edges
 
 STATUS_TEXT = {"oot": "out of time", "oom_gpu": "out of GPU memory",
@@ -121,6 +147,22 @@ def display_name(row):
         if select not in ("test_labels", "mean_over_timesteps"):
             raise KeyError(f"no display name for diffgad {p}; add it to tables.py")
         return "DiffGAD" if select == "mean_over_timesteps" else "DiffGAD (test-selected)"
+    if m == "generaldyg":
+        # As published, or campaign 2b's label-free configuration: last_epoch
+        # with its TIME_BUDGET_S (make_jobs.py). Nothing else has a name.
+        published = set(p) <= {"SELECT"} and p.get("SELECT", "test_labels") == "test_labels"
+        label_free = p == {"SELECT": "last_epoch", "TIME_BUDGET_S": TRACK_LABEL_FREE_BUDGET_S}
+        if not (published or label_free):
+            raise KeyError(f"no display name for generaldyg {p}; add it to tables.py")
+        return "GeneralDyG" if label_free else "GeneralDyG (test-selected)"
+    if m == "gady":
+        # As published, or campaign 2b's label-free configuration: last_epoch
+        # with its TIME_BUDGET_S (make_jobs.py). Nothing else has a name.
+        published = set(p) <= {"SELECT"} and p.get("SELECT", "test_labels") == "test_labels"
+        label_free = p == {"SELECT": "last_epoch", "TIME_BUDGET_S": TRACK_LABEL_FREE_BUDGET_S}
+        if not (published or label_free):
+            raise KeyError(f"no display name for gady {p}; add it to tables.py")
+        return "GADY" if label_free else "GADY (test-selected)"
     if m == "rare":
         task = p.get("TASK", "struct-anomaly")
         if task not in ("struct-anomaly", "all-anomaly"):
@@ -138,15 +180,33 @@ def config_key(row):
     return (row["method"], json.dumps(variant_params(row), sort_keys=True), row["dataset"])
 
 
+def never_started(row):
+    """A service that was created but never ran the method.
+
+    The runner writes `running` the moment its container starts, so a row
+    with an experiment and no status at all is a deployment failure (on
+    2026-12-04, one node's NVIDIA driver no longer matched its library and
+    the container could not be created), not an outcome of the method.
+    A run that was skipped or stopped at its time limit is an outcome."""
+    return (bool(row.get("experiment")) and not row.get("status")
+            and not row.get("skipped") and not row.get("timed_out"))
+
+
 def choose(rows):
-    """{(config_key, seed): row}, the highest-priority run of each seed."""
+    """{(config_key, seed): row}, the highest-priority run of each seed.
+
+    At equal priority the first row stands, except that a run which never
+    started gives way to a later attempt of the same seed (PROTOCOL.md,
+    "Reporting"). Every run that started keeps its outcome."""
     best = {}
     for r in rows:
         prio = PRIORITY.get(r.get("label"))
         if prio is None or "SEED" not in (r.get("params") or {}):
             continue
         key = (config_key(r), r["params"]["SEED"])
-        if key not in best or prio > PRIORITY[best[key]["label"]]:
+        held = best.get(key)
+        if (held is None or prio > PRIORITY[held["label"]]
+                or (prio == PRIORITY[held["label"]] and never_started(held) and not never_started(r))):
             best[key] = r
     return best
 
@@ -180,6 +240,28 @@ def failed_check(row):
     return "a verify check failed"
 
 
+def track_check(row):
+    """Why a completed, verified run on the snapshot track still does not count, or None.
+
+    The rule fixed in snapshot_track/make_jobs.py before campaign 1: the run
+    scores the test part (scored_split "test") and publishes exactly its
+    edges, and the evaluator scores all of them with the track's anomalies
+    among them (no score excluded as non-finite)."""
+    want = TRACK_TEST.get(row.get("dataset"))
+    if want is None:
+        return None
+    test, injected = want
+    if row.get("scored_split") != "test":
+        return f"scored split {row.get('scored_split')!r}, not the test part"
+    if row.get("scored_samples") != test:
+        return f"published {row.get('scored_samples')} scores; the test part has {test:,} edges"
+    m = row.get("metrics") or {}
+    if (m.get("num_samples"), m.get("num_anomalies")) != (test, injected):
+        return (f"evaluated {m.get('num_samples')} samples with {m.get('num_anomalies')} anomalies; "
+                f"the test part has {test:,} with {injected:,}")
+    return None
+
+
 def outcome(row, kinds, overrides, reasons):
     """(status, detail): status is 'ok' (detail: metrics) or a STATUS_TEXT key."""
     if row.get("skipped"):
@@ -191,6 +273,9 @@ def outcome(row, kinds, overrides, reasons):
     if st == "completed":
         if verify_failed(row, overrides):
             return "verify", reasons.get(pair(row)) or failed_check(row)
+        wrong = track_check(row)
+        if wrong:
+            return "verify", wrong
         return "ok", row.get("metrics") or {}
     if row.get("timed_out"):
         return "oot", "stopped at the time limit"
@@ -454,14 +539,18 @@ def complete_block(table, names, datasets, metric="auc_roc"):
 
 # ---------------------------------------------------------------- rendering
 
+def unscored_status(cell):
+    """The status a cell with no score shows: failed verification wins over the rest."""
+    sts = {v["status"] for v in cell["not_scored"].values()}
+    return "verify" if "verify" in sts else sorted(sts)[0] if sts else "failed"
+
+
 def fmt_cell(cell, metric="auc_roc"):
     if cell is None:
         return "--"
     s = cell.get(metric)
     if s is None:
-        sts = {v["status"] for v in cell["not_scored"].values()}
-        st = "verify" if "verify" in sts else sorted(sts)[0] if sts else "failed"
-        return SHORT[st]
+        return SHORT[unscored_status(cell)]
     txt = f"{s['mean']:.4f}"
     if cell["deterministic"]:
         txt += " (det.)"
@@ -530,6 +619,141 @@ def cost_markdown(table, names, datasets):
             row.append(txt)
         lines.append(f"| {n} | " + " | ".join(row) + " |")
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- LaTeX
+# The paper's tables (tables.tex), from the same cells as tables.md. Needs
+# booktabs and adjustbox. No cell is set in bold: the rank tests find no ranking
+# (PROTOCOL.md), and a bold best-per-column would state one.
+
+LATEX_SHORT = {"oot": "OOT", "oom_gpu": "OOM-G", "oom_host": "OOM-H",
+               "verify": "ver.", "failed": "fail"}
+LATEX_KEY = (r"Mean $\pm$ standard deviation over the seeds that gave a verified score; "
+             r"\dag{} one score vector at every seed; a superscript $n/5$ gives the seeds scored "
+             r"when fewer than five did; OOT out of time (4\,h); OOM-G and OOM-H out of GPU and "
+             r"host memory; ver.\ failed verification; -- not run (outside the method's declared "
+             r"datasets).")
+NOT_RANKED_WHY = {"DiffGAD (test-selected)": "selects what it publishes by the test labels",
+                  "GeneralDyG (test-selected)": "selects its checkpoint, and when to stop, by the test labels",
+                  "GADY (test-selected)": "selects its checkpoint, and when to stop, by the test labels",
+                  "RARE (structural only)": "is evaluated against the structural anomalies only"}
+
+_TEX_SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
+                "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}",
+                "^": r"\textasciicircum{}"}
+
+
+def tex(s):
+    """Text for a LaTeX cell, with every special character escaped."""
+    return "".join(_TEX_SPECIAL.get(c, c) for c in str(s))
+
+
+def _three(x):
+    """Three decimals, the leading zero dropped below 1 (.421)."""
+    s = f"{x:.3f}"
+    return s[1:] if s.startswith("0.") else s
+
+
+def latex_cell(cell, metric="auc_roc"):
+    if cell is None:
+        return "--"
+    s = cell.get(metric)
+    if s is None:
+        return LATEX_SHORT[unscored_status(cell)]
+    txt, marks = _three(s["mean"]), []
+    if cell["deterministic"]:
+        marks.append(r"\dag")
+    elif s["sd"] is not None:
+        txt += r"\,{\scriptsize$\pm$" + _three(s["sd"]) + "}"
+    if cell["scored"] < cell["seeds"]:
+        marks.append(f"{cell['scored']}/{cell['seeds']}")
+    if marks:
+        txt += r"\textsuperscript{" + ",".join(marks) + "}"
+    return txt
+
+
+def latex_rows(table, blocks, columns):
+    """One row per name; `blocks` of names are separated by a rule; `columns` are (dataset, metric)."""
+    out = []
+    for i, names in enumerate([b for b in blocks if b]):
+        if i:
+            out.append(r"\midrule")
+        out += [tex(n) + " & " + " & ".join(latex_cell(table.get((n, d)), m) for d, m in columns)
+                + r" \\" for n in names]
+    return out
+
+
+def latex_table(head, rows, n_cols, caption, label):
+    return "\n".join([r"\begin{table*}[t]", r"\centering", r"\small", r"\setlength{\tabcolsep}{3pt}",
+                      rf"\caption{{{caption}}}", rf"\label{{{label}}}",
+                      # Shrunk only when wider than the line: eight datasets with a
+                      # standard deviation each do not fit at full size.
+                      r"\begin{adjustbox}{max width=\linewidth}",
+                      rf"\begin{{tabular}}{{l{'c' * n_cols}}}", r"\toprule", *head, r"\midrule",
+                      *rows, r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table*}"])
+
+
+def not_ranked_sentence(names):
+    shown = [n for n in NOT_RANKED if n in names]
+    if not shown:
+        return ""
+    return (" Shown but not ranked (second block): "
+            + "; ".join(f"{tex(n)}, which {NOT_RANKED_WHY[n]}" for n in shown) + ".")
+
+
+def latex_static(table, names, datasets, metric, title, label):
+    detectors, references = split_reference(names)
+    blocks = [detectors, [n for n in NOT_RANKED if n in names], references]
+    head = ["Method & " + " & ".join(tex(DATASET_NAME[d]) for d in datasets) + r" \\"]
+    caption = (f"Static node anomaly detection, {title} over seeds 0--4. " + LATEX_KEY
+               + not_ranked_sentence(names)
+               + (" The last block holds the reference detectors." if references else ""))
+    return latex_table(head, latex_rows(table, blocks, [(d, metric) for d in datasets]),
+                       len(datasets), caption, label)
+
+
+def latex_streams(table, edge_names, graph_names, datasets, label):
+    metrics = (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"))
+    head = [" & " + " & ".join(rf"\multicolumn{{{len(metrics)}}}{{c}}{{{tex(DATASET_NAME[d])}}}"
+                              for d in datasets) + r" \\",
+            "".join(rf"\cmidrule(lr){{{2 + i * len(metrics)}-{1 + (i + 1) * len(metrics)}}}"
+                    for i in range(len(datasets))),
+            "Method & " + " & ".join(t for _ in datasets for _, t in metrics) + r" \\"]
+    columns = [(d, m) for d in datasets for m, _ in metrics]
+    caption = ("Anomaly detection on edge streams, over seeds 0--4. The first block scores edges, "
+               "the second scores time windows. " + LATEX_KEY)
+    return latex_table(head, latex_rows(table, [edge_names, graph_names], columns),
+                       len(columns), caption, label)
+
+
+def latex_ranks(tests, coverage, detectors, n_datasets, label):
+    """Coverage and the average AUROC rank in each block the rank test ran on."""
+    keys = [k for k, t in tests.items() if t]
+    head = [r"Method & Graphs scored (of " + str(n_datasets) + ")"
+            + "".join(f" & Rank, {len(tests[k]['datasets'])} graphs" for k in keys) + r" \\"]
+    rows = []
+    for n in sorted(detectors, key=lambda n: (-coverage.get(n, 0), n)):
+        ranks = [tests[k]["average_rank"].get(n) for k in keys]
+        rows.append(tex(n) + f" & {coverage.get(n, 0)}"
+                    + "".join(" & --" if r is None else f" & {r:.2f}" for r in ranks) + r" \\")
+    def p_text(t):
+        return "not computable" if t["friedman_p"] is None else f"$p = {t['friedman_p']:.2f}$"
+    stats = "; ".join(f"over {len(tests[k]['datasets'])} graphs and {tests[k]['methods']} methods, "
+                      f"Friedman {p_text(tests[k])} and Nemenyi critical difference "
+                      f"{tests[k]['nemenyi_cd']:.2f} at $\\alpha = {tests[k]['alpha']}$" for k in keys)
+    rejected = [k for k in keys if tests[k]["friedman_p"] is not None
+                and tests[k]["friedman_p"] < tests[k]["alpha"]]
+    if not keys:
+        verdict = ""
+    elif rejected:
+        verdict = ("The Friedman test rejects equal performance over "
+                   + " and ".join(f"{len(tests[k]['datasets'])} graphs" for k in rejected) + ".")
+    else:
+        verdict = "No test rejects equal performance, so the ranks order nothing."
+    caption = ("Static node detectors: graphs with a verified AUROC, and the average AUROC rank "
+               "over the graphs every ranked method scored (1 is best; -- not in that block). "
+               + (stats[0].upper() + stats[1:] + ". " if stats else "") + verdict)
+    return latex_table(head, rows, 1 + len(keys), caption, label)
 
 
 def cd_diagram(test, path):
@@ -655,6 +879,7 @@ def main() -> int:
     edge_names = names_for(STREAMS, main_t, lambda n: n not in GRAPH_STREAM)
     graph_names = names_for(STREAMS, main_t, lambda n: n in GRAPH_STREAM)
     gen_names = names_for(GENERATED, cost_t)
+    track_names = names_for(TRACK, main_t)
 
     # The CPU reruns of the GPU out-of-memory pairs, a supplementary table.
     cpu_rows = [dict(r, label="phase-a") for r in rows if r.get("label") == "a2-oom-cpu"]
@@ -671,6 +896,14 @@ def main() -> int:
     prime_t = cells(choose(prime_rows), SEEDS, oom_kinds(prime_rows), overrides, reasons, inert)
     prime_names = sorted({n for n, _ in prime_t})
 
+    # AnoGraph under patches/0003's universal hash family (opt-universal-hash),
+    # beside upstream's hash. Neither these runs nor their controls (label
+    # "universal-hash-control", the default family at seed 0) have a PRIORITY,
+    # so neither fills a main cell.
+    uni_rows = [dict(r, label="phase-a") for r in rows if r.get("label") == "universal-hash"]
+    uni_t = cells(choose(uni_rows), SEEDS, oom_kinds(uni_rows), overrides, reasons, inert)
+    uni_names = sorted({n for n, _ in uni_t})
+
     coverage = {n: sum(scored(main_t.get((n, d))) for d in STATIC) for n in static_names}
     detectors, references = split_reference(static_names)
     full = complete_block(main_t, detectors, STATIC)
@@ -678,6 +911,20 @@ def main() -> int:
     tests = {"all_8": rank_test(main_t, full, STATIC) if len(full) >= 3 else None}
     block7 = complete_block(main_t, detectors, no_flickr)
     tests["without_flickr"] = rank_test(main_t, block7, no_flickr) if len(block7) >= 3 else None
+
+    # The snapshot track ranks over the datasets every compared method scored:
+    # first the methods that scored all 12, then every method that scored any
+    # over the datasets all of those scored (GeneralDyG's and GADY's upstream
+    # code take some graphs only), each with its coverage beside it. A method
+    # that scored none is in the coverage table, not in a test, so it cannot
+    # empty the shared set; a NOT_RANKED configuration is shown, not ranked.
+    track_cov = {n: sum(scored(main_t.get((n, d))) for d in TRACK) for n in track_names}
+    track_ranked = [n for n in split_reference(track_names)[0] if track_cov[n]]
+    track_full = complete_block(main_t, track_ranked, TRACK)
+    track_shared = [d for d in TRACK if all(scored(main_t.get((n, d))) for n in track_ranked)]
+    track_tests = {"all_12": rank_test(main_t, track_full, TRACK) if len(track_full) >= 3 else None}
+    if len(track_full) < len(track_ranked) and len(track_ranked) >= 3 and len(track_shared) >= 2:
+        track_tests["shared"] = rank_test(main_t, track_ranked, track_shared)
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -722,8 +969,31 @@ def main() -> int:
                f"## Graph stream (time windows), {title}", "", markdown(main_t, graph_names, STREAMS, metric), ""]
     md += ["## Streams, samples scored (anomalies among them)", "",
            "F-FADE scores the stream after its setup prefix; the graph-stream variants score",
-           "time windows, not edges. Where seeds differ, each count is listed.", "",
+           "time windows, not edges. SedanSpot scores every edge, its first 10,000 as 0 while",
+           "its sample fills. Where seeds differ, each count is listed.", "",
            samples_markdown(main_t, edge_names + graph_names, STREAMS), ""]
+    if track_names:
+        md += ["## Snapshot track", "",
+               "One copy of each graph, the first half of its snapshots for training and the",
+               "test half scored, anomalies injected at 1, 5 and 10% (datasets/SNAPSHOT_TRACK.md).",
+               "A run counts only if it publishes exactly the test part and the evaluator scores",
+               "all of it (benchmark/snapshot_track/make_jobs.py); otherwise `verify`.", ""]
+        for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"), ("recall_at_k", "Recall@k")):
+            md += [f"## Snapshot track, {title}", "", markdown(main_t, track_names, TRACK, metric), ""]
+        md += ["## Snapshot track, samples scored (anomalies among them)", "",
+               samples_markdown(main_t, track_names, TRACK), "",
+               "## Coverage (snapshot track, datasets scored of 12)", "",
+               "| Method | Scored |", "|---|---|"] + [
+               f"| {n} | {c} |" for n, c in sorted(track_cov.items(), key=lambda kv: (-kv[1], kv[0]))] + [""]
+        for key, t in track_tests.items():
+            if t:
+                p_text = "not computable" if t["friedman_p"] is None else f"{t['friedman_p']:.3g}"
+                md += [f"## Ranks, snapshot track AUROC ({key}: {len(t['datasets'])} datasets, {t['methods']} methods)", "",
+                       f"Friedman p = {p_text}; Nemenyi CD = {t['nemenyi_cd']:.2f} at alpha {t['alpha']}.", "",
+                       "| Method | Average rank |", "|---|---|"] + [f"| {n} | {r:.2f} |" for n, r in t["average_rank"].items()] + [""]
+                cd_diagram(t, out / f"cd-track-{key}.png")
+        md += ["## Cost, snapshot track (median over scored seeds)", "",
+               cost_markdown(main_t, track_names, TRACK), ""]
     md += ["## Cost, static node (median over scored seeds)", "", cost_markdown(main_t, static_names, STATIC), "",
            "## Cost, generated graphs (seed 0)", "", cost_markdown(cost_t, gen_names, GENERATED), "",
            "## Cost, streams (median over scored seeds)", "", cost_markdown(main_t, edge_names + graph_names, STREAMS), "",
@@ -736,15 +1006,31 @@ def main() -> int:
                "is a multiple of 1024 but not of 1021); at 31 buckets AnoGraph splits them by id",
                "mod 31 at every seed, so its seed changes almost nothing (methods/*/README.md).", "",
                beside_markdown(main_t, prime_t, prime_names, STREAMS, "prime"), ""]
+    if uni_t:
+        md += ["## Supplementary: AnoGraph with a hash that draws a split per seed", "",
+               "Upstream's hash beside ((a*x + b) mod (2^31 - 1)) mod 32 (patches/0003, not",
+               "upstream's method), seeds 0-4. Upstream's hash splits node ids by their value",
+               "mod 32, or a coarser power of two, at every seed (methods/anograph/README.md).", "",
+               beside_markdown(main_t, uni_t, uni_names, STREAMS, "universal"), ""]
     text = "\n".join(md)
+    latex = "\n\n".join(
+        ["% Generated by benchmark/tables.py from the campaign records; do not edit.\n"
+         "% Needs \\usepackage{booktabs} and \\usepackage{adjustbox}."]
+        + [latex_static(main_t, static_names, STATIC, metric, title, f"tab:static-{metric.replace('_', '-')}")
+           for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"))]
+        + [latex_streams(main_t, edge_names, graph_names, STREAMS, "tab:streams"),
+           latex_ranks(tests, coverage, detectors, len(STATIC), "tab:static-ranks")]) + "\n"
     blob = json.dumps({"static": {f"{n}|{d}": c for (n, d), c in main_t.items()},
                        "cost_generated": {f"{n}|{d}": c for (n, d), c in cost_t.items() if d in GENERATED},
                        "cpu_supplement": {f"{n}|{d}": c for (n, d), c in cpu_t.items()},
                        "coverage": coverage, "rank_tests": tests, "versus_reference": vs,
                        "repeats": reps,
-                       "prime_buckets": {f"{n}|{d}": c for (n, d), c in prime_t.items()}},
+                       "track": {f"{n}|{d}": c for (n, d), c in main_t.items() if d in TRACK},
+                       "track_coverage": track_cov, "track_rank_tests": track_tests,
+                       "prime_buckets": {f"{n}|{d}": c for (n, d), c in prime_t.items()},
+                       "universal_hash": {f"{n}|{d}": c for (n, d), c in uni_t.items()}},
                       indent=1, sort_keys=True)
-    for name, content in (("tables.md", text), ("tables.json", blob)):
+    for name, content in (("tables.md", text), ("tables.json", blob), ("tables.tex", latex)):
         assert_private(content, name)
         (out / name).write_text(content + "\n")
     print(f"[OK] {len(main_t)} cells, {len(cost_t)} cost cells -> {out}")
@@ -752,6 +1038,11 @@ def main() -> int:
         if t:
             print(f"[INFO] ranks {key}: {t['methods']} methods x {len(t['datasets'])} datasets, "
                   f"Friedman p {t['friedman_p']:.3g}, CD {t['nemenyi_cd']:.2f}")
+    for key, t in track_tests.items():
+        if t:
+            p_text = "n/a" if t["friedman_p"] is None else f"{t['friedman_p']:.3g}"
+            print(f"[INFO] track ranks {key}: {t['methods']} methods x {len(t['datasets'])} datasets, "
+                  f"Friedman p {p_text}, CD {t['nemenyi_cd']:.2f}")
     return 0
 
 

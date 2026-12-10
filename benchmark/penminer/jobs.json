@@ -1,0 +1,112 @@
+[
+ {
+  "method": "penminer",
+  "dataset": "anograph_darpa",
+  "label": "penminer",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_darpa",
+  "label": "penminer",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_darpa",
+  "label": "penminer",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_darpa",
+  "label": "penminer",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_darpa",
+  "label": "penminer",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_iscx",
+  "label": "penminer",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_iscx",
+  "label": "penminer",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_iscx",
+  "label": "penminer",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_iscx",
+  "label": "penminer",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "penminer",
+  "dataset": "anograph_iscx",
+  "label": "penminer",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ }
+]

@@ -65,6 +65,28 @@ cached in the container at
 `data/percent/<dataset>_<train_per>_<anomaly_per>.pkl` and reused when the same
 two ratios come round again.
 
+### The snapshot track
+
+The `snap_<graph>_inj<rate>` datasets (`datasets/SNAPSHOT_TRACK.md`) are the
+input every snapshot method is to share: one edge stream per graph and rate,
+already cleaned, cut into snapshots and injected, by TADDY's own cleaning and
+generator with two corrections. On one of them (`graflag_runner.is_track()`)
+this script skips its preprocessing and `anomaly_generation` and writes
+upstream's pickle straight from `edges.csv` (`track_pickle()`): each
+snapshot's edges and labels, and `headtail` from the training snapshots.
+`_ANOMALY_PER` and `_TRAIN_PER` take the track's values, since the track
+fixes both; `dataset_info.track` records the graph, rate, data seed and the
+file's sha256. TADDY builds each snapshot's adjacency from that snapshot's
+rows, injected ones included, on either input. `tests/test_taddy_track.py`
+checks the pickle against the track.
+
+On a three-node GPU cluster (2026-12-05) one smoke run on `snap_uci_inj10`, at seed 0 with the defaults and alone on its node, passed gates 2 to 4: all 7,521
+test edges scored (683 injected), `scored_split` "test", AUROC 0.8357 and
+AUPRC 0.4072, 872 s, 4,653 MB, `graflag verify` 0 failed and 1 warned. The
+warning was that TADDY recorded no AUC of its own to cross-check; the script
+now records upstream's `TOTAL AUC` (`DynADModel.evaluate`) over exactly the
+published predictions as `summary.test_auc`, so later runs are cross-checked.
+
 ## Scores
 
 `result_type` is `TEMPORAL_EDGE_ANOMALY_SCORES`: one list of scores per test

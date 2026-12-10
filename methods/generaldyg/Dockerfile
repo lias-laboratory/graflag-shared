@@ -73,6 +73,8 @@ RUN git -C src apply --verbose /app/patches/generate-datasets-indent.patch \
 
 # Copy GraFlag integration files
 COPY methods/generaldyg/train_graflag.py ./train_graflag.py
+COPY methods/generaldyg/track_input.py ./track_input.py
+COPY methods/generaldyg/epoch_rule.py ./epoch_rule.py
 
 # Copy custom libraries
 # Where the GraFlag libraries come from. `local` (the default) installs the

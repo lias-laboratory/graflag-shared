@@ -52,8 +52,9 @@ without the model having generalised to anything. A previous run reported
 comparable with a method that scores only held-out edges.
 
 Scoring only `data_df.iloc[init_size:]` would fix it, and would discard no
-anomalies at all. That changes what the method reports, so it is recorded here
-rather than applied.
+anomalies at all. That changes what the method reports, so on these datasets
+it is recorded here rather than applied. On the snapshot track it is applied
+(below), since there is no earlier number to stay comparable with.
 
 A second consequence of the single fit: a node that first appears in the
 second half has degree 0 in the initial graph and no walks, so its feature row
@@ -111,9 +112,9 @@ annotated type and drops a stale key instead of failing.
 
 ## Datasets
 
-`SUPPORTED_DATASETS=*_snapshot`, which is documentation only -- GraFlag never
-enforces it, and any dataset `graflag_runner.load_dataset()` can read will be
-attempted. Present in this repository:
+`SUPPORTED_DATASETS=*_snapshot,snap_*`. `graflag_runner` refuses to start
+on a dataset no pattern matches. The `*_snapshot` datasets in this
+repository:
 
 | Dataset | Size | Edges | Anomalies |
 |---|---|---|---|
@@ -124,6 +125,24 @@ attempted. Present in this repository:
 
 `email_snapshot` is the one to smoke-test with. Nothing here is CUDA-bound, so
 runtime scales with the edge count.
+
+### The snapshot track
+
+On a `snap_*` dataset, the input every snapshot method is to share
+(`datasets/SNAPSHOT_TRACK.md`), the track fixes the split. The graph, the
+walks, the autoencoder and K-means are fitted on the training snapshots,
+which hold no anomaly, instead of the first `_INIT_PERCENT` of the stream
+(which plays no part there), and only the test snapshots are scored and
+published: `scored_split` is `test`, `fitted_on_edges` says how many rows
+the fit saw, and `dataset_info.track` records the graph, rate, data seed and
+the file's sha256. The cold-node limitation above still holds: a node first
+seen in the test part has no walks. `tests/test_dynwalk_track.py` runs
+`main()` on a small track.
+
+On a three-node GPU cluster (2026-12-05) one smoke run on `snap_uci_inj10`, at seed 0 with the defaults and alone on its node, passed gates 2 to 4: all 7,521
+test edges scored (683 injected), `scored_split` "test", AUROC 0.5655 and
+AUPRC 0.1077, 12 s, 407 MB, `graflag verify` 0 failed, 0 warned. A local run
+of the same code on the same file gave the same AUROC and AUPRC.
 
 ## Scores
 

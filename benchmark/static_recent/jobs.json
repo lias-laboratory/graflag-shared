@@ -1,0 +1,906 @@
+[
+ {
+  "method": "prem",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_flickr",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_amazon",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_reddit",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_weibo",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_cora",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_enron",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_disney",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books",
+  "label": "static-recent",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false,
+  "repeat": 3
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_inj_cora",
+  "label": "gpu-repeat",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false,
+  "repeat": 3
+ }
+]

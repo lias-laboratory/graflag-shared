@@ -1,0 +1,68 @@
+[
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "gady",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "generaldyg",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ }
+]

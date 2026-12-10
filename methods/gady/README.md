@@ -63,7 +63,7 @@ savepoint was re-read once per batch instead of once per partition.
   are upstream's statistic, the mean of per-batch AUCs over consecutive batches
   of `_BS` (200) test edges. `graflag evaluate` computes one AUC over every
   published score, which is a different number for the same scores: on the
-  three-node GPU cluster (2026-11-17, `gady_email_dnc`, 200 epochs) 0.9810 against
+  three-node GPU cluster (2026-11-17, `gady_email_dnc`, 50 epochs, early-stopped after 8) 0.9810 against
   0.9788. The summary declares `auc_batch_size`, and `graflag verify`
   recomputes the batch mean from the published scores: 0.9809881184222453,
   equal to the reported `best_auc` in every digit. Quote the evaluator's
@@ -189,6 +189,72 @@ Upstream's `get_data_settings` (`utils/utils.py:5`) knows exactly four names —
 `if/elif` chain for anything else, raising `UnboundLocalError`. A fourth
 dataset needs an entry there, not just one in `DATASET_CONFIG`.
 
+### The snapshot track
+
+`snap_uci_*`, `snap_btc_alpha_*` and `snap_btc_otc_*`
+(`datasets/SNAPSHOT_TRACK.md`) are also accepted; `snap_digg_*` is not,
+since upstream has no settings for `digg`. On a track dataset
+`data_loader.write_track_data()` takes the place of `prepare_data.py`: the
+track is already cleaned, split and injected, so it is written out in the
+format `prepare_data.py` produces and `preproc_new.py` and training run
+unchanged. Rows are `[u, i, ts, label, idx]` with the label inverted (1 for
+a normal edge, as upstream stores it; `get_data` flips it back), edge
+indices from 1 over the whole stream, and node ids shifted to start at 1, as
+upstream's raw files do. Training is the track's training snapshots, test the
+rest, so `_TRAIN_PER` plays no part, and `_ANOMALY_PER` is set to the track's
+rate. The summary records `input: "snapshot track"` and the track's graph,
+rate, data seed and `edges.csv` sha256.
+
+#### A local check that measured the wrong environment
+
+On 2026-12-06 GADY was run locally, one epoch at seed 0, on
+`snap_uci_inj10`, `snap_btc_alpha_inj10` and `snap_btc_otc_inj10`, and
+stopped a few seconds into its first epoch each time, with CUDA's assertion
+`input_val >= zero && input_val <= one` at `g_losses.append(g_loss.item())`.
+A hook on `GenFGANLoss` showed why: at the first generator step all four
+generator outputs had zero spread across the batch, so the loss's `beta / DL`
+was infinite and the generator's weights turned NaN.
+
+Those runs used a local image with torch 2.4.0, not this method's image,
+which pins torch 1.9.0. The same hooked check on `gady_email_dnc` in that
+image collapses the same way, at the same step, while this method's own
+image trains on `gady_email_dnc` on the cluster with a finite generator loss
+(18.2169 in epoch 1, `exp__gady__gady_email_dnc__20261117_111838`). The
+local failures therefore describe the environment they ran in, not GADY.
+They were recorded here for a few hours as GADY's behaviour on the track
+(commits 7660001 and b75763b) and are withdrawn; what GADY does on the track
+is what its runs in its own image show (`benchmark/snapshot_track/`). A
+check of a method belongs in the method's image.
+
+#### In this method's own image, the seed decides
+
+On the three-node GPU cluster, in this image (torch 1.9.0), one epoch unless
+stated:
+
+| Input | `_SEED` | Outcome | Experiment |
+|---|---|---|---|
+| `snap_uci_inj10` | 0 | stopped in epoch 1 (as published; label-free, 3 epochs, likewise) | `exp__gady__snap_uci_inj10__20261206_114137`, `..._115024` |
+| `snap_btc_alpha_inj10` | 0 | stopped in epoch 1 | `exp__gady__snap_btc_alpha_inj10__20261210_093648` |
+| `snap_btc_otc_inj10` | 0 | stopped in epoch 1 | `exp__gady__snap_btc_otc_inj10__20261210_095644` |
+| `gady_uci` (upstream's preparation) | 0 | stopped in epoch 1 | `exp__gady__gady_uci__20261210_093644` |
+| `gady_btc_alpha` (upstream's preparation) | 0 | stopped in epoch 1 | `exp__gady__gady_btc_alpha__20261210_093646` |
+| `gady_email_dnc` | 0 | stopped in epoch 1 | `exp__gady__gady_email_dnc__20261210_104103` |
+| `snap_uci_inj10` | 142 | completed, verify 0 failed: 7,521 scores, 683 anomalies, AUROC 0.8338 (`best_auc` 0.8518) | `exp__gady__snap_uci_inj10__20261210_104107` |
+| `gady_uci` (upstream's preparation) | 142 | completed, verify 0 failed: 19,747 scores, 1,796 anomalies, AUROC 0.9213 (`best_auc` 0.9357) | `exp__gady__gady_uci__20261210_104105` |
+| `gady_email_dnc` | 142 | completed, 50 epochs early-stopped after 8 (2026-11-17) | `exp__gady__gady_email_dnc__20261117_111838` |
+
+Every stop is the same CUDA assertion, `input_val >= zero && input_val <=
+one` (an input to `GenFGANLoss`'s BCE outside [0, 1]), surfacing at
+`g_loss.backward()` or at the next CUDA call. The failure follows the seed,
+not the input: seed 0 stops GADY at its first generator step on every input
+tried, upstream's own preparation and `email_dnc` included, and seed 142, the
+`.env` default, trains on `uci` from either preparation. What happens inside
+the generator in this image was not measured; the hook described above ran
+in the torch 2.4 image. The snapshot track's campaign runs seeds 0 to 4 as
+fixed before these checks (`benchmark/snapshot_track/make_jobs.py`); a seed
+at which GADY stops is a failed run in its tables, kept as it is
+(`benchmark/PROTOCOL.md`: a run that started keeps its outcome).
+
 ## Scores
 
 `EDGE_STREAM_ANOMALY_SCORES`. The score is the discriminator's output from
@@ -215,6 +281,43 @@ The last evaluation batch is dropped when `pos_features` holds one entry fewer
 than there are test batches, which is how upstream's own loop is written
 (`range(num_test_batch - 1)`). The scores then cover every test edge except
 that final partial batch.
+
+## A label-free configuration
+
+`_SELECT=last_epoch` trains the configured `_N_EPOCH` (50) with no early
+stopping and publishes the last epoch's scores. Upstream's rule
+(`train.py:177, 320-342`) reads the test labels twice: it keeps the epoch
+with the best test AP and stops after `_PATIENCE` (5) epochs without
+improving on it. This removes both and changes nothing else.
+`_SELECT=test_labels`, upstream's rule, stays the default and is what every
+run above used. The rule is `epoch_rule.py`, the same as GeneralDyG's; it was
+fixed on 2026-12-06, before any run with it, under the benchmark protocol's
+rule for methods that select on test labels (`benchmark/PROTOCOL.md`).
+`_N_RUNS` other than 1 is refused under `last_epoch`: across runs upstream
+keeps the best AP as well, and a label-free choice among runs is not defined
+here.
+
+Upstream's rule is replayed over the epochs that ran: each entry of
+`training_info.runs` records the `selection` -- `label_selected_epoch`,
+`label_selected_ap` and `label_selected_roc` (the epoch upstream's rule would
+have published, its AP and its batch-mean AUC), `label_stop_epoch`, and the
+per-epoch `ap_by_epoch` and `roc_by_epoch` -- so a `last_epoch` run measures
+the gain from selecting on the labels on its own training. None of those keys
+contains `auc`, so `graflag verify` cannot match a wrong score vector against
+the label-selected value. Under `last_epoch` the published epoch's numbers are
+`test_auc` and `test_ap`; `best_auc` and `best_ap` appear only under
+`test_labels`, where they describe the published epoch.
+
+`_TIME_BUDGET_S` (default 0, none) bounds a `last_epoch` run in seconds of
+running time from the script's start, data preparation included: before
+each epoch after the first, the run stops if the time so far plus the
+longest epoch yet and a quarter more would pass the budget, and publishes
+the last epoch it completed. It is refused under `test_labels`. Each run's
+entry records `stopped_by` (`epochs`, `early_stopping` or `time_budget`),
+`time_budget_s` and `epoch_s`. GADY's epochs took 5.5 min on
+`gady_email_dnc` (2026-11-17), so its 50 come to about 4.6 h there. The
+budget is `epoch_rule.TimeBudget`, shared with GeneralDyG, and was added on
+2026-12-10 before any campaign run with `last_epoch`.
 
 ## Logs
 

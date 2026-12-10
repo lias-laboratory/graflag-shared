@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Write the snapshot track's job lists.
+
+    python3 benchmark/snapshot_track/make_jobs.py   # writes smoke.json and campaign-1.json
+    python3 benchmark/snapshot_track/make_jobs.py campaign-2a BUILDS.json   # or campaign-2b
+
+Phase B's shared input (datasets/SNAPSHOT_TRACK.md) is read by TADDY,
+StrGNN, AddGraph, DynWalk, GADY and GeneralDyG through adapters checked by
+unit tests and, for AddGraph and DynWalk, by local runs on snap_uci_inj10.
+
+smoke.json: gates 2 to 4 for each adapter, one run per method at seed 0,
+each building its image from the share (synced from one commit first, by
+the private after.sh) and alone on its node. Label "track-smoke".
+GeneralDyG's upstream code takes btc_alpha and btc_otc only, so it runs on
+snap_btc_alpha_inj10; the five others on snap_uci_inj10. The first stage
+(2026-12-05) shipped the code of TADDY, StrGNN, AddGraph and DynWalk, and
+those four passed; GADY and GeneralDyG were refused at startup by the share's
+older code and run in a second stage once their adapters are committed.
+
+Fixed in advance, for every smoke run:
+
+* it completes and graflag verify reports 0 failed;
+* its summary says scored_split "test", and it publishes every edge of the
+  test part, no more: on snap_uci_inj10 7,521 scores of which 683 are
+  anomalies (6,838 normal, 683 injected), on snap_btc_alpha_inj10 7,836 of
+  which 712;
+* reported: AUROC, AUPRC, run time, peak memory.
+
+campaign-1.json (decided 2026-12-06, after the first smoke stage and before
+any campaign run): the four methods that passed it, TADDY, StrGNN, AddGraph
+and DynWalk, on all 12 track datasets, seeds 0 to 4, at their .env defaults:
+240 runs, label "track". The data seed is 0 for every run (the track is one
+fixed copy); the seed is the method's. TADDY, StrGNN and AddGraph hold their
+node's GPU, DynWalk runs on the CPU with --exclusive, so every run is alone
+on its node. Each image is built once, by its method's first job, from the
+share synced from one commit. Under benchmark/PROTOCOL.md: 4 h of running
+time per run, and when a configuration's first seed runs out of time or
+memory its other seeds are recorded as skipped. Longest expected first:
+StrGNN, TADDY, AddGraph, DynWalk, and within each digg, btc_otc, btc_alpha,
+uci, 10%, 5%, 1%. Rules:
+
+* a run counts only if it completes, graflag verify reports 0 failed, its
+  summary says scored_split "test", and it publishes exactly the test part
+  (TEST_EDGES below, from each dataset's track.json); one that does not is
+  reported with the check it failed, never with its AUROC;
+* reported per method and dataset: AUROC (primary) and AUPRC, mean and sd
+  over the seeds, Recall@k, run time and peak memory; out of time and out of
+  memory as such; validation/seed_check.py on every configuration;
+* ranks (Friedman, then Nemenyi) over the datasets every compared method
+  finished, with each method's coverage beside them.
+
+campaign-2a.json and campaign-2b.json (decided 2026-12-06, before any run
+of either): GADY and GeneralDyG under campaign 1's rules, on the datasets
+their upstream code takes -- GADY uci, btc_alpha and btc_otc, GeneralDyG
+btc_alpha and btc_otc, each at 1, 5 and 10%, seeds 0 to 4. Both select what
+they publish by the test labels, so under PROTOCOL.md ("Methods that select
+on test labels"):
+
+* 2a: GeneralDyG and GADY as published (SELECT=test_labels), label
+  "track", each image built once by its method's first job.
+* 2b, after 2a: their label-free configurations (SELECT=last_epoch: the
+  configured epochs -- GeneralDyG 200, GADY 50 -- or as many as fit in
+  TIME_BUDGET_S, with no early stopping, the last epoch completed
+  published), label "track", on 2a's images. These are the configurations
+  in the rank tests; the as-published rows are shown beside the ranks, not
+  in them. TIME_BUDGET_S is the 4 h less MARGIN_S for scoring and writing
+  the results, the same for every job; GeneralDyG charges a reused pickle's
+  recorded build time to it itself. Added 2026-12-10, before any campaign
+  run: check runs measured 131 to 136 s per GeneralDyG epoch on
+  snap_btc_alpha_inj10, so its 200 epochs (about 7.4 h) would have timed out
+  on every run (epoch_rule.TimeBudget in both methods).
+* GeneralDyG's pickle (upstream's generator, about 2 h on btc_alpha) is a
+  function of the dataset and the seed, and a run reuses one that exists.
+  The 4 h budget covers the build for every run ("A preprocessing cache
+  counts against the budget"): a job whose pickle exists when its stage is
+  written gets timeout_s = 4 h minus that build's time, read from the
+  builder's own log by pickle_builds.py. In 2a only snap_btc_alpha_inj10 at
+  seed 0 has one (built by the smoke run); in 2b, every pickle 2a built.
+* reported as in campaign 1, with GeneralDyG's selection gain on each 2b
+  run's own training (label_selected_roc against its published AUROC) and
+  each 2b run's pickle reuse stated.
+"""
+import json
+from pathlib import Path
+
+# (test edges, injected edges) per dataset, from its track.json. benchmark/tables.py
+# reads it too: a run that publishes anything else does not count.
+TEST_EDGES = {
+    "snap_uci_inj01": (6906, 68), "snap_uci_inj05": (7179, 341), "snap_uci_inj10": (7521, 683),
+    "snap_btc_alpha_inj01": (7195, 71), "snap_btc_alpha_inj05": (7480, 356),
+    "snap_btc_alpha_inj10": (7836, 712),
+    "snap_btc_otc_inj01": (11606, 114), "snap_btc_otc_inj05": (12066, 574),
+    "snap_btc_otc_inj10": (12641, 1149),
+    "snap_digg_inj01": (43586, 431), "snap_digg_inj05": (45312, 2157), "snap_digg_inj10": (47470, 4315),
+}
+GRAPHS = ("digg", "btc_otc", "btc_alpha", "uci")       # largest first
+RATES = ("10", "05", "01")
+
+SMOKE = (("taddy", "snap_uci_inj10", True), ("strgnn", "snap_uci_inj10", True),
+         ("addgraph", "snap_uci_inj10", True), ("dynwalk", "snap_uci_inj10", False),
+         ("gady", "snap_uci_inj10", True), ("generaldyg", "snap_btc_alpha_inj10", True))  # (method, dataset, needs a GPU)
+CAMPAIGN_1 = (("strgnn", True), ("taddy", True), ("addgraph", True), ("dynwalk", False))
+BUDGET_S = 4 * 3600
+MARGIN_S = 15 * 60      # of a label-free run's budget, kept for its final scoring and writing
+GENERALDYG_GRAPHS = ("btc_otc", "btc_alpha")            # upstream's split_indices covers these two
+GADY_GRAPHS = ("btc_otc", "btc_alpha", "uci")           # upstream's preparation covers these three
+
+
+def smoke_jobs():
+    return [{"method": m, "dataset": d, "label": "track-smoke", "params": {"SEED": 0},
+             "gpu": gpu, "exclusive": True, "build": True}
+            for m, d, gpu in SMOKE]
+
+
+def campaign_jobs(methods):
+    jobs = [{"method": m, "dataset": f"snap_{g}_inj{r}", "label": "track", "params": {"SEED": seed},
+             "gpu": gpu, "exclusive": True, "build": True}
+            for m, gpu in methods for g in GRAPHS for r in RATES for seed in range(5)]
+    assert {j["dataset"] for j in jobs} == set(TEST_EDGES)
+    return jobs
+
+
+def campaign2_jobs(stage, builds):
+    """Stage "a" or "b" of campaign 2; `builds` is pickle_builds.py's table."""
+    def generaldyg(select, build):
+        jobs = []
+        for g in GENERALDYG_GRAPHS:
+            for r in RATES:
+                for seed in range(5):
+                    job = {"method": "generaldyg", "dataset": f"snap_{g}_inj{r}", "label": "track",
+                           "params": {"SEED": seed, "SELECT": select},
+                           "gpu": True, "exclusive": True, "build": build}
+                    built = builds.get(f"{job['dataset']}/{seed}")
+                    if built is not None:
+                        if not 0 < built["build_s"] < BUDGET_S:
+                            raise ValueError(f"{job['dataset']} seed {seed}: build time {built['build_s']} s")
+                        job["timeout_s"] = round(BUDGET_S - built["build_s"])
+                    jobs.append(job)
+        return jobs
+    def gady(select, build):
+        return [{"method": "gady", "dataset": f"snap_{g}_inj{r}", "label": "track",
+                 "params": {"SEED": seed, "SELECT": select}, "gpu": True, "exclusive": True, "build": build}
+                for g in GADY_GRAPHS for r in RATES for seed in range(5)]
+    if stage == "a":
+        jobs = generaldyg("test_labels", True) + gady("test_labels", True)
+    elif stage == "b":
+        jobs = generaldyg("last_epoch", False) + gady("last_epoch", False)
+        for job in jobs:
+            job["params"]["TIME_BUDGET_S"] = BUDGET_S - MARGIN_S
+    else:
+        raise ValueError(f"stage {stage!r}: a or b")
+    assert {j["dataset"] for j in jobs} <= set(TEST_EDGES)
+    return jobs
+
+
+def write(name, jobs):
+    out = Path(__file__).with_name(name)
+    out.write_text(json.dumps(jobs, indent=1) + "\n")
+    print(f"[OK] {len(jobs)} runs -> {out}")
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] in ("campaign-2a", "campaign-2b"):
+        write(f"{sys.argv[1]}.json", campaign2_jobs(sys.argv[1][-1], json.loads(Path(sys.argv[2]).read_text())))
+    elif len(sys.argv) == 1:
+        write("smoke.json", smoke_jobs())
+        write("campaign-1.json", campaign_jobs(CAMPAIGN_1))
+    else:
+        raise SystemExit(__doc__.split("\n\n")[1])

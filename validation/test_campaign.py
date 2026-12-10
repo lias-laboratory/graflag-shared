@@ -17,7 +17,11 @@ No cluster and no network: campaign.py runs against a fake GraFlag whose
   - --resume refusing to start when the share cannot be scanned;
   - the drain file;
   - "exclusive": passed to graflag only when a job sets it, and part of the
-    adoption match.
+    adoption match;
+  - a method's other jobs start once its first job's service exists (its
+    image is built and pushed), not when that first run ends, an adopted
+    first run included;
+  - --since, adopting runs of a campaign whose log records no row yet.
 """
 import importlib.util, itertools, json, re, sys, tempfile, threading, time
 from datetime import datetime, timedelta, timezone
@@ -41,7 +45,10 @@ METHODS = {"slow": (0.0, 3.0, "completed", None, []),
            "oomgpu": (0.0, 0.1, "failed", "RuntimeError: Method execution failed with exit code 1", GPU_LOG),
            "oomhost": (0.0, 0.1, "failed", "RuntimeError: Method execution failed with exit code 137", ["Starting training...", "Killed"]),
            "oomnode": (0.0, 0.1, "failed", None, []),
-           "killed": (0.0, 0.1, "failed", None, [])}
+           "killed": (0.0, 0.1, "failed", None, []),
+           "deploy": (0.0, 6.0, "completed", None, [])}   # longer than the workers' 2 s stagger x 2
+BUILD_S = 0.5                                       # a build=True run's build, before its service exists
+STARTED, ENDED = {}, {}                             # (method, dataset) -> monotonic time its service was created / ended
 # A run Swarm shut down on a node: the runner never recorded an end, so
 # status.json still says "running". Did its memory samples fill the node?
 NODE_MB = 100587.6
@@ -89,9 +96,18 @@ class FakeSSH:
         return SimpleNamespace(returncode=0, stdout="\n".join(lines) + "\n", stderr="")
 
 
+class FakeDocker:
+    def service_exists(self, name):
+        # Swarm's service lives from deployment (after the build) until run() removes it.
+        with LOCK:
+            e = SHARE.get(name)
+            return bool(e) and e["status"] in ("queued", "running")
+
+
 class FakeGraFlag:
     def __init__(self, config_file=None, interactive=False):
         self.ssh = FakeSSH()
+        self.docker = FakeDocker()
         self.config = SimpleNamespace(remote_shared_dir="/shared")
 
     @staticmethod
@@ -100,7 +116,10 @@ class FakeGraFlag:
 
     def run(self, method, dataset, exp_name=None, method_params=None, gpu=True, tag="latest", **kw):
         q, r, final, error, logs = METHODS[method]
+        if kw.get("build"):
+            time.sleep(BUILD_S)                     # no service until the image is built and pushed
         with LOCK:
+            STARTED[(method, dataset)] = time.monotonic()
             RUNS.append((method, dataset, (method_params or {}).get("SEED")))
             KWARGS[(method, dataset, (method_params or {}).get("SEED"))] = dict(kw)
             SHARE[exp_name] = {"method": method, "dataset": dataset, "gpu": gpu, "tag": tag,
@@ -116,6 +135,7 @@ class FakeGraFlag:
                 el = time.monotonic() - t0
                 e["status"] = "queued" if el < q else ("running" if el < q + r else final)
                 if e["status"] == final:
+                    ENDED[(method, dataset)] = time.monotonic()
                     e["error"] = error
                     if method in KILLED:
                         e.update(runner_status="running", node="n1", peak_mb=KILLED[method])
@@ -295,5 +315,60 @@ main_with([dict(job("fast", 0, "e"), exclusive=True), job("fast", 1, "e"),
 assert RUNS == [("fast", "e2", 0)], f"an exclusive job adopted a run that reserved no CPUs: {RUNS}"
 assert not pick(rows_of(OUT), "fast", 0, "e2").get("adopted")
 
+# --- 7. a method's other jobs wait for its image, not for its first run ---------
+OUT = TMP / "out-deploy.jsonl"
+if OUT.exists():
+    OUT.unlink()
+RUNS.clear()
+main_with([dict(job("deploy", 0, d), build=True) for d in ("a", "b", "c")], timeout_s="0")
+assert [r[1] for r in RUNS][0] == "a" and len(RUNS) == 3, RUNS
+end_a = ENDED[("deploy", "a")]
+for d in ("b", "c"):
+    assert STARTED[("deploy", d)] < end_a - 0.5, (
+        f"deploy on {d} started {STARTED[('deploy', d)] - STARTED[('deploy', 'a')]:.2f} s after a's service, "
+        f"a ran {end_a - STARTED[('deploy', 'a')]:.2f} s: it waited for a's run, not for a's image")
+    assert STARTED[("deploy", d)] > STARTED[("deploy", "a")], f"{d} started before a's image existed"
+assert all(r["status"] == "completed" and not r["build"] for r in rows_of(OUT) if r["dataset"] != "a")
+assert pick(rows_of(OUT), "deploy", 0, "a")["build"] is True
+
+# --- 8. on resume, an adopted first run releases its method's other jobs at once -
+OUT = TMP / "out-deploy-resume.jsonl"
+if OUT.exists():
+    OUT.unlink()
+main_with([job("fast", 0, "z")], timeout_s="0")      # the campaign's first row: its start time
+RUNS.clear()
+with LOCK:   # the driver was stopped while deploy on x, its method's build job, was running
+    seed("deploy", "x", 0, "running", next(COUNTER), status_ts=iso(0.1),
+         end_at=time.monotonic() + 7.0, final="completed")
+t0 = time.monotonic()
+main_with([job("fast", 0, "z"), dict(job("deploy", 0, "x"), build=True), dict(job("deploy", 0, "y"), build=True)],
+          "--resume", timeout_s="0")
+assert ("deploy", "x", 0) not in RUNS, f"the adopted run was launched again: {RUNS}"
+assert pick(rows_of(OUT), "deploy", 0, "x").get("adopted") is True
+assert STARTED[("deploy", "y")] - t0 < 5.0, (
+    f"deploy on y started {STARTED[('deploy', 'y')] - t0:.2f} s after the resume, the adopted run ends at 7 s: "
+    f"it waited for the adopted run instead of using the image that run already has")
+
+# --- 9. --since: a restart before any job ended still adopts, and never relaunches -
+OUT = TMP / "out-since.jsonl"
+if OUT.exists():
+    OUT.unlink()
+RUNS.clear()
+n_since = next(COUNTER)
+with LOCK:
+    seed("deploy", "s1", 0, "running", n_since + 1, status_ts=iso(0.1),
+         end_at=time.monotonic() + 7.0, final="completed")
+t0 = time.monotonic()
+main_with([dict(job("deploy", 0, "s1"), build=True), dict(job("deploy", 0, "s2"), build=True)],
+          "--resume", "--since", stamp_name("x", "x", n_since).rsplit("__", 1)[-1], timeout_s="0")
+assert ("deploy", "s1", 0) not in RUNS, f"--since did not adopt the run: it was launched again: {RUNS}"
+assert pick(rows_of(OUT), "deploy", 0, "s1").get("adopted") is True
+assert STARTED[("deploy", "s2")] - t0 < 5.0, "the adopted run did not release its method's image"
+try:
+    main_with([job("fast", 0, "s3")], "--resume", "--since", "yesterday")
+    raise AssertionError("a malformed --since was accepted")
+except SystemExit as e:
+    assert "not a YYYYmmdd_HHMMSS stamp" in str(e), e
+
 print(f"[OK] {n2 + 1} rows: time and memory limits, skips, adoption, stale runs, "
-      f"refusal without a scan, drain, resume and exclusive behave")
+      f"refusal without a scan, drain, resume, exclusive and image waits behave")

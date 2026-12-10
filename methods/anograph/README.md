@@ -67,8 +67,9 @@ Upstream draws its count-min hash functions with `rand()` (`hcms.cpp:19-20,
 ones whatever `_SEED` said: Phase A's 40 AnoGraph runs (four algorithms, two
 datasets, five seeds) were eight runs repeated, and a spread over seeds
 measured nothing. `patches/0002-seed-hash-functions.patch` seeds `rand()` from
-`ANOGRAPH_SEED`, which `train_graflag.py` sets to `_SEED + 1`; it is the only
-change to upstream's code besides the missing includes.
+`ANOGRAPH_SEED`, which `train_graflag.py` sets to `_SEED + 1`. Besides the
+missing includes, it is the only change to upstream's code that a default run
+executes; `patches/0003` (below) is inert unless `_HASH_FAMILY=universal`.
 
 The offset is there because glibc reads `srand(0)` as `srand(1)`: handing the
 binary the seed itself would make seeds 0 and 1 the same run. And a `rand()`
@@ -134,6 +135,65 @@ lost or the particular split, since node ids are arbitrary labels and both
 splits are fixed by them. A hash that draws a different split per seed,
 `((a*x + b) mod P) mod 32` with `P` a large prime, would; it needs a patch to
 `hcms.cpp`, not a parameter.
+
+### A hash family that draws a split per seed (not upstream's)
+
+`patches/0003-universal-hash-family.patch` adds `_HASH_FAMILY=universal`:
+the bucket becomes `((a*x + b) mod P) mod 32` with `P = 2^31 - 1`, `a` drawn
+from 1 to `P - 1` and `b` from 0 to `P - 1`, in 64-bit arithmetic. That is the
+Carter-Wegman family, under which each seed draws its own split of the node
+ids and every bucket is used. It is GraFlag's change to the method, for
+sensitivity runs only: the default, `_HASH_FAMILY=upstream`, leaves the
+authors' hash and draws untouched, and any other value stops the binary
+(exit 2) rather than falling back to either family.
+
+Checked before any cluster run, on builds with and without the patch:
+
+- At the default, all four algorithms at two seeds wrote score files
+  byte-identical to the unpatched binary, on a uniform and on a heavy-tailed
+  synthetic stream, and the hash put ids 0 to 29,999 in the same buckets at
+  seven seeds.
+- Under `universal`, 10 sketch rows (five seeds, two rows) gave 10 different
+  splits, none of them `x mod 32`, the fullest bucket within 1.4% of an even
+  share. Upstream's draws at the same seeds gave 3 splits, half of them
+  `x mod 32`, and a fullest bucket of up to four times its share.
+
+That second line is more than a lost bucket. The two `anograph*` algorithms
+draw a new sketch for every time window and score the window by the density
+of the sketch's densest block. When both rows of a window's sketch draw an
+even `a`, the same edges are squeezed into a quarter, an eighth or fewer of
+the cells, and the block is denser for a reason that has nothing to do with
+the graph. On a synthetic stream of uniform edges with two anomalous windows,
+upstream's hash scored the normal windows 75, 150 or 300 by that draw alone,
+so several outranked the anomalous windows' 103; under the universal family
+every normal window scored 75 and both anomalous ones 103.
+
+**On the cluster** (2026-12-04, `benchmark/universal_hash/`, 48 runs, each
+alone on its node, all completed and verified). The 8 controls (each variant
+on DARPA and ISCX at seed 0, default family, on the patched image) gave the
+same score vector as the unpatched runs of `benchmark/seeds`, so the patch
+leaves upstream's run untouched. The 40 universal runs gave five distinct
+vectors in every configuration. AUROC over seeds 0 to 4:
+
+| Variant | Dataset | Upstream hash | Universal hash |
+|---|---|---|---|
+| AnoEdge-G | DARPA | 0.9701 +- 0.0008 | 0.9724 +- 0.0006 |
+| AnoEdge-L | DARPA | 0.9639 +- 0.0008 | 0.9660 +- 0.0007 |
+| AnoGraph | DARPA | 0.8214 +- 0.0052 | 0.8223 +- 0.0005 |
+| AnoGraph-K | DARPA | 0.8236 +- 0.0053 | 0.8253 +- 0.0009 |
+| AnoEdge-G | ISCX | 0.9539 +- 0.0001 | 0.9558 +- 0.0004 |
+| AnoEdge-L | ISCX | 0.9540 +- 0.0059 | 0.9548 +- 0.0015 |
+| AnoGraph | ISCX | 0.9484 +- 0.0009 | 0.9527 +- 0.0002 |
+| AnoGraph-K | ISCX | 0.9474 +- 0.0008 | 0.9517 +- 0.0001 |
+
+The universal family scores higher in all eight, by 0.001 to 0.004. On
+DARPA it cuts the seed spread of the two window detectors tenfold (0.005 to
+0.0005): most of their spread under upstream's hash is the parity of the
+drawn multipliers, not the graph. Upstream's seed-0 AUROC lies outside the
+universal range in all eight. No difference exceeds 0.005, and the variants
+keep their order, except AnoEdge-G and AnoEdge-L on ISCX, 0.0001 apart under
+upstream's hash, which swap. So the main tables keep upstream's hash, as
+decided before the runs; this is the sensitivity table beside them.
 
 ## The sketch is 32 buckets, not 1024
 

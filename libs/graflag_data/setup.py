@@ -4,7 +4,7 @@ from setuptools import setup
 
 setup(
     name="graflag_data",
-    version="1.1.0",
+    version="1.1.1",
     description="Dataset metadata + downloader for GraFlag benchmarks.",
     author="GraFlag Team",
     url="https://github.com/lias-laboratory/graflag-shared",

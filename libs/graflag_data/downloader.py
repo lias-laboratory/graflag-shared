@@ -210,7 +210,14 @@ def fetch(
 
     # 1. Ensure the upstream dataset is ready (for derived datasets with a
     #    build step, the build command usually reads from ../<derived_from>/).
-    if meta.derived_from:
+    #    Not when that build's outputs are already here: the build will not
+    #    run, so its input would be fetched for nothing. The snapshot track's
+    #    files are built where scikit-learn is and copied to the share, and a
+    #    run on snap_digg_* downloaded digg's raw file on the manager.
+    built = bool(meta.build and meta.build.produces) and all(
+        (base / p).exists() for p in meta.build.produces
+    )
+    if meta.derived_from and (force or not built):
         upstream = base.parent / meta.derived_from
         if upstream.is_dir() and (upstream / METADATA_FILENAME).is_file():
             if force or not is_ready(upstream):

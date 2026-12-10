@@ -39,6 +39,29 @@ class Choose(unittest.TestCase):
         self.assertEqual(cell["labels"], ["a2-alone", "phase-a"])
         self.assertAlmostEqual(cell["auc_roc"]["mean"], (0.9 * 2 + 0.5 * 3) / 5)
 
+    def test_a_run_that_never_started_gives_way_to_its_rerun(self):
+        # The service existed but the container was never created: no status.
+        rows = ([run(seed=s, auc=0.6, label="label-free") for s in (0, 1, 2)]
+                + [run(seed=s, status=None, label="label-free", exp=f"first-{s}", metrics=None) for s in (3, 4)]
+                + [run(seed=s, auc=0.5, label="label-free", exp=f"rerun-{s}") for s in (3, 4)])
+        cell = build(rows)[("DOMINANT", "bond_books")]
+        self.assertEqual(cell["scored"], 5)
+        self.assertEqual(cell["experiments"]["3"], "rerun-3")
+
+    def test_a_run_that_started_keeps_its_outcome_over_a_rerun(self):
+        for first in ({"status": "failed"}, {"status": "running", "timed_out": True},
+                      {"status": "completed", "auc": 0.6}):
+            with self.subTest(first=first):
+                rows = [run(label="label-free", exp="first", **first), run(label="label-free", auc=0.9, exp="rerun")]
+                cell = build(rows, seeds=(0,))[("DOMINANT", "bond_books")]
+                self.assertEqual(cell["experiments"]["0"], "first")
+
+    def test_a_skipped_seed_is_not_replaced_by_a_rerun(self):
+        rows = [skipped("timeout", 1, method="bond_dominant", dataset="bond_books", label="label-free"),
+                run(seed=1, label="label-free", auc=0.9, exp="rerun")]
+        cell = build(rows, seeds=(1,))[("DOMINANT", "bond_books")]
+        self.assertEqual(cell["scored"], 0)
+
     def test_unlisted_labels_never_fill_a_cell(self):
         rows = [run(auc=0.5), run(auc=0.99, label="seeds-repeat"), run(auc=0.99, label="a2-oom-cpu")]
         self.assertEqual(build(rows, seeds=(0,))[("DOMINANT", "bond_books")]["auc_roc"]["mean"], 0.5)
@@ -261,6 +284,229 @@ class Beside(unittest.TestCase):
         rows = [run("anograph", "anograph_darpa", label="prime-buckets",
                     params={"ALGORITHM": "anoedgel", "NUM_BUCKETS": 31})]
         self.assertEqual(build(rows, seeds=(0,)), {})
+
+    def test_universal_hash_runs_and_their_controls_never_fill_a_main_cell(self):
+        rows = [run("anograph", "anograph_darpa", label="universal-hash",
+                    params={"ALGORITHM": "anoedgel", "HASH_FAMILY": "universal"}),
+                run("anograph", "anograph_darpa", label="universal-hash-control",
+                    params={"ALGORITHM": "anoedgel"})]
+        self.assertEqual(build(rows, seeds=(0,)), {})
+
+
+class Streams(unittest.TestCase):
+    def test_sedanspot_runs_fill_the_edge_stream_cells(self):
+        rows = [run("sedanspot", "anograph_iscx", seed=s, auc=0.57, label="sedanspot") for s in range(5)]
+        rows += [run("sedanspot", "anograph_iscx", seed=0, auc=0.99, label="sedanspot-check")]
+        cell = build(rows)[("SedanSpot", "anograph_iscx")]
+        self.assertEqual(cell["scored"], 5)
+        self.assertAlmostEqual(cell["auc_roc"]["mean"], 0.57)
+
+    def test_static_recent_runs_fill_the_static_node_cells(self):
+        rows = ([run("prem", "bond_books", seed=s, auc=0.43, label="static-recent") for s in range(5)]
+                + [run("gadam", "bond_books", seed=s, auc=0.6, label="static-recent") for s in range(5)]
+                + [run("tam", "bond_books", seed=s, auc=0.5, label="static-recent") for s in range(5)])
+        table = build(rows)
+        self.assertEqual(table[("PREM", "bond_books")]["scored"], 5)
+        self.assertEqual(table[("GADAM", "bond_books")]["scored"], 5)
+        self.assertEqual(table[("TAM", "bond_books")]["scored"], 5)
+
+    def test_penminer_runs_fill_the_edge_stream_cells(self):
+        rows = [run("penminer", "anograph_darpa", seed=s, auc=0.83, label="penminer") for s in range(5)]
+        cell = build(rows)[("PENminer", "anograph_darpa")]
+        self.assertEqual(cell["scored"], 5)
+
+
+def track_run(method="taddy", dataset="snap_uci_inj10", seed=0, auc=0.8, label="track", **more):
+    test, injected = tables.TRACK_TEST[dataset]
+    r = run(method, dataset, seed=seed, auc=auc, label=label, params=more.pop("params", {}),
+            scored_split=more.pop("scored_split", "test"), scored_samples=more.pop("scored_samples", test))
+    r["metrics"].update(num_samples=more.pop("num_samples", test), num_anomalies=more.pop("num_anomalies", injected))
+    r.update(more)
+    return r
+
+
+class SnapshotTrack(unittest.TestCase):
+    def test_campaign_runs_fill_the_track_cells(self):
+        cell = build([track_run(seed=s, auc=0.8 + s / 100) for s in range(5)])[("TADDY", "snap_uci_inj10")]
+        self.assertEqual(cell["scored"], 5)
+        self.assertAlmostEqual(cell["auc_roc"]["mean"], 0.82)
+
+    def test_smoke_runs_never_fill_a_cell(self):
+        self.assertEqual(build([track_run(label="track-smoke")]), {})
+
+    def not_counted(self, row, expect):
+        cell = build([row])[("TADDY", "snap_uci_inj10")]
+        self.assertIsNone(cell["auc_roc"])
+        self.assertEqual(cell["not_scored"]["0"]["status"], "verify")
+        self.assertIn(expect, cell["not_scored"]["0"]["detail"])
+
+    def test_a_run_publishing_more_or_fewer_edges_does_not_count(self):
+        self.not_counted(track_run(scored_samples=14521), "the test part has 7,521 edges")
+        self.not_counted(track_run(scored_samples=7520), "published 7520 scores")
+
+    def test_a_run_scoring_another_split_does_not_count(self):
+        self.not_counted(track_run(scored_split="all_edges"), "'all_edges', not the test part")
+
+    def test_scores_the_evaluator_excluded_do_not_count(self):
+        # Non-finite scores are dropped by the evaluator: its AUROC is then not over the test part.
+        self.not_counted(track_run(num_samples=7400, num_anomalies=650), "evaluated 7400 samples with 650")
+
+    def test_the_counts_are_the_job_makers(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "make_jobs", Path(__file__).resolve().parent / "snapshot_track" / "make_jobs.py")
+        jobs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(jobs)
+        self.assertEqual(tables.TRACK_TEST, jobs.TEST_EDGES)
+        self.assertEqual(set(tables.TRACK), set(jobs.TEST_EDGES))
+        self.assertEqual({j["dataset"] for j in jobs.campaign_jobs(jobs.CAMPAIGN_1)}, set(tables.TRACK))
+        for d in tables.TRACK:
+            self.assertIn(d, tables.DATASET_NAME)
+
+    def test_the_tables_rank_over_the_datasets_every_method_scored(self):
+        import json
+        import tempfile
+        # Four methods on every dataset, a fifth on BTC-Alpha only (as GeneralDyG
+        # label-free), its as-published configuration beside it with a higher
+        # AUROC, and GADY failing everywhere it ran: neither of those two may
+        # enter a rank test, nor empty the shared set.
+        rows = [track_run(m, d, seed=s, auc=0.5 + 0.1 * i + 0.001 * (k % 4) + s / 1000)
+                for i, m in enumerate(("dynwalk", "addgraph", "taddy", "strgnn"))
+                for k, d in enumerate(tables.TRACK) for s in range(5)]
+        rows += [track_run("generaldyg", d, seed=s, auc=0.95, params={"SELECT": "last_epoch", "TIME_BUDGET_S": tables.TRACK_LABEL_FREE_BUDGET_S})
+                 for d in tables.TRACK if "btc_alpha" in d for s in range(5)]
+        rows += [track_run("generaldyg", d, seed=s, auc=0.99, params={"SELECT": "test_labels"})
+                 for d in tables.TRACK if "btc_" in d for s in range(5)]
+        rows += [run("gady", d, seed=s, label="track", status="failed", metrics={},
+                     run_error="RuntimeError: CUDA error: device-side assert triggered")
+                 for d in tables.TRACK if "btc_" in d or "uci" in d for s in range(5)]
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "collected.json"
+            src.write_text(json.dumps(rows))
+            argv = sys.argv
+            sys.argv = ["tables.py", "--collected", str(src), "--out-dir", tmp, "--reasons",
+                        "--reverified", str(Path(tmp) / "none.json"), "--seed-check", "--repeats", "--repeat-check"]
+            try:
+                self.assertEqual(tables.main(), 0)
+            finally:
+                sys.argv = argv
+            blob = json.loads((Path(tmp) / "tables.json").read_text())
+            md = (Path(tmp) / "tables.md").read_text()
+        tests = blob["track_rank_tests"]
+        self.assertEqual(tests["all_12"]["methods"], 4)
+        by_rank = lambda t: sorted(t["average_rank"], key=t["average_rank"].get)   # tables.json sorts keys
+        self.assertEqual(by_rank(tests["all_12"]), ["StrGNN", "TADDY", "AddGraph", "DynWalk"])
+        self.assertEqual(tests["shared"]["datasets"], [d for d in tables.TRACK if "btc_alpha" in d])
+        self.assertEqual(by_rank(tests["shared"])[0], "GeneralDyG")
+        for t in tests.values():
+            self.assertNotIn("GeneralDyG (test-selected)", t["average_rank"])
+            self.assertNotIn("GADY (test-selected)", t["average_rank"])
+        self.assertEqual(tests["shared"]["methods"], 5)
+        self.assertEqual(blob["track_coverage"]["GeneralDyG"], 3)
+        self.assertEqual(blob["track_coverage"]["GeneralDyG (test-selected)"], 6)
+        self.assertEqual(blob["track_coverage"]["GADY (test-selected)"], 0)
+        self.assertIn("| GeneralDyG (test-selected) | -- | -- | -- | 0.9900", md)
+        self.assertIn("## Snapshot track, AUROC", md)
+        self.assertIn("| GeneralDyG | -- | -- | -- | 0.9500 +- 0.0000 |", md.replace("0.9500 (det.)", "0.9500 +- 0.0000"))
+
+    def test_a_ranked_method_that_scored_nothing_does_not_empty_the_shared_set(self):
+        import json
+        import tempfile
+        # AddGraph on BTC-Alpha only; GeneralDyG label-free out of time on
+        # every dataset it ran: in the coverage table at 0, in no rank test.
+        rows = [track_run(m, d, seed=s, auc=0.5 + 0.1 * i + 0.001 * (k % 4) + s / 1000)
+                for i, m in enumerate(("dynwalk", "taddy", "strgnn"))
+                for k, d in enumerate(tables.TRACK) for s in range(5)]
+        rows += [track_run("addgraph", d, seed=s, auc=0.9 + s / 1000)
+                 for d in tables.TRACK if "btc_alpha" in d for s in range(5)]
+        rows += [run("generaldyg", d, seed=0, label="track", status="stopped", metrics={}, timed_out=True,
+                     params={"SELECT": "last_epoch", "TIME_BUDGET_S": tables.TRACK_LABEL_FREE_BUDGET_S})
+                 for d in tables.TRACK if "btc_" in d]
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "collected.json"
+            src.write_text(json.dumps(rows))
+            argv = sys.argv
+            sys.argv = ["tables.py", "--collected", str(src), "--out-dir", tmp, "--reasons",
+                        "--reverified", str(Path(tmp) / "none.json"), "--seed-check", "--repeats", "--repeat-check"]
+            try:
+                self.assertEqual(tables.main(), 0)
+            finally:
+                sys.argv = argv
+            blob = json.loads((Path(tmp) / "tables.json").read_text())
+        tests = blob["track_rank_tests"]
+        self.assertEqual(blob["track_coverage"]["GeneralDyG"], 0)
+        self.assertIn("shared", tests)
+        self.assertEqual(tests["shared"]["datasets"], [d for d in tables.TRACK if "btc_alpha" in d])
+        self.assertEqual(sorted(tests["shared"]["average_rank"]), ["AddGraph", "DynWalk", "StrGNN", "TADDY"])
+
+
+class Latex(unittest.TestCase):
+    """tables.tex: the same cells as tables.md, set for the paper."""
+
+    def table(self):
+        rows = [run("bond_dominant", d, seed=s, auc=0.6 + s / 100) for d in ("bond_books", "bond_enron")
+                for s in range(5)]
+        rows += [run("rare", "bond_books", seed=s, auc=0.93, status="completed" if s in (2, 4) else "failed")
+                 for s in range(5)]
+        rows += [run("baselines", "bond_books", seed=s, auc=0.5, label="baselines",
+                     params={"DETECTOR": "degree"}) for s in range(5)]
+        rows += [run("bond_gaan", "bond_enron", seed=s, status="failed", resource_limit="gpu_memory")
+                 for s in range(5)]
+        return build(rows)
+
+    def test_special_characters_are_escaped(self):
+        self.assertEqual(tables.tex("gen_100 & 5% {x}"), r"gen\_100 \& 5\% \{x\}")
+
+    def test_a_cell_keeps_every_mark_of_its_markdown_twin(self):
+        t = self.table()
+        self.assertEqual(tables.latex_cell(t[("DOMINANT", "bond_books")]), r".620\,{\scriptsize$\pm$.016}")
+        self.assertEqual(tables.latex_cell(t[("RARE (structural only)", "bond_books")]),
+                         r".930\,{\scriptsize$\pm$.000}\textsuperscript{2/5}")
+        self.assertEqual(tables.latex_cell(t[("GAAN", "bond_enron")]), "OOM-G")
+        self.assertEqual(tables.latex_cell(None), "--")
+        rows = [run("bond_dominant", "bond_books", seed=s, auc=0.7, exp=f"d{s}") for s in range(5)]
+        det = build(rows, inert=[{f"d{s}" for s in range(5)}])
+        cell = det[("DOMINANT", "bond_books")]
+        self.assertEqual(tables.fmt_cell(cell), "0.7000 (det.)")
+        self.assertEqual(tables.latex_cell(cell), r".700\textsuperscript{\dag}")
+
+    def test_unranked_and_reference_rows_sit_in_their_own_blocks(self):
+        t = self.table()
+        names = sorted({n for n, _ in t})
+        tex = tables.latex_static(t, names, ["bond_books", "bond_enron"], "auc_roc", "AUROC", "tab:x")
+        body = tex.split(r"\midrule", 1)[1].split(r"\bottomrule")[0]
+        blocks = [[line.split(" & ")[0] for line in b.strip().splitlines()] for b in body.split(r"\midrule")]
+        self.assertEqual(blocks, [["DOMINANT", "GAAN"], ["RARE (structural only)"], ["Degree"]])
+        self.assertIn("evaluated against the structural anomalies only", tex)
+        self.assertNotIn(r"\textbf", tex)
+
+    def test_every_row_has_one_cell_per_column(self):
+        t = self.table()
+        names = sorted({n for n, _ in t})
+        tex = tables.latex_static(t, names, ["bond_books", "bond_enron"], "auc_pr", "AUPRC", "tab:x")
+        rows = [l for l in tex.splitlines() if l.endswith(r"\\")]
+        self.assertTrue(rows)
+        for line in rows:
+            self.assertEqual(line.count(" & "), 2, line)
+
+    def test_streams_put_both_metrics_under_each_dataset(self):
+        rows = [run("midas", d, seed=s, auc=0.8, params={"ALGORITHM": "normal"})
+                for d in tables.STREAMS for s in range(5)]
+        t = build(rows)
+        tex = tables.latex_streams(t, ["MIDAS"], [], tables.STREAMS, "tab:s")
+        self.assertIn(r"\multicolumn{2}{c}{DARPA} & \multicolumn{2}{c}{ISCX}", tex)
+        self.assertIn(r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}", tex)
+        self.assertIn(r"MIDAS & .800 & .080 & .800 & .080 \\", tex.replace(r"\,{\scriptsize$\pm$.000}", ""))
+
+    def test_the_ranks_caption_follows_the_p_value(self):
+        def test(p):
+            return {"datasets": ["a", "b"], "methods": 3, "friedman_p": p, "nemenyi_cd": 2.0,
+                    "alpha": 0.05, "average_rank": {"X": 1.0, "Y": 2.0, "Z": 3.0}}
+        quiet = tables.latex_ranks({"k": test(0.35)}, {"X": 8}, ["X", "Y", "Z"], 8, "tab:r")
+        self.assertIn("No test rejects equal performance", quiet)
+        loud = tables.latex_ranks({"k": test(0.01)}, {"X": 8}, ["X", "Y", "Z"], 8, "tab:r")
+        self.assertNotIn("No test rejects", loud)
+        self.assertIn("rejects equal performance over 2 graphs", loud)
 
 
 if __name__ == "__main__":

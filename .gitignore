@@ -25,6 +25,8 @@ datasets/**/*.zip
 datasets/**/*.edges
 datasets/digg/digg
 datasets/uci/uci
+# The snapshot track's build record; edges.csv is covered by *.csv above
+datasets/snap_*/track.json
 
 # Archives unpacked on macOS leave these beside the dataset files
 __MACOSX/

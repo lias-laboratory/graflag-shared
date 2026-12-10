@@ -10,6 +10,7 @@ see methods/addgraph/README.md.
 """
 
 from dataclasses import dataclass, asdict
+from pathlib import Path
 
 import numpy as np
 import scipy.sparse as sp
@@ -19,8 +20,8 @@ import torch.optim as optim
 from sklearn.metrics import roc_auc_score
 
 from graflag_runner import (
-    ResultWriter, device, info, params, paths, seed_all, snapshot_files,
-    split_test_edges,
+    ResultWriter, device, info, is_track, load_track, params, paths, seed_all,
+    snapshot_files, split_test_edges, track_snapshot_split,
 )
 
 
@@ -227,6 +228,58 @@ class ScoreNetwork(nn.Module):
         return score
 
 
+def is_cumulative(snapshots):
+    """True when every snapshot's edges are also in the next one's."""
+    for a, b in zip(snapshots, snapshots[1:]):
+        lost = (sp.csr_matrix(a) != 0).astype(np.int8) - (sp.csr_matrix(b) != 0).astype(np.int8)
+        if lost.nnz and lost.max() > 0:
+            return False
+    return True
+
+
+def add_injected_edges(snapshots, edges, ids):
+    """Make each injected test edge an edge of its snapshot's graph.
+
+    The *_snapshot files (convert_to_strgnn.py, and StrGNN's own email data)
+    hold every normal test edge in the adjacency and no injected one, so a
+    model that embeds the snapshot containing the edge it scores can tell an
+    anomaly by its absence: an adjacency lookup alone scores AUROC 1.0 on
+    them. AddGraph does exactly that embedding, and its paper scores
+    snapshots that contain their anomalies. So each injected edge goes into
+    its own snapshot and, in a cumulative series (acc_*), into every later
+    one. Returns the new snapshots and the number of entries added.
+    """
+    snaps = [sp.lil_matrix(s, dtype=np.float32) for s in snapshots]
+    last = len(snaps) if is_cumulative(snapshots) else None
+    added = 0
+    for (u, v), t in zip(np.asarray(edges, dtype=np.int64).reshape(-1, 2), np.asarray(ids).ravel()):
+        for k in range(int(t), last if last is not None else int(t) + 1):
+            for a, b in ((u, v), (v, u)):
+                if snaps[k][a, b] == 0:
+                    snaps[k][a, b] = 1.0
+                    added += 1
+    return [s.tocsr() for s in snaps], added
+
+
+def load_track_data(data_path, config):
+    """The same dict as load_data(), from a snapshot-track dataset.
+
+    graflag_runner.track_snapshot_split() builds what the *_snapshot files
+    hold -- accumulated snapshots and a split with snapshot ids -- from the
+    track's one stream (datasets/SNAPSHOT_TRACK.md in graflag-shared). Every
+    training snapshot has targets, each against a random non-edge of its
+    snapshot seeded by _SEED. The injected edges are already edges of their
+    snapshots there, so add_injected_edges() has nothing to add.
+    """
+    track = load_track(data_path)
+    snapshots, split = track_snapshot_split(track, first_target=0, seed=config['seed'])
+    print(f"Snapshot track {Path(data_path).name}: {len(snapshots)} accumulated snapshots, "
+          f"{track['info']['nodes']} nodes, {len(split['test_neg'])} injected test edges")
+    return dict(split, snapshots=snapshots, num_nodes=int(track['info']['nodes']),
+                num_snapshots=len(snapshots), injected_entries_added=0,
+                track={k: track['info'][k] for k in ('graph', 'rate', 'data_seed', 'edges_sha256')})
+
+
 def load_data(data_path, config):
     """
     Load data from GraFlag dataset format.
@@ -234,7 +287,11 @@ def load_data(data_path, config):
     Expected files:
     - acc_*.npy or graph.npy: Graph snapshots
     - split.npz: Train/test split
+
+    A snapshot-track dataset goes to load_track_data() instead.
     """
+    if is_track(data_path):
+        return load_track_data(data_path, config)
     graph_file, split_file = snapshot_files(data_path)
     if graph_file is None:
         raise FileNotFoundError(f"No graph .npy file found in {data_path}")
@@ -291,6 +348,11 @@ def load_data(data_path, config):
         test_pos_id = np.full(len(test_pos), num_snapshots - 1)
         test_neg_id = np.full(len(test_neg), num_snapshots - 1)
 
+    snapshots, added = add_injected_edges(snapshots, test_neg, test_neg_id)
+    print(f"Injected test edges put into the adjacency: {len(test_neg)} edges, {added} new entries")
+    if len(test_neg) and not added:
+        print("[INFO] every injected test edge was already in its snapshot's adjacency")
+
     return {
         'snapshots': snapshots,
         'num_nodes': num_nodes,
@@ -303,6 +365,7 @@ def load_data(data_path, config):
         'train_neg_id': train_neg_id,
         'test_pos_id': test_pos_id,
         'test_neg_id': test_neg_id,
+        'injected_entries_added': added,
     }
 
 
@@ -553,6 +616,9 @@ def main():
                 "test_edges": len(data['test_pos']) + len(data['test_neg']),
                 "scored_split": "test",
                 "scored_samples": len(all_scores),
+                "injected_entries_added_to_adjacency": data['injected_entries_added'],
+                "input": "snapshot track" if 'track' in data else "acc_*.npy and its split",
+                **({"track": data['track']} if 'track' in data else {}),
             },
             "training_info": {
                 "best_auc": float(best_auc),

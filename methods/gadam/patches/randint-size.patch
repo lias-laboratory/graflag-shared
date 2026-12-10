@@ -1,0 +1,34 @@
+Give torch.randint the size it requires: one random offset, as the last commit
+intended.
+
+idx_sample() draws the negatives of GADAM's local model by shifting the node
+order. The last commit to change code (8b8b4a6, 2023-11-14; SOURCE_REF,
+5e77705, only edits the README after it) replaced
+`torch.randint_like(idxes, low=1, high=num_idx, ...)` -- an offset per node --
+with `torch.randint(low=1, high=num_idx, device='cpu')`, a single offset. That
+call has no `size`, which torch.randint has never made optional, so it raises
+TypeError under every torch release and the committed code cannot run: the
+first local epoch fails. `size=(1,)` is the one change that makes the call
+mean what it evidently meant: a one-element offset that `idx + random_add`
+broadcasts, so every node's negative is the node that many places later, a
+random cyclic shift redrawn each epoch, never the node itself.
+
+The commit before it (08340a3, two days earlier) runs unchanged and draws an
+offset per node instead. run.py and model.py are identical in both; the two
+differ only in this line. methods/gadam/README.md records the choice.
+
+Generated with `git diff` against the tree SOURCE_REF pins, not written by hand.
+
+diff --git a/utils.py b/utils.py
+index eee01cb..ea8227d 100644
+--- a/utils.py
++++ b/utils.py
+@@ -44,7 +44,7 @@ def t_v_t_split(train_ratio, val_ratio, num_nodes):
+ 
+ def idx_sample(idxes):
+     num_idx = len(idxes)
+-    random_add = torch.randint(low=1, high=num_idx, device='cpu')
++    random_add = torch.randint(low=1, high=num_idx, size=(1,), device='cpu')
+     idx = torch.arange(0, num_idx)
+ 
+     shuffled_idx = torch.remainder(idx+random_add, num_idx)

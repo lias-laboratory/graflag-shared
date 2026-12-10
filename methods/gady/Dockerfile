@@ -46,6 +46,7 @@ RUN mkdir -p data pos_features results log
 # Copy GraFlag integration files
 COPY methods/gady/train_graflag.py ./train_graflag.py
 COPY methods/gady/data_loader.py ./data_loader.py
+COPY methods/gady/epoch_rule.py ./epoch_rule.py
 
 # Copy and install graflag_runner library
 # Where the GraFlag libraries come from. `local` (the default) installs the

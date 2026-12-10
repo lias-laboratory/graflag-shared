@@ -18,7 +18,7 @@ import numpy as np
 import torch
 
 from graflag_runner import (
-    ResultWriter, device, info, params, paths, seed_all, upstream,
+    ResultWriter, device, info, is_track, load_track, params, paths, seed_all, upstream,
 )
 
 # The TADDY clone. upstream() anchors on this file's directory and raises if
@@ -339,8 +339,7 @@ def setup_data_directories(data_path: Path, dataset):
     print(f'Source: {data_path}')
     print(f'Dataset: {dataset.name}')
 
-    for directory in ('data/raw', 'data/interim', 'data/percent', 'data/eigen',
-                      'result/WL', 'result/Hop', 'result/Batch'):
+    for directory in DATA_DIRECTORIES:
         os.makedirs(directory, exist_ok=True)
 
     source_file = data_path / dataset.raw_file
@@ -477,6 +476,47 @@ def preprocess_data(dataset, anomaly_per: float, train_per: float):
     print(f'[OK] Saved: {output_file}\n')
 
 
+DATA_DIRECTORIES = ('data/raw', 'data/interim', 'data/percent', 'data/eigen',
+                    'result/WL', 'result/Hop', 'result/Batch')
+
+
+def track_pickle(track, out_file):
+    """Write TADDY's preprocessed pickle from a snapshot-track dataset.
+
+    Upstream's generateDataset() writes (rows, cols, labs, weis, headtail,
+    train_size, test_size, n, m): each snapshot's edges and their labels, and
+    headtail, each node's neighbours in the training graph plus itself. The
+    track has already cleaned, cut and injected (datasets/SNAPSHOT_TRACK.md
+    in graflag-shared), so this only regroups its rows. An injected edge is a
+    row of its snapshot, and TADDY builds each snapshot's adjacency from its
+    rows, so the anomaly is an edge of the graph TADDY scores it in.
+    """
+    meta = track['info']
+    n, n_snap, n_train = int(meta['nodes']), int(meta['snapshots']), int(meta['train_snapshots'])
+    rows, cols, labs, weis = [], [], [], []
+    for k in range(n_snap):
+        here = track['snapshot'] == k
+        rows.append(track['src'][here].astype(np.int32))
+        cols.append(track['dst'][here].astype(np.int32))
+        labs.append(track['label'][here].astype(np.int32))
+        weis.append(np.ones(int(here.sum()), dtype=np.int32))
+    train = track['train']
+    train_mat = sparse.coo_matrix((np.ones(int(train.sum())), (track['src'][train], track['dst'][train])),
+                                  shape=(n, n)).tocsr()
+    headtail = (train_mat + train_mat.transpose() + sparse.identity(n, format='csr')).tolil().rows
+    with open(out_file, 'wb') as f:
+        pickle.dump((rows, cols, labs, weis, headtail, n_train, n_snap - n_train, n, int(meta['normal_edges'])),
+                    f, pickle.HIGHEST_PROTOCOL)
+
+
+def dataset_named(name):
+    """The Dataset row for a snapshot track's graph."""
+    for dataset in DATASETS:
+        if dataset.name == name:
+            return dataset
+    raise ValueError(f"Unknown graph in track.json: {name}. Supported: {', '.join(d.name for d in DATASETS)}")
+
+
 def resolve_dataset(directory):
     """The Dataset the mounted directory holds, matched on its name."""
     name = directory.name
@@ -496,22 +536,38 @@ def resolve_dataset(directory):
 def main():
     run = paths()
     config = Config(**params(Config))
-    dataset = resolve_dataset(run.data)
+    track = load_track(run.data) if is_track(run.data) else None
+    if track is not None:
+        # The snapshot track fixes the anomalies and the split. TADDY's two
+        # knobs for them would only rename the cache file, so they take the
+        # track's values, and the run records both.
+        dataset = dataset_named(track['info']['graph'])
+        config.anomaly_per = float(track['info']['rate'])
+        config.train_per = 0.5
+    else:
+        dataset = resolve_dataset(run.data)
 
     info(f"[INFO] TADDY on {dataset.name}: {asdict(config)}")
 
-    # Setup data directories
-    setup_data_directories(run.data, dataset)
-
-    # Check if preprocessed data exists, if not, preprocess it. The cache key is
-    # the two ratios that shape it; the injected anomalies do not depend on
-    # _SEED, which is why it is not part of the name -- see the README.
     processed_file = (f'data/percent/{dataset.name}_{config.train_per}'
                       f'_{config.anomaly_per}.pkl')
-    if not os.path.exists(processed_file):
-        preprocess_data(dataset, config.anomaly_per, config.train_per)
+    if track is not None:
+        for directory in DATA_DIRECTORIES:
+            os.makedirs(directory, exist_ok=True)
+        track_pickle(track, processed_file)
+        print(f"[OK] Snapshot track {run.data.name}: {track['info']['snapshots']} snapshots, "
+              f"{track['info']['injected_edges']} injected edges -> {processed_file}\n")
     else:
-        print(f'[OK] Using existing preprocessed data: {processed_file}\n')
+        # Setup data directories
+        setup_data_directories(run.data, dataset)
+
+        # Check if preprocessed data exists, if not, preprocess it. The cache key is
+        # the two ratios that shape it; the injected anomalies do not depend on
+        # _SEED, which is why it is not part of the name -- see the README.
+        if not os.path.exists(processed_file):
+            preprocess_data(dataset, config.anomaly_per, config.train_per)
+        else:
+            print(f'[OK] Using existing preprocessed data: {processed_file}\n')
 
     seed_all(config.seed)
 
@@ -562,10 +618,10 @@ def main():
     # Execution time and memory are measured by graflag_runner around this
     # process and merged into metadata afterwards, so there is nothing to
     # record here -- see _merge_runtime_metadata in the runner.
-    save_results(method_obj, writer, run, dataset, config)
+    save_results(method_obj, writer, run, dataset, config, track)
 
 
-def save_results(method_obj, writer, run, dataset, config):
+def save_results(method_obj, writer, run, dataset, config, track=None):
     """
     Save model predictions and metadata to results file.
 
@@ -599,6 +655,11 @@ def save_results(method_obj, writer, run, dataset, config):
         timestamps=method_obj.snap_ids,
     )
 
+    # Upstream's own TOTAL AUC (DynADModel.evaluate), over exactly the
+    # predictions published above: graflag verify cross-checks it against the
+    # evaluator's AUC, which it could not do while TADDY recorded none.
+    _, test_auc = method_obj.evaluate(method_obj.final_labels, method_obj.final_preds)
+
     # Add metadata
     writer.add_metadata(
         exp_name=run.experiment,
@@ -606,12 +667,16 @@ def save_results(method_obj, writer, run, dataset, config):
         dataset=dataset.name,
         method_parameters=asdict(config),
         summary={
+            "test_auc": float(test_auc),
             "dataset_info": {
                 # The test snapshots only; the training snapshots carry no
                 # anomalies (see _generate_final_predictions).
                 "scored_split": "test",
                 "scored_samples": sum(len(s) for s in scores),
                 "test_snapshots": [int(s) for s in method_obj.snap_ids],
+                "input": ("snapshot track" if track is not None else "TADDY's own preprocessing and injection"),
+                **({"track": {k: track['info'][k] for k in ('graph', 'rate', 'data_seed', 'edges_sha256')}}
+                   if track is not None else {}),
             },
         },
     )

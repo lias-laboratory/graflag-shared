@@ -1,0 +1,28 @@
+Keep the score vector GADAM publishes, and the AUC upstream measured over it.
+
+train_global() computes each epoch's anomaly score, -(global score + local
+inconsistency), prints its AUC, and returns only the numbers of the last
+epoch: the vector itself is dropped. GraFlag publishes the scores a method
+computed rather than recomputing them, so the last epoch's vector -- the one
+behind the AUC upstream reports -- has to survive the call, and so does that
+AUC, which `graflag verify` checks the published scores against.
+
+Two lines saved into the working directory after the loop, beside the model
+files upstream already writes there. Nothing about what the method computes
+changes.
+
+Generated with `git diff` against the tree SOURCE_REF pins, not written by hand.
+
+diff --git a/run.py b/run.py
+index dc8874a..f43fd09 100644
+--- a/run.py
++++ b/run.py
+@@ -165,6 +165,8 @@ def train_global(global_net, opt, graph, args):
+         print("Epoch {} | Time(s) {:.4f} | Loss {:.4f} | mix_auc {:.4f} | recall@k {:.4f} | ap {:.4f}"
+             .format(epoch+1, np.mean(dur), loss.item(), mix_auc, recall_k, ap))
+     
++    np.save('scores.npy', mix_score)
++    np.save('auc.npy', np.array([mix_auc]))
+     return mix_auc, recall_k, ap
+ 
+ def main(args):

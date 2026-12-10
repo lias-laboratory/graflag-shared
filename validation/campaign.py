@@ -20,7 +20,10 @@ experiment created since the campaign began, with no outcome recorded, whose
 method, dataset, device and parameters match a pending job is waited for,
 evaluated and verified as that job's run (`adopted` in its row) instead of
 being launched a second time. If the share cannot be scanned for them, resume
-refuses to start rather than risk duplicates.
+refuses to start rather than risk duplicates. "Since the campaign began" is the
+earliest experiment --out records; --since STAMP (an experiment name's
+YYYYmmdd_HHMMSS) sets it when --out records none yet, as when a driver is
+restarted before its first job has ended.
 
 Creating <out>.drain (or --drain FILE) makes the workers take no new job and
 exit once their current one has ended, for a restart that leaves nothing behind.
@@ -45,8 +48,11 @@ service_config.json:
 Every job goes through the public client API (`graflag.core.GraFlag`), the
 same calls `graflag run`, `graflag evaluate` and `graflag verify` make, with
 `follow=False` so that several run at once. Jobs that share an image (the
-seventeen `bond_*` methods share `bond_base`) wait for the first of them to
-build it. Each finished job appends one JSON line to --out with its outcome;
+seventeen `bond_*` methods share `bond_base`, and every job of one method its
+image) wait for the first of them to build it: until that run's service
+exists, which Swarm creates only once the image is built and pushed, not
+until the run ends. (They used to wait for the whole first run: a 4 h first
+run of a method held every other worker that had taken one of its jobs.) Each finished job appends one JSON line to --out with its outcome;
 `collect.py` later joins those lines with what the experiments wrote on the
 share. A job that fails is recorded with its error and the campaign goes on:
 the point is to know which methods run, not to stop at the first that does
@@ -297,6 +303,34 @@ def wait_terminal(gf, name: str, poll_s: float, limit_s: float) -> str:
     raise RuntimeError(f"{name} did not end within the wait cap")
 
 
+class DeployWatch(threading.Thread):
+    """Call `callback` once the run's Swarm service exists.
+
+    graflag run creates the service only after the image is built and pushed,
+    so from then on the method's other jobs can use the image. Polls with its
+    own GraFlag instance, like Watchdog; stops when `done` is set (the run
+    ended, and the worker calls the callback itself) or after max_polls."""
+
+    def __init__(self, make_gf, name: str, callback, poll_s: float = 30.0, max_polls: int = 20000):
+        super().__init__(daemon=True)
+        self.make_gf, self.name, self.callback = make_gf, name, callback
+        self.poll_s, self.max_polls = min(poll_s, 15.0), max_polls
+        self.done = threading.Event()
+
+    def run(self):
+        gf = None
+        for _ in range(self.max_polls):
+            try:
+                gf = gf or self.make_gf()
+                if gf.docker.service_exists(self.name):
+                    self.callback()
+                    return
+            except Exception:
+                gf = None
+            if self.done.wait(self.poll_s):
+                return
+
+
 class Watchdog(threading.Thread):
     """Stop a run that has been running, not queued, for longer than limit_s.
 
@@ -381,7 +415,7 @@ def replay(config: str, path: str, log: Path, row: dict) -> str:
 
 def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
             logdir: Path = Path("."), limit_s: float = 0, make_gf=None,
-            poll_s: float = 30.0) -> dict:
+            poll_s: float = 30.0, on_deployed=None) -> dict:
     row = {"method": job["method"], "dataset": job["dataset"],
            "params": job.get("params") or {}, "gpu": job.get("gpu", True),
            "build": build, "label": job.get("label", "")}
@@ -404,7 +438,13 @@ def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
         row["experiment"] = name
         if adopt:
             row["adopted"] = True
-        dog = None
+        dog, deployed = None, None
+        if on_deployed is not None:
+            if adopt:
+                on_deployed()          # an adopted run's image exists already
+            elif make_gf is not None:
+                deployed = DeployWatch(make_gf, name, on_deployed, poll_s=poll_s)
+                deployed.start()
         if limit_s and make_gf is not None:
             since = epoch(adopt.get("status_ts")) if adopt and adopt.get("status") == "running" else None
             dog = Watchdog(make_gf, name, limit_s, poll_s=poll_s, running_since=since)
@@ -426,6 +466,8 @@ def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
             row["run_ok"] = False
             row["run_error"] = f"{type(exc).__name__}: {exc}"
         finally:
+            if deployed is not None:
+                deployed.done.set()
             if dog is not None:
                 dog.done.set()
                 dog.join(timeout=5)
@@ -487,6 +529,9 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true",
                     help="skip jobs --out already records an outcome for, and adopt "
                          "their runs still on the cluster")
+    ap.add_argument("--since", default=None,
+                    help="with --resume: adopt runs named at or after this YYYYmmdd_HHMMSS "
+                         "stamp, for a campaign whose --out records no experiment yet")
     ap.add_argument("--drain", default=None,
                     help="when this file exists, take no new job (default: OUT.drain)")
     ap.add_argument("--poll-s", type=float, default=30.0, help=argparse.SUPPRESS)
@@ -548,6 +593,10 @@ def main() -> int:
                  if r.get("skipped") or r.get("status") in TERMINAL}
         stamps = [r["experiment"].rsplit("__", 1)[-1] for r in rows
                   if r.get("experiment") and STAMP.fullmatch(r["experiment"].rsplit("__", 1)[-1])]
+        if args.since:
+            if not STAMP.fullmatch(args.since):
+                raise SystemExit(f"[ERROR] --since {args.since!r} is not a YYYYmmdd_HHMMSS stamp")
+            stamps.append(args.since)
         if expanded and stamps:
             gf0 = gf0 or make_gf()
             try:
@@ -620,7 +669,8 @@ def main() -> int:
             try:
                 row = run_job(gf, job, build, config=args.config,
                               logdir=out.parent, limit_s=args.timeout_s,
-                              make_gf=make_gf, poll_s=args.poll_s)
+                              make_gf=make_gf, poll_s=args.poll_s,
+                              on_deployed=builders[key].set if build else None)
             except Exception:
                 row = {"method": job["method"], "dataset": job["dataset"],
                        "run_ok": False, "run_error": traceback.format_exc()}

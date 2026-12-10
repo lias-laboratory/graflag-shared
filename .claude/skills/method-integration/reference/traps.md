@@ -100,6 +100,17 @@ amplify it. One thread gave identical runs on every node, at 1.3 to 2.4
 times the run time; `f_fade` now defaults to `_THREADS=1` and says so. Repeat a run at
 one seed before trusting a spread over seeds.
 
+**A local check in another method's image.** To save a build, `gady` was
+checked locally on the snapshot track in an image made for a different
+method (torch 2.4; GADY's own image pins torch 1.9). It stopped in its first
+epoch on all three graphs with an infinite generator loss, a hook traced the
+mechanism, and the finding went into the README, the protocol and the
+research record as GADY's behaviour. The same check on `gady_email_dnc`,
+where GADY's own image trains normally (generator loss 18.2 in epoch 1),
+collapsed the same way: the environment, not the method. Run the control a
+known-good dataset gives before explaining a failure, and run a method's
+checks in its own image.
+
 ## The cluster
 
 The first two are facts about the development cluster (`graflag devcluster`:

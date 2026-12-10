@@ -383,6 +383,153 @@ def snapshot_files(path=None):
     return graph_file, split_file
 
 
+TRACK_COLUMNS = ("src", "dst", "time", "snapshot", "label")
+
+
+def is_track(path=None) -> bool:
+    """True when the dataset is a snapshot-track one (``track.json`` beside ``edges.csv``)."""
+    data_dir = Path(path) if path is not None else paths().data
+    return (data_dir / "track.json").is_file() and (data_dir / "edges.csv").is_file()
+
+
+def load_track(path=None):
+    """Read a snapshot-track dataset: one edge stream every snapshot method shares.
+
+    ``edges.csv`` holds ``src,dst,time,snapshot,label`` per edge in stream
+    order and ``track.json`` how it was built (``datasets/SNAPSHOT_TRACK.md``
+    in graflag-shared). Returns a dict with the five columns as int64 arrays,
+    ``train`` (a mask, the snapshots before ``first_test_snapshot``) and
+    ``info`` (``track.json``).
+
+    Each method converts this into its own input, so a file that is not what
+    ``track.json`` says would reach six methods in six shapes. It is refused
+    instead: a sha256 other than the recorded one, a header other than the
+    five columns, ``src >= dst`` or a node outside ``0..nodes-1``, snapshots
+    that go backwards or leave ``0..snapshots-1``, an injected edge in a
+    training snapshot, or counts other than the recorded ones.
+    """
+    import hashlib
+    import json
+
+    import numpy as np
+
+    data_dir = Path(path) if path is not None else paths().data
+    info = json.loads((data_dir / "track.json").read_text())
+    raw = (data_dir / "edges.csv").read_bytes()
+
+    def refuse(why):
+        raise ValueError(f"{data_dir / 'edges.csv'}: {why}")
+
+    if hashlib.sha256(raw).hexdigest() != info.get("edges_sha256"):
+        refuse("its sha256 is not the one track.json records; rebuild it or fetch it again")
+    header, _, body = raw.decode().partition("\n")
+    if tuple(header.strip().split(",")) != TRACK_COLUMNS:
+        refuse(f"header {header.strip()!r}, expected {','.join(TRACK_COLUMNS)}")
+    rows = np.loadtxt(body.splitlines(), delimiter=",", dtype=np.int64, ndmin=2)
+    if rows.shape[1] != len(TRACK_COLUMNS):
+        refuse(f"{rows.shape[1]} columns, expected {len(TRACK_COLUMNS)}")
+    src, dst, time, snapshot, label = rows.T
+
+    n_snap, first_test = int(info["snapshots"]), int(info["first_test_snapshot"])
+    if not ((src < dst).all() and src.min() >= 0 and dst.max() < int(info["nodes"])):
+        refuse("an edge is not src < dst with both ends in 0..nodes-1")
+    if (np.diff(snapshot) < 0).any() or snapshot.min() < 0 or snapshot.max() >= n_snap:
+        refuse(f"snapshots must rise along the stream within 0..{n_snap - 1}")
+    if not set(np.unique(label).tolist()) <= {0, 1}:
+        refuse("a label other than 0 or 1")
+    train = snapshot < first_test
+    if label[train].any():
+        refuse(f"{int(label[train].sum())} injected edge(s) in the training snapshots")
+    counts = {"train_edges": int(train.sum()), "test_normal_edges": int((~train & (label == 0)).sum()),
+              "injected_edges": int(label.sum())}
+    wrong = {k: (v, info.get(k)) for k, v in counts.items() if info.get(k) != v}
+    if wrong:
+        refuse(f"counts (found, recorded) disagree with track.json: {wrong}")
+    return {"src": src, "dst": dst, "time": time, "snapshot": snapshot, "label": label,
+            "train": train, "info": info}
+
+
+def _non_edges(adj, count, rng):
+    """`count` pairs i < j that are not edges of `adj`, uniform, repeats allowed.
+
+    What StrGNN's ``sample_neg`` draws (i and j uniform, kept when i < j and
+    ``adj[i, j] == 0``), in batches and from a seeded numpy generator.
+    """
+    import numpy as np
+
+    n = adj.shape[0]
+    found, have = [], 0
+    for _ in range(100):
+        i, j = rng.integers(0, n, 4 * count), rng.integers(0, n, 4 * count)
+        i, j = i[i < j], j[i < j]
+        absent = np.asarray(adj[i, j]).ravel() == 0
+        found.append(np.stack([i[absent], j[absent]], axis=1))
+        have += int(absent.sum())
+        if have >= count:
+            return np.concatenate(found)[:count]
+    raise RuntimeError(f"found {have} of {count} non-edges in 100 draws on {n} nodes")
+
+
+def track_snapshot_split(track, first_target=0, seed=0):
+    """A snapshot track as accumulated snapshots and a split of target edges.
+
+    The input of the methods that read ``acc_*.npy`` and ``split.npz``
+    (StrGNN, AddGraph), built from :func:`load_track`'s stream:
+
+    - ``snapshots[k]``, a symmetric CSR matrix of ones holding every edge of
+      snapshots ``0..k``, the injected ones included: an injected edge is an
+      edge of its snapshot like any other, and stays in the accumulated
+      graph after it, as a normal one does.
+    - ``train_pos`` / ``train_pos_id``: the edges of the training snapshots
+      from ``first_target`` on, with their snapshot.
+    - ``train_neg`` / ``train_neg_id``: as many random non-edges of the same
+      snapshot's graph, per snapshot, from ``numpy.random.default_rng(seed)``.
+      The track's training part holds no anomaly; these are what such a
+      method learns as abnormal, as on its own data.
+    - ``test_pos`` / ``test_neg`` with ``_id``: the test part's normal and
+      injected edges, in stream order.
+
+    Edge arrays are ``(N, 2)`` int64. Raises ValueError when ``first_target``
+    leaves no training snapshot.
+    """
+    import numpy as np
+    import scipy.sparse as sp
+
+    meta = track["info"]
+    n, n_snap, first_test = int(meta["nodes"]), int(meta["snapshots"]), int(meta["first_test_snapshot"])
+    if not 0 <= first_target < first_test:
+        raise ValueError(f"first target snapshot {first_target} leaves no training snapshot: the track "
+                         f"trains on snapshots 0..{first_test - 1}")
+    src, dst, snap, label = track["src"], track["dst"], track["snapshot"], track["label"]
+
+    snapshots = []
+    acc = sp.csr_matrix((n, n), dtype=np.float32)
+    for k in range(n_snap):
+        here = snap == k
+        new = sp.csr_matrix((np.ones(2 * int(here.sum()), dtype=np.float32),
+                             (np.r_[src[here], dst[here]], np.r_[dst[here], src[here]])), shape=(n, n))
+        acc = (acc + new).tocsr()
+        acc.data[:] = 1.0
+        snapshots.append(acc)
+
+    rng = np.random.default_rng(seed)
+    targets = (snap >= first_target) & (snap < first_test)
+    train_pos_id = snap[targets]
+    train_neg, train_neg_id = [], []
+    for k in np.unique(train_pos_id):
+        count = int((train_pos_id == k).sum())
+        train_neg.append(_non_edges(snapshots[k], count, rng))
+        train_neg_id.append(np.full(count, k, dtype=np.int64))
+    test = ~track["train"]
+    pos, neg = test & (label == 0), test & (label == 1)
+    return snapshots, {
+        "train_pos": np.stack([src[targets], dst[targets]], axis=1), "train_pos_id": train_pos_id,
+        "train_neg": np.concatenate(train_neg), "train_neg_id": np.concatenate(train_neg_id),
+        "test_pos": np.stack([src[pos], dst[pos]], axis=1), "test_pos_id": snap[pos],
+        "test_neg": np.stack([src[neg], dst[neg]], axis=1), "test_neg_id": snap[neg],
+    }
+
+
 def _as_edge_pairs(edges):
     """Normalise a split's edge array to ``(N, 2)``.
 

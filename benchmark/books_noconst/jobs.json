@@ -1,0 +1,1342 @@
+[
+ {
+  "method": "bond_card",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_card",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_cola",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_adone",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_guide",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "tam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "tam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "tam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "tam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "tam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gadnr",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "prem",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "gadam",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalous",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_conad",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dmgd",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_scan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_done",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gaan",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_dominant",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_one",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_anomalydae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_radar",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_gae",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "bond_ocgnn",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "degree",
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "random",
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "iforest",
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "baselines",
+  "dataset": "bond_books_noconst",
+  "label": "books-noconst",
+  "params": {
+   "DETECTOR": "lof",
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": false
+ }
+]

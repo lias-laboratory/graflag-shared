@@ -1,0 +1,2642 @@
+[
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "strgnn",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "taddy",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_digg_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_otc_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_btc_alpha_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj10",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj05",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dynwalk",
+  "dataset": "snap_uci_inj01",
+  "label": "track",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ }
+]

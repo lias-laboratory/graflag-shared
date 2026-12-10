@@ -1,0 +1,23 @@
+{
+  "name": "gady_btc_alpha",
+  "description": "Bitcoin Alpha trust network, as the raw file GADY's own prepare_data.py reads: GADY injects its anomalies and splits it itself.",
+  "source_repo": "https://github.com/mufeng-74/GADY",
+  "compatible_methods": [
+    "gady"
+  ],
+  "derived": true,
+  "derived_from": "btc_alpha",
+  "format": "CSV: source,target,rating,timestamp (SNAP soc-sign-bitcoinalpha)",
+  "files": [],
+  "build": {
+    "command": [
+      "cp",
+      "../btc_alpha/soc-sign-bitcoinalpha.csv",
+      "soc-sign-bitcoinalpha.csv"
+    ],
+    "produces": [
+      "soc-sign-bitcoinalpha.csv"
+    ]
+  },
+  "notes": "A copy of ../btc_alpha/soc-sign-bitcoinalpha.csv; nothing is downloaded beyond what the btc_alpha dataset fetches."
+}

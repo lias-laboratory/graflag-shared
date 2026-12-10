@@ -76,6 +76,64 @@ checkpoint had been loaded. It could not have been seen before, because the
 final pass scored the whole stream and its AUC was not comparable with any
 per-epoch number. The snapshot now clones each tensor.
 
+## A label-free configuration
+
+`_SELECT=last_epoch` trains upstream's 200 epochs (`_N_EPOCHS`) without
+early stopping and publishes the last epoch's scores. Upstream's rule reads
+the test labels twice, once for the checkpoint and once for when to stop, and
+this removes both: it is the authors' configuration with only those two steps
+taken out, and it trains for a fixed number of epochs, as the other methods'
+defaults do. `_SELECT=test_labels`, upstream's rule, stays the default and is
+what every run above used. The rule lives in `epoch_rule.py` and was fixed on
+2026-12-06, before any run with it, under the benchmark protocol's rule for
+methods that select on test labels (`benchmark/PROTOCOL.md`).
+
+Two other label-free rules were considered and not taken. Stopping on the
+training loss reads no test label, but upstream's training labels are all 0
+(the training part is anomaly-free), so the loss falls toward zero and gives
+no signal for when to stop. A fixed epoch count other than upstream's 200
+would be one more choice of GraFlag's.
+
+The test split is still evaluated after every epoch, as upstream does, so the
+per-epoch AUC in `training.csv` is there in both modes, and the run time
+includes those evaluations in both. Upstream's rule is replayed over the
+epochs that ran: `training_info` records `label_selected_epoch` and
+`label_selected_roc` (the checkpoint upstream's rule would have published and
+its AUC), `label_stop_epoch` (where its early stopping would have ended
+training) and `roc_by_epoch`, so a `last_epoch` run measures the gain from
+selecting on the labels on its own training. Those keys avoid the substring
+`auc` on purpose: `graflag verify` accepts a run when any `*auc*` number in
+the summary matches the evaluator, and the label-selected AUC must not be the
+value a wrong score vector gets checked against. For the same reason
+`best_test_auc` is recorded only under `test_labels`, where it is the
+published number. `test_auc` is the AUC over the published scores in both
+modes.
+
+`dataset_info.pickle_build_s` records how long this run spent building its
+pickle, 0 when it reused one. The benchmark's 4 h budget counts the build
+for every run: a run that reuses the same-seed pickle another run built gets
+4 h minus that build's time (`benchmark/snapshot_track/`). A build writes its
+time to `build.json` beside the pickle before moving the pickle into place,
+and a run that reuses the pickle records it as `dataset_info.pickle_charged_s`.
+
+### The time budget
+
+200 epochs do not fit in the benchmark's 4 h. Check runs on
+`snap_btc_alpha_inj10` (2026-12-06) took 131 to 136 s per epoch, test
+evaluation included (`training.csv`'s timestamps), after a pickle build of
+128 min, so 200 epochs come to about 7.4 h. `_TIME_BUDGET_S` (default 0, none) bounds a `last_epoch` run in
+seconds of running time from the script's start: before each epoch after
+the first, the run stops if the time so far plus the longest epoch yet and a
+quarter more would pass the budget, and publishes the last epoch it
+completed. A reused pickle's recorded build time is added to the clock, as if
+the run had built it, and a budgeted run that reuses a pickle with no
+`build.json` refuses to start. The budget is refused under `test_labels`,
+which runs as upstream does. `training_info` records `stopped_by`
+(`epochs`, `early_stopping` or `time_budget`), `time_budget_s` and each
+epoch's duration in `epoch_s`. The budget was added on 2026-12-10, before
+any campaign run with `last_epoch`; the check runs had shown one run's
+per-epoch test AUC (highest at epoch 1), and the budget does not read it.
+
 ## Upstream's features are random, and still are
 
 Upstream draws node and edge features from `np.random.uniform` in its dataset
@@ -183,6 +241,33 @@ was already on its share; the first run on a fresh share (2026-11-17) was the
 first to reach it. `patches/generate-datasets-indent.patch` restores the
 indentation and nothing else, and the Dockerfile checks that the file parses
 after applying it.
+
+### The snapshot track
+
+`snap_btc_alpha_*` and `snap_btc_otc_*` (`datasets/SNAPSHOT_TRACK.md`) are
+also accepted, and they need no conversion beyond a file name. Upstream's
+CSVs come from TADDY's protocol, the one the track follows: one row per edge
+in stream order, `id` the row number, nodes numbered from 0, the training
+rows first and anomaly-free. `track_input.py` writes the track out as
+`<graph>_0.5_0.<neg>.csv` (`neg` from the track's rate: `01`, `05`, `1`) in a
+scratch directory, and the run goes on exactly as above; `_NEG` and the
+dataset name are taken from the track. The pickle is cached in the track's
+own directory, under a name that adds the first 12 characters of
+`edges.csv`'s sha256, so a rebuilt track is never given an old pickle.
+
+Upstream trains on a fixed number of leading rows (`split_indices`, 7,000 for
+`btc_alpha`, 10,000 for `btc_otc`, `datasets.py:71-74`) and sets its subgraph
+size for those two graphs alone, so the track's `uci` and `digg` are refused,
+and so is a track whose training part is not exactly those rows. The two
+graphs' training parts are 7,000 and 10,000 edges, so the split falls where
+the track puts it. At publishing, the labels the model was scored against
+are compared with the track's labels for the same rows and the run fails if
+they differ; `timestamps` are the track's times rather than row numbers.
+
+Two properties of upstream's protocol stay as they are, and are worth
+knowing: the graph the subgraphs are sampled from is built from the whole
+CSV, test and injected edges included, for training rows as well; and the
+training labels are all 0, the same as in upstream's own CSVs.
 
 ## GPU only
 

@@ -1,0 +1,167 @@
+[
+ {
+  "method": "addgraph",
+  "dataset": "uci_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "addgraph",
+  "dataset": "uci_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "uci_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "uci_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "uci_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "btc_alpha_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "btc_alpha_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "btc_alpha_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "btc_alpha_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "btc_alpha_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "email_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "email_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 1
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "email_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 2
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "email_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 3
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ },
+ {
+  "method": "addgraph",
+  "dataset": "email_snapshot",
+  "label": "addgraph-fix",
+  "params": {
+   "SEED": 4
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": false
+ }
+]

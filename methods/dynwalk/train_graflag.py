@@ -25,7 +25,8 @@ import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
 
 from graflag_runner import (
-    ResultWriter, device, info, load_dataset, params, paths, seed_all, warning,
+    ResultWriter, device, info, is_track, load_dataset, load_track, params, paths,
+    seed_all, warning,
 )
 
 
@@ -163,7 +164,18 @@ def main():
 
     writer = ResultWriter()
 
-    data_df, labels = load_dataset(run.data)
+    # On a snapshot-track dataset (datasets/SNAPSHOT_TRACK.md in
+    # graflag-shared) the track fixes the split: the graph is seeded from the
+    # training snapshots, which hold no anomaly, and only the test snapshots
+    # are scored. Elsewhere the first _INIT_PERCENT seeds it and every edge is
+    # scored, as before (see the README).
+    track = load_track(run.data) if is_track(run.data) else None
+    if track is not None:
+        import pandas as pd
+        data_df = pd.DataFrame({'src': track['src'], 'dst': track['dst'], 'timestamp': track['time']})
+        labels = track['label'].astype(float)
+    else:
+        data_df, labels = load_dataset(run.data)
 
     num_edges = len(data_df)
     num_anomalies = int(labels.sum())
@@ -179,9 +191,12 @@ def main():
 
     print(f"Number of nodes: {num_nodes}")
 
-    # Split data
-    init_size = int(num_edges * args.init_percent)
+    # Split data. The track's training rows are a prefix of its stream:
+    # snapshots only rise along it.
+    init_size = int(track['train'].sum()) if track is not None else int(num_edges * args.init_percent)
     init_edges = data_df.iloc[:init_size]
+    score_from = init_size if track is not None else 0
+    scored_df, scored_labels = data_df.iloc[score_from:], labels[score_from:]
 
     print(f"\nInitial graph: {len(init_edges)} edges")
 
@@ -257,9 +272,9 @@ def main():
     # their scale and reporting it would have been misleading.
 
     # Score all edges
-    print("\nScoring all edges...")
+    print("\nScoring the test edges..." if track is not None else "\nScoring all edges...")
     all_scores = []
-    for _, row in tqdm(data_df.iterrows(), total=len(data_df), desc="Scoring"):
+    for _, row in tqdm(scored_df.iterrows(), total=len(scored_df), desc="Scoring"):
         emb = compute_edge_embedding(node_embeddings, row['src_idx'], row['dst_idx'])
         dist = kmeans.transform(emb.reshape(1, -1)).min()
         all_scores.append(dist)
@@ -273,19 +288,19 @@ def main():
     # perfectly inverted ranking -- so reporting it for "could not be
     # computed" made an unmeasurable run look like the worst possible one.
     auc = None
-    if labels is None or len(labels) != len(all_scores):
+    if scored_labels is None or len(scored_labels) != len(all_scores):
         warning("[WARN] No usable labels for this stream; reporting auc null")
-    elif not 0 < labels.sum() < len(labels):
-        warning(f"[WARN] Only one class present ({int(labels.sum())} of "
-                f"{len(labels)} edges anomalous); reporting auc null")
+    elif not 0 < scored_labels.sum() < len(scored_labels):
+        warning(f"[WARN] Only one class present ({int(scored_labels.sum())} of "
+                f"{len(scored_labels)} edges anomalous); reporting auc null")
     else:
-        auc = float(roc_auc_score(labels, all_scores))
+        auc = float(roc_auc_score(scored_labels, all_scores))
         print(f"\nTest AUC: {auc:.4f}")
 
     # Prepare results
-    all_edges = data_df[['src', 'dst']].values.tolist()
-    all_timestamps = data_df['timestamp'].values.tolist()
-    all_labels = labels.tolist() if labels is not None else [0] * len(all_scores)
+    all_edges = scored_df[['src', 'dst']].values.tolist()
+    all_timestamps = scored_df['timestamp'].values.tolist()
+    all_labels = scored_labels.tolist() if scored_labels is not None else [0] * len(all_scores)
 
     print(f"\nTotal predictions: {len(all_scores)}")
     print(f"Score range: [{all_scores.min():.4f}, {all_scores.max():.4f}]")
@@ -318,10 +333,14 @@ def main():
                 "num_edges": num_edges,
                 "num_nodes": num_nodes,
                 "num_anomalies": num_anomalies,
-                # Every edge, the first _INIT_PERCENT it was fitted on
-                # included: this method draws no test split (see its README).
-                "scored_split": "all_edges",
+                # Off the track, every edge, the first _INIT_PERCENT it was
+                # fitted on included: no test split is drawn (see the README).
+                "scored_split": "test" if track is not None else "all_edges",
                 "scored_samples": len(all_scores),
+                "fitted_on_edges": init_size,
+                "input": "snapshot track" if track is not None else "load_dataset()",
+                **({"track": {k: track['info'][k] for k in ('graph', 'rate', 'data_seed', 'edges_sha256')}}
+                   if track is not None else {}),
             },
             "results": {
                 "auc": auc,

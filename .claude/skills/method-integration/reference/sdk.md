@@ -18,6 +18,7 @@ what produced the bugs.
 | `DATA` / `EXP` | `paths()` | `os.environ.get("DATA", ".")` |
 | Import the clone | `upstream("src")` | `sys.path.insert(0, "/app/src")` |
 | Load a dataset | `load_dataset()`, `load_snapshots()`, `split_test_edges()` | copy another method's loader |
+| Read the snapshot track (`snap_*`) | `is_track()`, `load_track()`, `track_snapshot_split()` (graflag_runner 1.3.0) | parse `edges.csv` yourself, or skip its checks |
 | Reproducibility | `seed_all(seed)` | seed only `torch` |
 | Publish | `ResultWriter` | write `results.json` yourself |
 

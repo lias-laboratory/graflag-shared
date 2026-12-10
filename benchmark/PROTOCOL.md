@@ -135,6 +135,14 @@ them markers.
   failed (a constant score, scores of zero), never with its AUROC.
 - Out of time, out of memory and failed runs stay in the tables as what they
   are. Nothing is imputed for them.
+- **A run that never started** *(decided 2026-12-04, when the seven
+  label-free DiffGAD runs it covers were rerun, before any of their results)*.
+  A service whose container was never created leaves no status at all; the
+  runner writes `running` the moment it starts. Such a run is a deployment
+  failure, not an outcome of the method, and is rerun unchanged; the rerun
+  takes its place (`benchmark/tables.py`, `never_started`). A run that
+  started, including one stopped at its time limit, keeps its outcome and is
+  never rerun until it passes.
 - Average ranks and critical-difference diagrams (Friedman test, then
   Nemenyi) are computed per track over the datasets every compared method
   finished, and each method's coverage, the datasets it finished, is shown
@@ -145,7 +153,24 @@ them markers.
   (DiffGAD: the mean over its 500 timesteps), run under this protocol. The
   label-free configuration is the method's row in rank tests; the
   as-published one is shown beside it, marked as selected on test labels,
-  and kept out of rank tests.
+  and kept out of rank tests. *(2026-12-06, before any run with it.)*
+  GeneralDyG's label-free configuration trains its default 200 epochs with
+  no early stopping (upstream stops on the test AUC) and publishes the last
+  epoch (`methods/generaldyg/README.md`). GADY's, likewise, trains its
+  configured 50 epochs with no early stopping (upstream stops on the test
+  AP) and publishes the last (`methods/gady/README.md`). *(2026-12-10,
+  before any campaign run with either.)* A label-free run stops sooner when
+  another epoch would not fit in its 4 h, less 15 min for scoring and
+  writing the results, and publishes the last epoch it completed. Check runs
+  measured 131 to 136 s per GeneralDyG epoch on btc_alpha, so 200 epochs
+  (about 7.4 h) would have run out of time on every run; the check runs also
+  showed one run's per-epoch test AUC, which this rule does not read.
+- **A preprocessing cache counts against the budget** *(decided 2026-12-06)*.
+  GeneralDyG builds a pickle from the input and the seed (about 2 h on
+  btc_alpha) and reuses it on a later run with the same input and seed. A
+  run that reuses one is given 4 h minus the recorded time of the build it
+  reused, so the budget covers the build for every run whatever order they
+  ran in.
 - **Reference detectors** *(decided 2026-12-03, before any of their runs)*.
   The static node track carries four reference rows from `methods/baselines`:
   random scores, node degree, and Isolation Forest and LOF on the node

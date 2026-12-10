@@ -83,7 +83,7 @@ only way either becomes visible.
 
 | Method | Dataset | Status | AUC-ROC | AUC-PR | Note |
 |---|---|---|---|---|---|
-| `addgraph` | `email_snapshot` | completed | 0.8143 | 0.0304 | reimplementation, not the cited repository; `NUM_EPOCHS=2` |
+| `addgraph` | `email_snapshot` | completed | 0.8143 | 0.0304 | reimplementation, not the cited repository; `NUM_EPOCHS=2`; before the 2026-12-05 fix that puts the injected test edges into the adjacency (its README) |
 | `anograph` | `anograph_iscx` | completed | 0.9480 | 0.5230 | upstream's binary, reproduced exactly (see below) |
 | `dynwalk` | `email_snapshot` | completed | 0.8378 | 0.0030 | reimplementation, not the cited repository; `EPOCHS=2` |
 | `example` | `email_snapshot` | completed | 0.4812 | 0.0008 | `EPOCHS=2`; placeholder random scores over the held-out half (18,837 edges, 10 anomalous), `graflag verify` 0 failed, 0 warned |

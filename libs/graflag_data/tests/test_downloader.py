@@ -304,6 +304,32 @@ class DownloaderTests(unittest.TestCase):
         self.assertEqual(produced, [])
         self.assertEqual((d / "out.csv").read_bytes(), b"pre-existing")
 
+    def test_built_outputs_need_no_upstream_fetch(self):
+        """Outputs present: the build will not run, so its input is not fetched.
+
+        The snapshot track is built off the cluster and copied to the share,
+        where digg's raw file is absent; fetching snap_digg_* must not
+        download it.
+        """
+        _write_dataset(self.tmp, "base3", {
+            "name": "base3",
+            "files": [{"name": "raw.csv", "url": f"{self.base}/raw.csv"}],
+        })
+        d = _write_dataset(self.tmp, "derived3", {
+            "name": "derived3",
+            "derived": True,
+            "derived_from": "base3",
+            "files": [],
+            "build": {"command": ["false"], "produces": ["out.csv"]},
+        })
+        (d / "out.csv").write_bytes(b"built elsewhere")
+        self.assertEqual(fetch(d, verbose=False), [])
+        self.assertFalse((self.tmp / "base3" / "raw.csv").exists())
+        # --force rebuilds, so it fetches the input again.
+        with self.assertRaises(DatasetNotReadyError):
+            fetch(d, force=True, verbose=False)  # the build is `false`
+        self.assertTrue((self.tmp / "base3" / "raw.csv").exists())
+
     def test_build_step_failure_raises(self):
         _write_dataset(self.tmp, "base3", {
             "name": "base3",

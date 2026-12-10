@@ -1,0 +1,97 @@
+An optional hash family that draws a different split of node ids per seed.
+GraFlag's addition, not upstream's; off unless ANOGRAPH_HASH_FAMILY=universal.
+
+Upstream hashes a node id x into one of B buckets as (a*x + b) mod B with
+a = rand() % (B - 1) + 1 and b = rand() % B (hcms.cpp:19-20, 33-34, 42). At
+upstream's B = 32 that is not a random split: an odd a gives the split by
+x mod 32 whatever its value, and an even a = 2^k * m gives x mod 2^(5-k),
+using only 32 / 2^k of the buckets (16 for k = 1, down to 2 for a = 16).
+Seeds therefore draw mostly the parity of a, not a partition, and a sketch
+whose rows all drew an even a squeezes the same edges into fewer cells, so
+its densest block is denser for a reason that has nothing to do with the
+graph. AnoGraph and AnoGraph-K build a new sketch, with new draws, for every
+time window.
+
+With ANOGRAPH_HASH_FAMILY=universal the bucket is ((a*x + b) mod P) mod B,
+P = 2^31 - 1 (prime), a in [1, P - 1] and b in [0, P - 1], computed in 64-bit
+arithmetic: the Carter-Wegman family, under which each seed draws a different
+split that uses every bucket. The draws still come from rand(), which
+patch 0002 seeds. Unset or "upstream", the hash and the draws are upstream's,
+unchanged: on a synthetic stream, all four algorithms at two seeds wrote score
+files byte-identical to a build without this patch. Any other value stops
+the binary with exit 2 instead of falling back to either family.
+
+Applies to SOURCE_REF=6e8bcd85a39ac49de01ea58d4d15690add8f69c8, after
+0001-add-missing-includes.patch and 0002-seed-hash-functions.patch.
+
+diff --git a/code/hcms.cpp b/code/hcms.cpp
+index 6851c27..91f063d 100644
+--- a/code/hcms.cpp
++++ b/code/hcms.cpp
+@@ -1,4 +1,6 @@
+ #include <algorithm>
++#include <cstdlib>
++#include <cstring>
+ #include <limits>
+ #include <iostream>
+ 
+@@ -11,6 +13,23 @@
+ 
+ using namespace std;
+ 
++// GraFlag: ANOGRAPH_HASH_FAMILY=universal hashes with ((a*x + b) mod P) mod
++// buckets, P = 2^31 - 1, a drawn from [1, P-1] and b from [0, P-1]. Unset or
++// "upstream", the hash is upstream's (a*x + b) mod buckets, unchanged. Any
++// other value stops the binary rather than falling back to either.
++static const long long UNIVERSAL_P = 2147483647LL;
++
++static bool universalHash() {
++    static const bool universal = [] {
++        const char* family = getenv("ANOGRAPH_HASH_FAMILY");
++        if (family == nullptr || strcmp(family, "upstream") == 0) return false;
++        if (strcmp(family, "universal") == 0) return true;
++        cerr << "ANOGRAPH_HASH_FAMILY must be upstream or universal, got '" << family << "'" << endl;
++        exit(2);
++    }();
++    return universal;
++}
++
+ Hcms::Hcms(int r, int b) {
+     num_rows = r;
+     num_buckets = b;
+@@ -18,6 +37,11 @@ Hcms::Hcms(int r, int b) {
+     hash_a.resize(num_rows);
+     hash_b.resize(num_rows);
+     for (int i = 0; i < num_rows; i++) {
++        if (universalHash()) {
++            hash_a[i] = rand() % (UNIVERSAL_P - 1) + 1;
++            hash_b[i] = rand() % UNIVERSAL_P;
++            continue;
++        }
+         hash_a[i] = rand() % (num_buckets - 1) + 1;
+         hash_b[i] = rand() % num_buckets;
+     }
+@@ -32,6 +56,11 @@ Hcms::Hcms(int r, int b, int d) {
+     hash_a.resize(num_rows);
+     hash_b.resize(num_rows);
+     for (int i = 0; i < num_rows; i++) {
++        if (universalHash()) {
++            hash_a[i] = rand() % (UNIVERSAL_P - 1) + 1;
++            hash_b[i] = rand() % UNIVERSAL_P;
++            continue;
++        }
+         hash_a[i] = rand() % (num_buckets - 1) + 1;
+         hash_b[i] = rand() % num_buckets;
+     }
+@@ -39,6 +68,11 @@ Hcms::Hcms(int r, int b, int d) {
+ }
+ 
+ int Hcms::hash(int elem, int i) {
++    if (universalHash()) {
++        long long r = ((long long)hash_a[i] * elem + hash_b[i]) % UNIVERSAL_P;
++        r += (r < 0 ? UNIVERSAL_P : 0);
++        return (int)(r % num_buckets);
++    }
+     int resid = (elem * hash_a[i] + hash_b[i]) % num_buckets;
+     return resid + (resid < 0 ? num_buckets : 0);
+ }

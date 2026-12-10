@@ -1,0 +1,41 @@
+Keep the score vector PREM computes, and the AUC upstream measured over it.
+
+run_experiment() evaluates the trained discriminator on every node, measures
+the AUC against the labels and returns only that number: the score vector is
+dropped. GraFlag publishes the scores a method computed rather than
+recomputing them, so the vector has to survive the call, and so does the AUC
+upstream measured over it, which is what `graflag verify` checks the
+published scores against.
+
+experiment.py keeps the vector in the stats dict it already returns; run.py
+saves it, and the AUC at full precision, under --resultdir after printing
+what it printed before. Nothing about what the method computes changes.
+
+Upstream's files end their lines in CRLF, and so do the lines added here.
+Generated with `git diff` against the tree SOURCE_REF pins, not written by hand.
+
+diff --git a/modules/experiment.py b/modules/experiment.py
+index e513b3b..54added 100644
+--- a/modules/experiment.py
++++ b/modules/experiment.py
+@@ -35,6 +35,7 @@ def run_experiment(args, seed, device, dataloader, ano_label):
+     mem_test = torch.cuda.max_memory_allocated()
+ 
+     auc = roc_auc_score(ano_label, score)
++    stats["score"] = score
+     stats["mem_train"] = mem_train
+     stats["mem_test"] = mem_test
+     stats["time_train"] = time_train
+diff --git a/run.py b/run.py
+index 592e9db..df37766 100644
+--- a/run.py
++++ b/run.py
+@@ -52,4 +52,8 @@ if __name__ == '__main__':
+     print("Mem (Train): %.4f MB" % (stats["mem_train"] / 1024 / 1024))
+     print("Time (Test): %.4fs" % stats["time_test"])
+     print("Mem (Test): %.4f MB" % (stats["mem_test"] / 1024 / 1024))
++    os.makedirs(args.resultdir, exist_ok=True)
++    np.save(os.path.join(args.resultdir, "scores.npy"), stats["score"])
++    with open(os.path.join(args.resultdir, "auc.json"), "w") as fp:
++        json.dump({"auc": float(stats["AUC"])}, fp)
+     exit()

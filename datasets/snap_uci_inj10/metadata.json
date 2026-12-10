@@ -1,0 +1,31 @@
+{
+  "name": "snap_uci_inj10",
+  "description": "uci as one edge stream in 14 snapshots of 1000 edges, with 683 anomalous edges injected into its test half (10% of its normal test edges); the dynamic snapshot track's shared input.",
+  "source": "http://konect.cc/networks/opsahl-ucsocial/",
+  "license": "CC BY-SA 4.0 (KONECT)",
+  "format": "CSV: src,dst,time,snapshot,label (edges.csv); build record (track.json)",
+  "derived": true,
+  "derived_from": "uci",
+  "files": [],
+  "build": {
+    "command": [
+      "python3",
+      "../build_snapshot_track.py",
+      "--graph",
+      "uci",
+      "--raw",
+      "../uci/uci",
+      "--rate",
+      "0.1",
+      "--seed",
+      "0",
+      "--out",
+      "."
+    ],
+    "produces": [
+      "edges.csv",
+      "track.json"
+    ]
+  },
+  "notes": "Built by ../build_snapshot_track.py; see ../SNAPSHOT_TRACK.md. The build needs scikit-learn where it runs. The files on the share were built with numpy 1.26.4, scipy 1.17.0 and scikit-learn 1.7.2: edges.csv sha256 e85780e31260a465c7eadbce9c666724ee7c7d87ae329c1450846400ea3217a4."
+}

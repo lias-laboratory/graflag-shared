@@ -32,6 +32,9 @@ from .method import (
     load_attributed_graph,
     load_dataset,
     load_snapshots,
+    load_track,
+    is_track,
+    track_snapshot_split,
     snapshot_files,
     split_test_edges,
     seed_all,
@@ -39,7 +42,7 @@ from .method import (
     read_mat,
 )
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 __all__ = [
     "MethodRunner",
     "ResultWriter",
@@ -64,6 +67,9 @@ __all__ = [
     "load_attributed_graph",
     "load_dataset",
     "load_snapshots",
+    "load_track",
+    "is_track",
+    "track_snapshot_split",
     "snapshot_files",
     "split_test_edges",
     "seed_all",

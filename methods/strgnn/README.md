@@ -47,13 +47,43 @@ one, the split's own train/test assignment is used.
 
 ## Datasets
 
-`SUPPORTED_DATASETS=*_snapshot`. `graflag_runner.snapshot_files()` finds the
+`SUPPORTED_DATASETS=*_snapshot,snap_*`. On a `*_snapshot` dataset, `graflag_runner.snapshot_files()` finds the
 snapshot series (`acc_graph.npy`) and the split (`split.npz`); `sta_graph.npy`,
 the static graph, is deliberately not used.
 
 Enclosing-subgraph extraction is the expensive step, so its result is cached in
 the experiment directory as `subgraphs_h<hop>.pkl` and reused on a re-run with
 the same `_HOP`.
+
+### The snapshot track
+
+`SUPPORTED_DATASETS` also takes `snap_*`, the input every snapshot method is
+to share (`datasets/SNAPSHOT_TRACK.md`). On one of them `track_inputs()`
+builds upstream's two inputs from `edges.csv`:
+
+- **The snapshots**, accumulated as upstream's `acc_*` are: snapshot `k` holds
+  every edge of snapshots `0..k`, the injected ones included. An injected
+  edge is an edge of its snapshot like any other. This does not hand
+  StrGNN its own target: `subgraph_extraction_labeling` removes the link
+  between the two target nodes, and DRNL measures each node's distance with
+  the other removed, so whether the target edge is in the adjacency changes
+  nothing for a normal or an injected target alike.
+- **Training**: the edges of the training snapshots from `_WINDOW - 1` on,
+  the first snapshot whose window holds no snapshot before 0, against as
+  many random non-edges of the same snapshot, drawn as upstream's
+  `sample_neg` draws them and seeded by `_SEED`. Upstream's `sample_dyn`
+  starts at `_WINDOW` instead, which on `btc_otc` (5 training snapshots)
+  leaves nothing to train on at the default window of 5.
+- **Test**: the normal and injected edges of the test snapshots, each with
+  its snapshot.
+
+`_TEST_RATIO` plays no part, since the track fixes the split, and
+`dataset_info.track` records the graph, rate, data seed and the file's
+sha256. `tests/test_strgnn_track.py` checks both inputs against the track.
+
+On a three-node GPU cluster (2026-12-05) one smoke run on `snap_uci_inj10`, at seed 0 with the defaults and alone on its node, passed gates 2 to 4: all 7,521
+test edges scored (683 injected), `scored_split` "test", AUROC 0.9148 and
+AUPRC 0.5664, 1,824 s, 3,912 MB, `graflag verify` 0 failed, 0 warned.
 
 ## Scores
 
