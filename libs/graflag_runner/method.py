@@ -392,7 +392,7 @@ def is_track(path=None) -> bool:
     return (data_dir / "track.json").is_file() and (data_dir / "edges.csv").is_file()
 
 
-def load_track(path=None):
+def load_track(path=None, repeated_pairs=False):
     """Read a snapshot-track dataset: one edge stream every snapshot method shares.
 
     ``edges.csv`` holds ``src,dst,time,snapshot,label`` per edge in stream
@@ -407,6 +407,18 @@ def load_track(path=None):
     five columns, ``src >= dst`` or a node outside ``0..nodes-1``, snapshots
     that go backwards or leave ``0..snapshots-1``, an injected edge in a
     training snapshot, or counts other than the recorded ones.
+
+    Two regimes (``track.json`` "regime"). "injected", the default: every pair
+    appears once, and the labelled edges are the injected ones, all in the test
+    snapshots. "organic": the dataset's own labels, which fall in training
+    snapshots too and are counted as ``test_anomalous_edges`` and
+    ``train_labelled_edges``. ``time_unit_s`` (default 1) is the seconds one
+    step of the time column stands for. A track that records ``repeated_pairs`` keeps
+    every interaction, so a pair can appear many times, and is read only when
+    the caller passes ``repeated_pairs=True``: an adapter that keeps a pair's
+    first occurrence, or asserts that an arriving edge is new, would otherwise
+    misread it without a word. A pair that appears twice in a track that does
+    not record ``repeated_pairs`` is refused.
     """
     import hashlib
     import json
@@ -419,6 +431,17 @@ def load_track(path=None):
 
     def refuse(why):
         raise ValueError(f"{data_dir / 'edges.csv'}: {why}")
+
+    regime = info.get("regime", "injected")
+    if regime not in ("injected", "organic"):
+        raise ValueError(f"{data_dir / 'track.json'}: regime {regime!r}, expected 'injected' or 'organic'")
+    unit = info.get("time_unit_s", 1)
+    if isinstance(unit, bool) or not isinstance(unit, (int, float)) or not unit > 0:
+        raise ValueError(f"{data_dir / 'track.json'}: time_unit_s {unit!r}, expected seconds per time step")
+    if info.get("repeated_pairs") and not repeated_pairs:
+        raise ValueError(f"{data_dir / 'track.json'}: this track keeps repeated pairs (one row per "
+                         f"interaction); the method's adapter does not say it reads them "
+                         f"(load_track(..., repeated_pairs=True))")
 
     if hashlib.sha256(raw).hexdigest() != info.get("edges_sha256"):
         refuse("its sha256 is not the one track.json records; rebuild it or fetch it again")
@@ -437,11 +460,20 @@ def load_track(path=None):
         refuse(f"snapshots must rise along the stream within 0..{n_snap - 1}")
     if not set(np.unique(label).tolist()) <= {0, 1}:
         refuse("a label other than 0 or 1")
+    if not info.get("repeated_pairs"):
+        pairs = src * int(info["nodes"]) + dst
+        repeats = len(pairs) - len(np.unique(pairs))
+        if repeats:
+            refuse(f"{repeats} repeated pair(s), and track.json does not record repeated_pairs")
     train = snapshot < first_test
-    if label[train].any():
-        refuse(f"{int(label[train].sum())} injected edge(s) in the training snapshots")
-    counts = {"train_edges": int(train.sum()), "test_normal_edges": int((~train & (label == 0)).sum()),
-              "injected_edges": int(label.sum())}
+    counts = {"train_edges": int(train.sum()), "test_normal_edges": int((~train & (label == 0)).sum())}
+    if regime == "injected":
+        if label[train].any():
+            refuse(f"{int(label[train].sum())} injected edge(s) in the training snapshots")
+        counts["injected_edges"] = int(label.sum())
+    else:
+        counts["test_anomalous_edges"] = int(label[~train].sum())
+        counts["train_labelled_edges"] = int(label[train].sum())
     wrong = {k: (v, info.get(k)) for k, v in counts.items() if info.get(k) != v}
     if wrong:
         refuse(f"counts (found, recorded) disagree with track.json: {wrong}")

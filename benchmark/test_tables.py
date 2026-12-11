@@ -2,7 +2,10 @@
 
     cd graflag-shared/benchmark && python3 -m unittest test_tables -v
 """
+import json
 import math
+import re
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -406,7 +409,7 @@ class SnapshotTrack(unittest.TestCase):
         self.assertEqual(blob["track_coverage"]["GeneralDyG (test-selected)"], 6)
         self.assertEqual(blob["track_coverage"]["GADY (test-selected)"], 0)
         self.assertIn("| GeneralDyG (test-selected) | -- | -- | -- | 0.9900", md)
-        self.assertIn("## Snapshot track, AUROC", md)
+        self.assertIn("## Snapshot track, injected anomalies, AUROC", md)
         self.assertIn("| GeneralDyG | -- | -- | -- | 0.9500 +- 0.0000 |", md.replace("0.9500 (det.)", "0.9500 +- 0.0000"))
 
     def test_a_ranked_method_that_scored_nothing_does_not_empty_the_shared_set(self):
@@ -487,7 +490,8 @@ class Latex(unittest.TestCase):
         rows = [l for l in tex.splitlines() if l.endswith(r"\\")]
         self.assertTrue(rows)
         for line in rows:
-            self.assertEqual(line.count(" & "), 2, line)
+            spans = [re.match(r"\\multicolumn\{(\d+)\}", c.strip()) for c in line[:-2].split(" & ")]
+            self.assertEqual(sum(int(m.group(1)) if m else 1 for m in spans), 3, line)
 
     def test_streams_put_both_metrics_under_each_dataset(self):
         rows = [run("midas", d, seed=s, auc=0.8, params={"ALGORITHM": "normal"})
@@ -507,6 +511,112 @@ class Latex(unittest.TestCase):
         loud = tables.latex_ranks({"k": test(0.01)}, {"X": 8}, ["X", "Y", "Z"], 8, "tab:r")
         self.assertNotIn("No test rejects", loud)
         self.assertIn("rejects equal performance over 2 graphs", loud)
+
+
+    def test_track_columns_are_graphs_then_rates_in_track_order(self):
+        rows = [track_run("strgnn", d, seed=s, auc=0.5 + i / 100) for i, d in enumerate(tables.TRACK)
+                for s in range(5)]
+        t = build(rows)
+        tex = tables.latex_track(t, ["StrGNN"], "auc_roc", "AUROC", "tab:t")
+        self.assertIn(r"\multicolumn{3}{c}{UCI} & \multicolumn{3}{c}{BTC-Alpha} & "
+                      r"\multicolumn{3}{c}{BTC-OTC} & \multicolumn{3}{c}{Digg}", tex)
+        self.assertIn(r"Method & 1\% & 5\% & 10\% & 1\% & 5\% & 10\%", tex)
+        row = next(l for l in tex.splitlines() if l.startswith("StrGNN &"))
+        cells = row[:-2].strip().split(" & ")[1:]
+        self.assertEqual(cells, [tables.latex_cell(t[("StrGNN", d)]) for d in tables.TRACK])
+        self.assertTrue(cells[0].startswith(".500") and cells[-1].startswith(".610"))
+
+    def test_cost_cells_show_gpu_only_when_used_and_say_why_a_run_has_none(self):
+        used = {"cost": {"time_s": 152.4, "peak_ram_gb": 2.63, "peak_gpu_gb": 0.72}}
+        self.assertEqual(tables.latex_cost_cell(used), r"152\,/\,2.6\,/\,0.7")
+        idle = {"cost": {"time_s": 12.0, "peak_ram_gb": 0.41, "peak_gpu_gb": 0.01}}
+        self.assertEqual(tables.latex_cost_cell(idle), r"12\,/\,0.4")
+        shared = {"cost": {"time_s": 12.0, "peak_ram_gb": 0.41, "peak_gpu_gb": None, "shared_node": 0.3}}
+        self.assertEqual(tables.latex_cost_cell(shared), r"12\,/\,0.4\textsuperscript{s}")
+        self.assertEqual(tables.latex_cost_cell(self.table()[("GAAN", "bond_enron")]), "OOM-G")
+        self.assertEqual(tables.latex_cost_cell(None), "--")
+
+    def test_a_small_p_value_is_not_printed_as_zero(self):
+        test = {"datasets": ["a", "b"], "methods": 3, "friedman_p": 6.14e-06, "nemenyi_cd": 0.96,
+                "alpha": 0.05, "average_rank": {"X": 1.0, "Y": 2.0, "Z": 3.0}}
+        tex = tables.latex_ranks({"k": test}, {"X": 12}, ["X", "Y", "Z"], 12, "tab:r")
+        self.assertIn(r"$p = 6.1\cdot10^{-6}$", tex)
+        self.assertNotIn("p = 0.00", tex)
+        self.assertEqual(tables.p_tex(0.35), "0.35")
+
+    def test_the_track_ranks_caption_counts_datasets(self):
+        test = {"datasets": ["a", "b"], "methods": 3, "friedman_p": 0.01, "nemenyi_cd": 2.0,
+                "alpha": 0.05, "average_rank": {"X": 1.0, "Y": 2.0, "Z": 3.0}}
+        tex = tables.latex_ranks({"k": test}, {"X": 12}, ["X", "Y", "Z"], 12, "tab:r",
+                                 subject="Snapshot-track detectors", unit="datasets")
+        self.assertIn("Snapshot-track detectors: datasets with a verified AUROC", tex)
+        self.assertIn("rejects equal performance over 2 datasets", tex)
+        self.assertNotIn("graphs", tex)
+
+
+class Regimes(unittest.TestCase):
+    """opt-regimes: every table heading names one anomaly regime, organic or injected."""
+
+    def test_every_dataset_has_one_regime(self):
+        every = tables.STATIC + tables.GENERATED + tables.STREAMS + tables.TRACK
+        self.assertEqual(set(tables.REGIME), set(every))
+        self.assertEqual(set(tables.REGIME.values()), {"organic", "injected"})
+        self.assertEqual([d for d in tables.STATIC if tables.REGIME[d] == "injected"],
+                         ["bond_inj_cora", "bond_inj_amazon", "bond_inj_flickr"])
+        self.assertTrue(all(tables.REGIME[d] == "injected" for d in tables.TRACK))
+        self.assertTrue(all(tables.REGIME[d] == "organic" for d in tables.STREAMS))
+
+    def test_a_table_over_both_regimes_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "one table, one regime"):
+            tables.one_regime(tables.STATIC)
+
+    def test_no_heading_mixes_regimes(self):
+        rows = [run(m, d, seed=s, auc=0.5 + 0.1 * i + 0.01 * k + s / 1000)
+                for i, m in enumerate(("bond_dominant", "bond_gae", "bond_cola", "bond_done"))
+                for k, d in enumerate(tables.STATIC) for s in range(5)]
+        rows += [run("midas", d, seed=s, auc=0.8, params={"ALGORITHM": "normal"})
+                 for d in tables.STREAMS for s in range(5)]
+        rows += [track_run("taddy", d, seed=s) for d in tables.TRACK for s in range(5)]
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "collected.json"
+            src.write_text(json.dumps(rows))
+            argv = sys.argv
+            sys.argv = ["tables.py", "--collected", str(src), "--out-dir", tmp, "--reasons",
+                        "--reverified", str(Path(tmp) / "none.json"), "--seed-check", "--repeats", "--repeat-check"]
+            try:
+                self.assertEqual(tables.main(), 0)
+            finally:
+                sys.argv = argv
+            md = (Path(tmp) / "tables.md").read_text()
+            blob = json.loads((Path(tmp) / "tables.json").read_text())
+        name_of = {v: k for k, v in tables.DATASET_NAME.items()}
+        lines = md.splitlines()
+        checked = set()
+        for i, line in enumerate(lines):
+            if not line.startswith(("## Static node,", "## Edge stream,", "## Graph stream", "## Snapshot track,",
+                                    "## Streams,")):
+                continue
+            head = next(l for l in lines[i + 1:] if l.startswith("|"))
+            regimes = {tables.REGIME[name_of[c.strip()]] for c in head.strip("|").split("|")[1:]}
+            self.assertEqual(len(regimes), 1, line)
+            regime = regimes.pop()
+            self.assertIn(tables.REGIME_TEXT[regime], line)
+            checked.add((line.split(",")[0], regime))
+        self.assertEqual(checked, {("## Static node", "organic"), ("## Static node", "injected"),
+                                   ("## Edge stream", "organic"), ("## Graph stream (time windows)", "organic"),
+                                   ("## Snapshot track", "injected"), ("## Streams", "organic")})
+        self.assertIn("## Ranks, static node AUROC, both regimes (all_8", md)
+        regime_tests = blob["regime_rank_tests"]
+        self.assertEqual(regime_tests["organic"]["datasets"], tables.STATIC[:5])
+        self.assertEqual(regime_tests["injected"]["datasets"], tables.STATIC[5:])
+        self.assertEqual(blob["rank_tests"]["all_8"]["datasets"], tables.STATIC)
+
+    def test_the_latex_header_names_each_regimes_columns(self):
+        tex = tables.latex_static({}, [], tables.STATIC, "auc_roc", "AUROC", "tab:x")
+        self.assertIn(r" & \multicolumn{5}{c}{Organic anomalies} & \multicolumn{3}{c}{Injected anomalies} \\", tex)
+        self.assertIn(r"\cmidrule(lr){2-6}\cmidrule(lr){7-9}", tex)
+        mixed = tables.latex_static({}, [], ["bond_inj_cora", "bond_books"], "auc_roc", "AUROC", "tab:x")
+        self.assertIn("Method & Books & Cora", mixed)
 
 
 if __name__ == "__main__":

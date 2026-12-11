@@ -69,6 +69,32 @@ TRACK_GRAPHS = (("uci", "UCI"), ("btc_alpha", "BTC-Alpha"), ("btc_otc", "BTC-OTC
 TRACK = [f"snap_{g}_inj{r}" for g, _ in TRACK_GRAPHS for r in ("01", "05", "10")]
 
 
+# Each dataset's anomaly regime (opt-regimes, decided 2026-12-10): "organic", the
+# labels the data came with (BOND's five real graphs, the labelled attacks in
+# DARPA and ISCX), or "injected", anomalies written into it (BOND's Cora, Amazon
+# and Flickr and its generated graphs, the snapshot track's shared generator).
+# A table heading names one regime; a table never mixes them under one name.
+REGIME = {**{d: "organic" for d in ("bond_books", "bond_disney", "bond_enron", "bond_reddit",
+                                     "bond_weibo", *STREAMS)},
+          **{d: "injected" for d in ("bond_inj_cora", "bond_inj_amazon", "bond_inj_flickr",
+                                      *GENERATED, *TRACK)}}
+REGIME_TEXT = {"organic": "organic anomalies", "injected": "injected anomalies"}
+
+
+def by_regime(datasets):
+    """[(regime, its datasets in the given order)], organic first, empty regimes left out."""
+    return [(r, [d for d in datasets if REGIME[d] == r]) for r in ("organic", "injected")
+            if any(REGIME[d] == r for d in datasets)]
+
+
+def one_regime(datasets):
+    """The heading text of a table whose datasets share one regime; raises otherwise."""
+    groups = by_regime(datasets)
+    if len(groups) != 1:
+        raise ValueError(f"one table, one regime: {datasets} span {[r for r, _ in groups]}")
+    return REGIME_TEXT[groups[0][0]]
+
+
 def _track_jobs():
     """snapshot_track/make_jobs.py, where the track's counts and budgets are fixed."""
     path = Path(__file__).resolve().parent / "snapshot_track" / "make_jobs.py"
@@ -704,8 +730,15 @@ def not_ranked_sentence(names):
 def latex_static(table, names, datasets, metric, title, label):
     detectors, references = split_reference(names)
     blocks = [detectors, [n for n in NOT_RANKED if n in names], references]
-    head = ["Method & " + " & ".join(tex(DATASET_NAME[d]) for d in datasets) + r" \\"]
-    caption = (f"Static node anomaly detection, {title} over seeds 0--4. " + LATEX_KEY
+    groups = by_regime(datasets)
+    datasets = [d for _, ds in groups for d in ds]
+    starts = [2 + sum(len(ds) for _, ds in groups[:i]) for i in range(len(groups))]
+    head = [" & " + " & ".join(rf"\multicolumn{{{len(ds)}}}{{c}}{{{REGIME_TEXT[r].capitalize()}}}"
+                               for r, ds in groups) + r" \\",
+            "".join(rf"\cmidrule(lr){{{a}-{a + len(ds) - 1}}}" for a, (_, ds) in zip(starts, groups)),
+            "Method & " + " & ".join(tex(DATASET_NAME[d]) for d in datasets) + r" \\"]
+    caption = (f"Static node anomaly detection, {title} over seeds 0--4, the graphs grouped by "
+               "anomaly regime: organic, the labels the data came with, or injected by BOND. " + LATEX_KEY
                + not_ranked_sentence(names)
                + (" The last block holds the reference detectors." if references else ""))
     return latex_table(head, latex_rows(table, blocks, [(d, metric) for d in datasets]),
@@ -720,25 +753,76 @@ def latex_streams(table, edge_names, graph_names, datasets, label):
                     for i in range(len(datasets))),
             "Method & " + " & ".join(t for _ in datasets for _, t in metrics) + r" \\"]
     columns = [(d, m) for d in datasets for m, _ in metrics]
-    caption = ("Anomaly detection on edge streams, over seeds 0--4. The first block scores edges, "
+    caption = (f"Anomaly detection on edge streams ({one_regime(datasets)}: labelled attacks), over "
+               "seeds 0--4. The first block scores edges, "
                "the second scores time windows. " + LATEX_KEY)
     return latex_table(head, latex_rows(table, [edge_names, graph_names], columns),
                        len(columns), caption, label)
 
 
-def latex_ranks(tests, coverage, detectors, n_datasets, label):
+def p_tex(p):
+    """A p-value for LaTeX math: two decimals, or mantissa times a power of ten below 0.01
+    (two decimals printed 6.1e-6 as 0.00)."""
+    if p >= 0.01:
+        return f"{p:.2f}"
+    mantissa, exponent = f"{p:.1e}".split("e")
+    return rf"{mantissa}\cdot10^{{{int(exponent)}}}"
+
+
+def latex_track(table, names, metric, title, label):
+    """The snapshot track: one column group per graph, its three injection rates under it."""
+    rates = ("01", "05", "10")
+    head = [" & " + " & ".join(rf"\multicolumn{{{len(rates)}}}{{c}}{{{tex(g)}}}" for _, g in TRACK_GRAPHS)
+            + r" \\",
+            "".join(rf"\cmidrule(lr){{{2 + i * len(rates)}-{1 + (i + 1) * len(rates)}}}"
+                    for i in range(len(TRACK_GRAPHS))),
+            "Method & " + " & ".join(rf"{int(r)}\%" for _ in TRACK_GRAPHS for r in rates) + r" \\"]
+    caption = (f"Snapshot track, {title} over seeds 0--4: one copy of each graph, the first half of its "
+               r"snapshots for training and the second half scored, with injected anomalies numbering 1, 5 "
+               r"and 10\% of the normal test edges. A run counts only if it publishes exactly the test "
+               "edges. " + LATEX_KEY)
+    return latex_table(head, latex_rows(table, [names], [(d, metric) for d in TRACK]),
+                       len(TRACK), caption, label)
+
+
+def latex_cost_cell(cell):
+    """Running time (s) / peak RAM (GB) [/ peak GPU (GB)], or why there is none."""
+    if cell is None:
+        return "--"
+    k = cell["cost"]
+    if k["time_s"] is None:
+        return LATEX_SHORT.get(unscored_status(cell), "--")
+    txt = rf"{k['time_s']:.0f}\,/\,{k['peak_ram_gb']:.1f}"
+    if (k.get("peak_gpu_gb") or 0) >= 0.05:   # below: an idle device, not use
+        txt += rf"\,/\,{k['peak_gpu_gb']:.1f}"
+    if k.get("shared_node"):
+        txt += r"\textsuperscript{s}"
+    return txt
+
+
+def latex_cost(table, names, datasets, head, caption, label):
+    rows = [tex(n) + " & " + " & ".join(latex_cost_cell(table.get((n, d))) for d in datasets) + r" \\"
+            for n in names]
+    caption += (" Each cell: running time in seconds / peak RAM in GB / peak GPU memory in GB (absent "
+                "when the run used no GPU), the median over the scored seeds, from the runner's monitor; "
+                r"\textsuperscript{s} another run shared the node for part of it.")
+    return latex_table(head, rows, len(datasets), caption, label)
+
+
+def latex_ranks(tests, coverage, detectors, n_datasets, label, subject="Static node detectors",
+                unit="graphs"):
     """Coverage and the average AUROC rank in each block the rank test ran on."""
     keys = [k for k, t in tests.items() if t]
-    head = [r"Method & Graphs scored (of " + str(n_datasets) + ")"
-            + "".join(f" & Rank, {len(tests[k]['datasets'])} graphs" for k in keys) + r" \\"]
+    head = [rf"Method & {unit.capitalize()} scored (of " + str(n_datasets) + ")"
+            + "".join(f" & Rank, {len(tests[k]['datasets'])} {unit}" for k in keys) + r" \\"]
     rows = []
     for n in sorted(detectors, key=lambda n: (-coverage.get(n, 0), n)):
         ranks = [tests[k]["average_rank"].get(n) for k in keys]
         rows.append(tex(n) + f" & {coverage.get(n, 0)}"
                     + "".join(" & --" if r is None else f" & {r:.2f}" for r in ranks) + r" \\")
     def p_text(t):
-        return "not computable" if t["friedman_p"] is None else f"$p = {t['friedman_p']:.2f}$"
-    stats = "; ".join(f"over {len(tests[k]['datasets'])} graphs and {tests[k]['methods']} methods, "
+        return "not computable" if t["friedman_p"] is None else f"$p = {p_tex(t['friedman_p'])}$"
+    stats = "; ".join(f"over {len(tests[k]['datasets'])} {unit} and {tests[k]['methods']} methods, "
                       f"Friedman {p_text(tests[k])} and Nemenyi critical difference "
                       f"{tests[k]['nemenyi_cd']:.2f} at $\\alpha = {tests[k]['alpha']}$" for k in keys)
     rejected = [k for k in keys if tests[k]["friedman_p"] is not None
@@ -747,11 +831,11 @@ def latex_ranks(tests, coverage, detectors, n_datasets, label):
         verdict = ""
     elif rejected:
         verdict = ("The Friedman test rejects equal performance over "
-                   + " and ".join(f"{len(tests[k]['datasets'])} graphs" for k in rejected) + ".")
+                   + " and ".join(f"{len(tests[k]['datasets'])} {unit}" for k in rejected) + ".")
     else:
         verdict = "No test rejects equal performance, so the ranks order nothing."
-    caption = ("Static node detectors: graphs with a verified AUROC, and the average AUROC rank "
-               "over the graphs every ranked method scored (1 is best; -- not in that block). "
+    caption = (f"{subject}: {unit} with a verified AUROC, and the average AUROC rank "
+               f"over the {unit} every ranked method scored (1 is best; -- not in that block). "
                + (stats[0].upper() + stats[1:] + ". " if stats else "") + verdict)
     return latex_table(head, rows, 1 + len(keys), caption, label)
 
@@ -911,6 +995,12 @@ def main() -> int:
     tests = {"all_8": rank_test(main_t, full, STATIC) if len(full) >= 3 else None}
     block7 = complete_block(main_t, detectors, no_flickr)
     tests["without_flickr"] = rank_test(main_t, block7, no_flickr) if len(block7) >= 3 else None
+    # Within each regime (opt-regimes, added 2026-12-10 after these results were
+    # known): beside the protocol's tests over both, never instead of them.
+    regime_tests = {}
+    for regime, ds in by_regime(STATIC):
+        block = complete_block(main_t, detectors, ds)
+        regime_tests[regime] = rank_test(main_t, block, ds) if len(block) >= 3 and len(ds) >= 2 else None
 
     # The snapshot track ranks over the datasets every compared method scored:
     # first the methods that scored all 12, then every method that scored any
@@ -937,17 +1027,29 @@ def main() -> int:
           "running time, peak RAM, peak GPU memory, and `(shared x%)` when another run",
           "used the node for that part of this one.", ""]
     for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"), ("recall_at_k", "Recall@k")):
-        md += [f"## Static node, {title}", "", markdown(main_t, static_names, STATIC, metric), ""]
-    md += ["## Static node, samples scored (anomalies among them)", "",
-           samples_markdown(main_t, static_names, STATIC), ""]
+        for regime, ds in by_regime(STATIC):
+            md += [f"## Static node, {REGIME_TEXT[regime]}, {title}", "", markdown(main_t, static_names, ds, metric), ""]
+    for regime, ds in by_regime(STATIC):
+        md += [f"## Static node, {REGIME_TEXT[regime]}, samples scored (anomalies among them)", "",
+               samples_markdown(main_t, static_names, ds), ""]
     md += ["## Coverage (static node, datasets scored of 8)", "",
            "| Method | Scored |", "|---|---|"] + [f"| {n} | {c} |" for n, c in sorted(coverage.items(), key=lambda kv: -kv[1])] + [""]
     for key, t in tests.items():
         if t:
-            md += [f"## Ranks, static node AUROC ({key}: {len(t['datasets'])} datasets, {t['methods']} methods)", "",
+            md += [f"## Ranks, static node AUROC, both regimes ({key}: {len(t['datasets'])} datasets, {t['methods']} methods)", "",
+                   "Over organic and injected graphs together, as PROTOCOL.md fixed in advance.",
                    f"Friedman p = {t['friedman_p']:.3g}; Nemenyi CD = {t['nemenyi_cd']:.2f} at alpha {t['alpha']}.", "",
                    "| Method | Average rank |", "|---|---|"] + [f"| {n} | {r:.2f} |" for n, r in t["average_rank"].items()] + [""]
             cd_diagram(t, out / f"cd-static-{key}.png")
+    for regime, t in regime_tests.items():
+        if t:
+            p_text = "not computable" if t["friedman_p"] is None else f"{t['friedman_p']:.3g}"
+            md += [f"## Ranks, static node AUROC, {REGIME_TEXT[regime]} ({len(t['datasets'])} datasets, {t['methods']} methods)", "",
+                   "Within one regime: added 2026-12-10, after these results were known, beside the",
+                   "ranks over both regimes, not instead of them.",
+                   f"Friedman p = {p_text}; Nemenyi CD = {t['nemenyi_cd']:.2f} at alpha {t['alpha']}.", "",
+                   "| Method | Average rank |", "|---|---|"] + [f"| {n} | {r:.2f} |" for n, r in t["average_rank"].items()] + [""]
+            cd_diagram(t, out / f"cd-static-{regime}.png")
     vs = versus_reference(main_t, detectors, references, STATIC)
     reps = repeat_rows(load_rows([p for p in args.repeats if Path(p).is_file()]),
                        [json.loads(Path(p).read_text()) for p in args.repeat_check if Path(p).is_file()],
@@ -965,9 +1067,10 @@ def main() -> int:
                "repeat range is reported beside the seed sd over seeds 0-4.", "",
                repeats_markdown(reps), ""]
     for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC")):
-        md += [f"## Edge stream, {title}", "", markdown(main_t, edge_names, STREAMS, metric), "",
-               f"## Graph stream (time windows), {title}", "", markdown(main_t, graph_names, STREAMS, metric), ""]
-    md += ["## Streams, samples scored (anomalies among them)", "",
+        md += [f"## Edge stream, {one_regime(STREAMS)}, {title}", "", markdown(main_t, edge_names, STREAMS, metric), "",
+               f"## Graph stream (time windows), {one_regime(STREAMS)}, {title}", "",
+               markdown(main_t, graph_names, STREAMS, metric), ""]
+    md += [f"## Streams, {one_regime(STREAMS)}, samples scored (anomalies among them)", "",
            "F-FADE scores the stream after its setup prefix; the graph-stream variants score",
            "time windows, not edges. SedanSpot scores every edge, its first 10,000 as 0 while",
            "its sample fills. Where seeds differ, each count is listed.", "",
@@ -979,8 +1082,8 @@ def main() -> int:
                "A run counts only if it publishes exactly the test part and the evaluator scores",
                "all of it (benchmark/snapshot_track/make_jobs.py); otherwise `verify`.", ""]
         for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"), ("recall_at_k", "Recall@k")):
-            md += [f"## Snapshot track, {title}", "", markdown(main_t, track_names, TRACK, metric), ""]
-        md += ["## Snapshot track, samples scored (anomalies among them)", "",
+            md += [f"## Snapshot track, {one_regime(TRACK)}, {title}", "", markdown(main_t, track_names, TRACK, metric), ""]
+        md += [f"## Snapshot track, {one_regime(TRACK)}, samples scored (anomalies among them)", "",
                samples_markdown(main_t, track_names, TRACK), "",
                "## Coverage (snapshot track, datasets scored of 12)", "",
                "| Method | Scored |", "|---|---|"] + [
@@ -1019,11 +1122,31 @@ def main() -> int:
         + [latex_static(main_t, static_names, STATIC, metric, title, f"tab:static-{metric.replace('_', '-')}")
            for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"))]
         + [latex_streams(main_t, edge_names, graph_names, STREAMS, "tab:streams"),
-           latex_ranks(tests, coverage, detectors, len(STATIC), "tab:static-ranks")]) + "\n"
+           latex_ranks(tests, coverage, detectors, len(STATIC), "tab:static-ranks")]
+        + ([latex_track(main_t, track_names, metric, title, f"tab:track-{metric.replace('_', '-')}")
+            for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"))]
+           + [latex_ranks(track_tests, track_cov, track_ranked, len(TRACK), "tab:track-ranks",
+                          subject="Snapshot-track detectors", unit="datasets")]
+           if track_names else [])
+        + [latex_cost(main_t, static_names, [d for _, ds in by_regime(STATIC) for d in ds],
+                      ["Method & " + " & ".join(tex(DATASET_NAME[d]) for _, ds in by_regime(STATIC)
+                                                for d in ds) + r" \\"],
+                      "Cost, static node anomaly detection.", "tab:cost-static")]
+        + ([latex_cost(main_t, track_names, TRACK,
+                       [" & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{tex(g)}}}" for _, g in TRACK_GRAPHS)
+                        + r" \\",
+                        "".join(rf"\cmidrule(lr){{{2 + i * 3}-{4 + i * 3}}}" for i in range(len(TRACK_GRAPHS))),
+                        "Method & " + " & ".join(rf"{int(r)}\%" for _ in TRACK_GRAPHS
+                                                 for r in ("01", "05", "10")) + r" \\"],
+                       "Cost, snapshot track.", "tab:cost-track")] if track_names else [])
+        + [latex_cost(main_t, edge_names + graph_names, STREAMS,
+                      ["Method & " + " & ".join(tex(DATASET_NAME[d]) for d in STREAMS) + r" \\"],
+                      "Cost, streams.", "tab:cost-streams")]) + "\n"
     blob = json.dumps({"static": {f"{n}|{d}": c for (n, d), c in main_t.items()},
                        "cost_generated": {f"{n}|{d}": c for (n, d), c in cost_t.items() if d in GENERATED},
                        "cpu_supplement": {f"{n}|{d}": c for (n, d), c in cpu_t.items()},
                        "coverage": coverage, "rank_tests": tests, "versus_reference": vs,
+                       "regime": REGIME, "regime_rank_tests": regime_tests,
                        "repeats": reps,
                        "track": {f"{n}|{d}": c for (n, d), c in main_t.items() if d in TRACK},
                        "track_coverage": track_cov, "track_rank_tests": track_tests,
@@ -1038,6 +1161,11 @@ def main() -> int:
         if t:
             print(f"[INFO] ranks {key}: {t['methods']} methods x {len(t['datasets'])} datasets, "
                   f"Friedman p {t['friedman_p']:.3g}, CD {t['nemenyi_cd']:.2f}")
+    for regime, t in regime_tests.items():
+        if t:
+            p_text = "n/a" if t["friedman_p"] is None else f"{t['friedman_p']:.3g}"
+            print(f"[INFO] ranks {regime}: {t['methods']} methods x {len(t['datasets'])} datasets, "
+                  f"Friedman p {p_text}, CD {t['nemenyi_cd']:.2f}")
     for key, t in track_tests.items():
         if t:
             p_text = "n/a" if t["friedman_p"] is None else f"{t['friedman_p']:.3g}"

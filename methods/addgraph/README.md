@@ -114,7 +114,10 @@ median and the memory the maximum, from the runner.
 
 Each seed gives a different score vector (`validation/seed_check.py`). On
 `uci_snapshot` the five seeds range from 0.7822 to 0.8105, against 0.8355 for
-the single cluster run before the fix. `btc_otc_snapshot` was left out: its
+the single cluster run before the fix. One more run at the `.env` default seed
+(42), on the same image, for the paper's table (2026-12-10,
+`exp__addgraph__uci_snapshot__20261210_140634`): AUROC 0.8099, AUPRC 0.4101,
+67 s, 2,677 MB, `graflag verify` 0 failed and 0 warned. `btc_otc_snapshot` was left out: its
 raw file is not on the cluster's share, and building it there would download
 it.
 

@@ -62,7 +62,7 @@ For a given dataset directory, `fetch` runs these phases in order:
    sibling folder first (so `btc_alpha_snapshot` triggers a fetch of
    `btc_alpha`).
 2. **Download declared files.** For each entry in `files`, download from
-   `url`, verify `sha256` if set, and extract according to `extract`. Files
+   `url`, verify `archive_checksum` if set, extract according to `extract`, then verify `sha256` against the file now in place. Files
    already on disk are skipped unless `--force` is used.
 3. **Run the build step.** If `build` is present and any of its `produces`
    outputs are missing, run the command in the dataset's cwd. The build step
@@ -121,7 +121,7 @@ declared file are all present on disk.
 | `compatible_methods` | Omit on unprefixed datasets (`btc_alpha`, `uci`, ...); only include when the dataset folder name encodes a specific method. |
 | `derived` | `true` when the dataset is preprocessed from another dataset. |
 | `derived_from` | Sibling dataset folder whose files feed the build step. |
-| `files[]` | Direct downloads. Each entry has `name`, `url`, optional `extract` (`gunzip` / `zip` / `tar` / `tar.gz` / `tgz` / `tar.bz2`), optional `sha256`, optional `members` (archive path selector). |
+| `files[]` | Direct downloads. Each entry has `name`, `url`, optional `extract` (`gunzip` / `zip` / `tar` / `tar.gz` / `tgz` / `tar.bz2`), optional `sha256` (always the resident file `name`, the extracted file for an archive, which is also what `graflag-data verify` checks), optional `archive_checksum` (`md5:<hex>` or `sha256:<hex>` of the download itself, the form Zenodo publishes, checked before extraction), optional `members` (archive path selector). |
 | `build.command` | Shell string OR argv list run in the dataset dir. |
 | `build.produces` | Files the command is expected to create. Used for readiness checks and to skip the build when outputs already exist. |
 | `build.cwd` | Optional working directory relative to the dataset dir (defaults to the dataset dir). |

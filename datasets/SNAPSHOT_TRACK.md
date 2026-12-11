@@ -16,6 +16,8 @@ other change to a method:
 | DynWalk | yes | fitted on the training snapshots, scores the test ones only (elsewhere it scores every row) |
 | GeneralDyG | `btc_alpha`, `btc_otc` | `track_input.py`: upstream's own CSV; its fixed split (7,000 / 10,000 rows) is the track's |
 | GADY | `uci`, `btc_alpha`, `btc_otc` | `write_track_data()`: the files `prepare_data.py` writes, node ids from 1 |
+| NetWalk (`netwalk`, the authors' code) | yes | `prepare()`: the training snapshots seed the reservoir, each test snapshot is scored and then fed to it; not yet run on the cluster |
+| the eight `dyglib_*` | yes, both regimes | `images/dyglib/train_graflag.py`: the stream itself, raw timestamps, node ids from 1 (`methods/DYGLIB.md`); in the organic regime a negative is the user with a random item, upstream's rule for its bipartite datasets; not yet run on the cluster |
 
 On a three-node GPU cluster (2026-12-05), one smoke run each of TADDY,
 StrGNN, AddGraph and DynWalk on `snap_uci_inj10` at seed 0 passed gates 2 to
@@ -27,7 +29,11 @@ GeneralDyG passed on `snap_btc_alpha_inj10` (2026-12-06, 7,836 test edges,
 every input tried, upstream's own preparations included (its README).
 `graflag_runner.load_track()`
 is the one reader: it refuses a file whose sha256, header, node range,
-snapshot order, labels or counts are not what `track.json` records.
+snapshot order, labels or counts are not what `track.json` records, and a
+pair that repeats in a track that does not record `repeated_pairs`. Only
+the eight `dyglib_*` read the organic regime (below); every other adapter
+calls `load_track()` without `repeated_pairs=True`, so the reader refuses
+those datasets before the method starts.
 
 ## The file
 
@@ -69,6 +75,44 @@ the raw file and of `edges.csv`.
 The data seed (0) fixes the injection, as BOND's files fix the static
 graphs' anomalies: a run's seed changes the method, never the data.
 
+## The organic regime *(decided 2026-12-11, before any run)*
+
+`PROTOCOL.md` names two regimes for Phase B, organic or injected. The organic
+datasets are the three JODIE streams (`jodie_mooc`, `jodie_wikipedia`,
+`jodie_reddit`), labelled by JODIE's `state_label`: 1 on a user's last
+interaction before a state change (a ban on Wikipedia and Reddit, a dropout
+on MOOC). Each labelled user has exactly one labelled interaction, and it is
+always that user's last.
+
+They cannot take the injected regime's cleaning. Keeping a pair's first
+occurrence only would keep 18,257 of Wikipedia's 157,474 interactions and 81
+of its 217 labels, and 178,443 of MOOC's 411,749 interactions and 2,114 of its
+4,066 labels: the labels sit on repeat visits as often as on first ones. So
+`build_organic_track.py` keeps every interaction:
+
+1. **Every interaction, pairs repeating**, sorted by time (stably, the file's
+   order breaking ties). Timestamps are JODIE's seconds, read exactly:
+   whole on Wikipedia and MOOC; on Reddit to the millisecond, so its time
+   column is in milliseconds (`time_unit_s` 0.001 in `track.json`; flooring
+   to seconds would merge its 669,065 distinct times into 588,915).
+2. **Users keep their ids, items follow them** (item i becomes users + i), so
+   `src` is the user, `dst` the item and `src < dst` as in the file format.
+3. **The label is `state_label`, as published**, wherever it falls,
+   training snapshots included. No method reads it: a method that treats the
+   training part as normal sees those interactions as normal, as it would any
+   contamination.
+4. **14 snapshots of equal size** by interaction count (the injected regime's
+   number for uci, btc_alpha and digg), the first 7 for training, the rest
+   the test part, every interaction of which is scored.
+5. **No features.** JODIE's interaction features (172 for Wikipedia and
+   Reddit, 4 for MOOC) stay in the raw file; the track gives every method
+   structure and time only, in both regimes.
+
+`track.json` records `"regime": "organic"` and `"repeated_pairs": true`, and
+counts the labelled interactions as `test_anomalous_edges` and
+`train_labelled_edges`. Nothing is random, so there is no data seed. The
+organic datasets are a regime of their own in every table and rank test.
+
 ## Why one stream
 
 An injected edge here is an edge of its snapshot like any other: whatever
@@ -98,6 +142,14 @@ edges a snapshot earlier, while no injected edge was.
 | `snap_digg_inj01` | 30,360 | 85,155 | 14 (7) | 43,155 | 431 | `9489936961ff` |
 | `snap_digg_inj05` | 30,360 | 85,155 | 14 (7) | 43,155 | 2,157 | `7bc8b3fe4f96` |
 | `snap_digg_inj10` | 30,360 | 85,155 | 14 (7) | 43,155 | 4,315 | `3e58b20a2e43` |
+
+Organic regime, built from the JODIE files by `build_organic_track.py` on the share (2026-12-11; Wikipedia and MOOC also built on a laptop, to the same sha256):
+
+| Dataset | Nodes (users + items) | Interactions (pairs) | Snapshots (train) | Test interactions | Labelled in test (train) | edges.csv sha256 |
+|---|---|---|---|---|---|---|
+| `snap_wikipedia` | 9,227 (8,227 + 1,000) | 157,474 (18,257) | 14 (7) | 78,737 | 104 (113) | `95d4813f19e4` |
+| `snap_mooc` | 7,144 (7,047 + 97) | 411,749 (178,443) | 14 (7) | 205,874 | 1,824 (2,242) | `3e8cbdffd7cc` |
+| `snap_reddit` | 10,984 (10,000 + 984) | 672,447 (78,516) | 14 (7) | 336,223 | 265 (101) | `045ca7142507` |
 
 Test normal plus injected is what a method scores. A graph's rows agree on
 everything but the injected column, as step 4 says. The full sha256 is in

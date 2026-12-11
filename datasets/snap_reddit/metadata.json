@@ -1,0 +1,27 @@
+{
+  "name": "snap_reddit",
+  "description": "Reddit from JODIE (users' posts in subreddits over one month) as one interaction stream in 14 snapshots, every interaction kept, labelled by JODIE's state_label (the user's last post before being banned); the snapshot track's organic regime.",
+  "source": "https://snap.stanford.edu/jodie/",
+  "license": "CC BY 4.0",
+  "format": "CSV: src,dst,time,snapshot,label (edges.csv); build record (track.json)",
+  "derived": true,
+  "derived_from": "jodie_reddit",
+  "files": [],
+  "build": {
+    "command": [
+      "python3",
+      "../build_organic_track.py",
+      "--graph",
+      "reddit",
+      "--raw",
+      "../jodie_reddit/reddit.csv",
+      "--out",
+      "."
+    ],
+    "produces": [
+      "edges.csv",
+      "track.json"
+    ]
+  },
+  "notes": "Built by ../build_organic_track.py (pure Python); see ../SNAPSHOT_TRACK.md, 'The organic regime'. Pairs repeat, so graflag_runner.load_track reads it only for an adapter that passes repeated_pairs=True. Its timestamps carry milliseconds, so its time column is in milliseconds (track.json time_unit_s 0.001). The files on the share were built with ../build_organic_track.py: edges.csv sha256 045ca7142507a9b0b4ba57047cc4ba4d16b759769f5199799f38112aa9aa6bd4."
+}

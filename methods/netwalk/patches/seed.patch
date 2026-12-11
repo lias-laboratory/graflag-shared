@@ -1,0 +1,82 @@
+diff --git a/src/framework/DenoisingAE.py b/src/framework/DenoisingAE.py
+index 28895cc..c77beba 100644
+--- a/src/framework/DenoisingAE.py
++++ b/src/framework/DenoisingAE.py
+@@ -18,14 +18,14 @@ def corrupt(x):
+ # def kl_divergence(p, p_hat):
+ #     return tf.reduce_mean(p * tf.log(tf.abs(p)) - p * tf.log(tf.abs(p_hat)) + (1 - p) * tf.log(1 - p) - (1 - p) * tf.log(1 - p_hat))
+ 
+-def autoencoder(data, corrupt_prob, dimensions, beta=0.01, rho = 0.4, activation = tf.nn.sigmoid, lamb = 0.01, gamma =0.01):
++def autoencoder(data, corrupt_prob, dimensions, beta=0.01, rho = 0.4, activation = tf.nn.sigmoid, lamb = 0.01, gamma =0.01, seed=24):
+     # init_random = tf.random_normal_initializer(mean=0.0, stddev=1.0, seed=24, dtype=tf.float32)
+     #
+     # init_truncated = tf.truncated_normal_initializer(mean=0.0, stddev=1.0, seed=24, dtype=tf.float32)
+     #
+     # init_uniform = tf.random_uniform_initializer(minval=0, maxval=1, seed=24, dtype=tf.float32)
+ 
+-    init_uniform_unit = tf.uniform_unit_scaling_initializer(factor=1.0, seed=24, dtype=tf.float32)
++    init_uniform_unit = tf.uniform_unit_scaling_initializer(factor=1.0, seed=seed, dtype=tf.float32)
+ 
+     # init_variance_scaling_normal = tf.variance_scaling_initializer(scale=1.0, mode="fan_in",
+     #                                                                distribution="normal", seed=24, dtype=tf.float32)
+diff --git a/src/framework/Model.py b/src/framework/Model.py
+index d1e12a0..f4f1e16 100644
+--- a/src/framework/Model.py
++++ b/src/framework/Model.py
+@@ -15,7 +15,7 @@ from tqdm import tqdm
+ 
+ class Model:
+     def __init__(self, activation, dimension, walk_len, nodeNum, gama, lamb,
+-                 beta, rho, epoch, batch_size, learning_rate, optimizer_type, corrupt_prob):
++                 beta, rho, epoch, batch_size, learning_rate, optimizer_type, corrupt_prob, seed=24):
+ 
+ 
+         self.activation = activation
+@@ -36,6 +36,7 @@ class Model:
+         self.nodeNum = nodeNum
+ 
+         self.optimizer_type = optimizer_type
++        self.seed = seed
+ 
+         self.data = tf.placeholder(tf.int32, shape=[self.nodeNum, None],#self.batch_size], #
+                                    name='data')
+@@ -91,7 +92,7 @@ class Model:
+     def clique_embedding_loss(self):
+ 
+         result = DenoisingAE.autoencoder(self.data, self.corrupt_prob, self.dimension, self.beta, self.rho, self.activation,
+-                                self.lamb, self.gama)
++                                self.lamb, self.gama, seed=self.seed)
+ 
+         self.encoder_out = result['encoder_out']
+ 
+diff --git a/src/framework/netwalk_update.py b/src/framework/netwalk_update.py
+index a0f2d7c..69681f1 100644
+--- a/src/framework/netwalk_update.py
++++ b/src/framework/netwalk_update.py
+@@ -86,7 +86,7 @@ class WalkUpdate:
+         self.prev_percent = prev_percent
+         self.seed = seed
+ 
+-        self.reservior = Reservior(edges=self.init_edges, vertices=vertices)
++        self.reservior = Reservior(edges=self.init_edges, vertices=vertices, seed=self.seed)
+ 
+         # previous walks
+         self.prev_walks = self.__init_walks()
+@@ -240,7 +240,7 @@ class NetWalk_update:
+     """
+     Preparing both training initial graph walks and testing list of walks in each snapshot
+     """
+-    def __init__(self, path, walk_per_node=5, walk_len=3, init_percent=0.5, snap=10):
++    def __init__(self, path, walk_per_node=5, walk_len=3, init_percent=0.5, snap=10, seed=24):
+         """
+         Initialization of data preparing
+         :param path: Could be either edge list file path, or the tuple including training and testing edge lists
+@@ -266,7 +266,7 @@ class NetWalk_update:
+ 
+ 
+         init_edges, snapshots = self.data
+-        self.walk_update = WalkUpdate(init_edges, self.vertices, walk_len=self.walk_len, walk_per_node=self.walk_per_node, prev_percent=1, seed=24)
++        self.walk_update = WalkUpdate(init_edges, self.vertices, walk_len=self.walk_len, walk_per_node=self.walk_per_node, prev_percent=1, seed=seed)
+ 
+     def __get_data_mat(self, test, train):
+         """

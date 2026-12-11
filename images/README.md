@@ -11,6 +11,7 @@ image the service runs cannot disagree.
 | Image | Used by | Why it is shared |
 |---|---|---|
 | `bond_base` | the 17 `bond_*` methods | Their Dockerfiles were byte-identical. The detector is chosen at run time from `METHOD_NAME`, not baked in, so one build serves all of them -- and 17 copies of a ~9 GB image did not fit on the cluster. |
+| `dyglib` | the 8 `dyglib_*` methods | One DyGLib clone holds all eight models. `images/dyglib/train_graflag.py` picks the model from `METHOD_NAME`, so the image carries the integration script too; the contract tests check it once per method (`script_path` in `tests/test_methods.py`). See `methods/DYGLIB.md`. |
 
 Two things to keep true of anything added here:
 

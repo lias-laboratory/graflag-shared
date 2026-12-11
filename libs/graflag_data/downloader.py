@@ -19,6 +19,13 @@ Metadata schema (``metadata.json`` at the root of each dataset folder)::
       ]
     }
 
+``sha256`` always pins the resident file, ``name`` as it sits in the dataset
+directory -- for an extracted entry, the extracted file, not the archive. That
+is what ``corrupt_files`` (``graflag-data verify``) checks later, so a pinned
+value passes both. ``archive_checksum`` optionally pins the download itself,
+as ``"md5:<hex>"`` or ``"sha256:<hex>"`` (the form Zenodo publishes), and is
+checked before anything is extracted.
+
 A file entry is considered present when ``dataset_dir / file.name`` exists.
 If ``extract`` is set, the archive is downloaded to a temp file, then
 unpacked into the dataset directory. Supported ``extract`` values:
@@ -63,6 +70,9 @@ class DatasetFile:
     url: Optional[str] = None
     extract: Optional[str] = None
     sha256: Optional[str] = None
+    # "md5:<hex>" or "sha256:<hex>" of the downloaded file (the archive, for
+    # an extracted entry), checked before extraction.
+    archive_checksum: Optional[str] = None
     # When set, the file is produced by extracting a multi-file archive.
     # ``members`` names inside the archive to copy out (defaults: all).
     members: Optional[List[str]] = None
@@ -338,13 +348,7 @@ def _download_file(f: DatasetFile, base: Path, verbose: bool) -> None:
         tmp_path = Path(tmp.name)
     try:
         _urlretrieve(f.url, tmp_path)
-        if f.sha256:
-            _verify_sha256(tmp_path, f.sha256)
-
-        if not f.extract:
-            shutil.move(str(tmp_path), str(base / f.name))
-        else:
-            _extract(tmp_path, base, f)
+        _place(tmp_path, base, f)
     finally:
         if tmp_path.exists():
             try:
@@ -358,8 +362,8 @@ def _urlretrieve(url: str, dest: Path) -> None:
 
     Readiness elsewhere is existence-only, so a short read used to be moved
     into place and then treated as a valid dataset forever. No dataset in this
-    repo declares a sha256, so this length check is the only integrity signal
-    there is.
+    file declares a checksum, so this length check is the only integrity
+    signal for those.
     """
     req = urllib.request.Request(url, headers={"User-Agent": "graflag-data/1.0"})
     with urllib.request.urlopen(req) as resp, dest.open("wb") as out:
@@ -377,6 +381,58 @@ def _urlretrieve(url: str, dest: Path) -> None:
                 f"Incomplete download from {url}: got {actual} bytes, "
                 f"expected {expected_bytes}"
             )
+
+
+def _place(tmp_path: Path, base: Path, f: DatasetFile) -> None:
+    """Put a finished download in place, checking what the entry pins.
+
+    ``archive_checksum`` is the download itself and is checked first. ``sha256``
+    is the resident file ``f.name``, which is what :func:`corrupt_files` checks
+    later. For an extracted entry it used to be checked against the archive
+    here and against the extracted file there, so no value could pass both and
+    an extracted file could not be pinned at all.
+    """
+    if f.archive_checksum:
+        _verify_checksum(tmp_path, f.archive_checksum)
+    if not f.extract:
+        if f.sha256:
+            _verify_sha256(tmp_path, f.sha256)
+        shutil.move(str(tmp_path), str(base / f.name))
+        return
+    _extract(tmp_path, base, f)
+    if f.sha256:
+        _verify_resident(base / f.name, f.sha256)
+
+
+def _verify_resident(path: Path, expected: str) -> None:
+    """Check a file now in the dataset dir; on a mismatch remove it, so the
+    dataset is not left looking ready with the wrong contents."""
+    try:
+        _verify_sha256(path, expected)
+    except DatasetNotReadyError:
+        try:
+            path.unlink()
+        except OSError:
+            pass
+        raise
+
+
+def _verify_checksum(path: Path, spec: str) -> None:
+    algo, sep, expected = spec.partition(":")
+    algo = algo.strip().lower()
+    if not sep or algo not in ("md5", "sha256") or not expected.strip():
+        raise DatasetNotReadyError(
+            f"archive_checksum {spec!r} for {path.name}: expected 'md5:<hex>' or 'sha256:<hex>'"
+        )
+    h = hashlib.new(algo)
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    got = h.hexdigest()
+    if got.lower() != expected.strip().lower():
+        raise DatasetNotReadyError(
+            f"archive checksum mismatch for {path.name}: expected {algo}:{expected.strip()}, got {algo}:{got}"
+        )
 
 
 def _verify_sha256(path: Path, expected: str) -> None:
@@ -402,7 +458,15 @@ def _extract(archive: Path, base: Path, f: DatasetFile) -> None:
 
     if kind == "zip":
         with zipfile.ZipFile(archive) as zf:
-            _extract_archive_member(zf.namelist(), f, target, lambda m: zf.open(m))
+            def _open_zip(m: str):
+                try:
+                    return zf.open(m)
+                except NotImplementedError as e:
+                    # zipfile reads stored, deflate, bzip2 and lzma members only.
+                    # Zenodo's reddit.zip (7213796) is Deflate64, which Windows'
+                    # zip writes for large files; the system tools read it.
+                    return _external_unzip(archive, m, e)
+            _extract_archive_member(zf.namelist(), f, target, _open_zip)
         return
 
     if kind in ("tar", "tar.gz", "tgz", "tar.bz2"):
@@ -462,6 +526,8 @@ def _download_gdrive(f: DatasetFile, base: Path, verbose: bool) -> None:
                 f"gdrive folder {url} did not contain member {member!r}"
             )
         shutil.copy(src, target)
+        if f.sha256:
+            _verify_resident(target, f.sha256)
         return
 
     # Single-file URL
@@ -482,12 +548,7 @@ def _download_gdrive(f: DatasetFile, base: Path, verbose: bool) -> None:
                 f"Google Drive download failed for {f.name} ({url}). "
                 f"The file may be quota-limited or no longer shared."
             )
-        if f.sha256:
-            _verify_sha256(tmp_path, f.sha256)
-        if not f.extract:
-            shutil.move(str(tmp_path), str(target))
-        else:
-            _extract(tmp_path, base, f)
+        _place(tmp_path, base, f)
     finally:
         if tmp_path.exists():
             try:
@@ -505,6 +566,50 @@ def _find_in_tree(root: Path, name: str) -> Optional[Path]:
         if p.is_file():
             return p
     return None
+
+
+# Tried in order when zipfile cannot decompress a member: each streams that one
+# member to stdout.
+_UNZIP_TOOLS = (
+    ("unzip", lambda a, m: ["unzip", "-p", str(a), m]),
+    ("7z", lambda a, m: ["7z", "x", "-so", str(a), m]),
+    ("bsdtar", lambda a, m: ["bsdtar", "-xOf", str(a), m]),
+)
+
+
+class _ToolStream:
+    """A member streamed by an external tool; closing it checks the tool's exit."""
+
+    def __init__(self, cmd):
+        self.cmd = cmd
+        self.proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL,
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    def read(self, n=-1):
+        return self.proc.stdout.read(n)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.proc.stdout.close()
+        err = self.proc.stderr.read().decode(errors="replace").strip()
+        self.proc.stderr.close()
+        code = self.proc.wait()
+        if code != 0 and exc[0] is None:
+            raise DatasetNotReadyError(
+                f"{self.cmd[0]} exited {code} extracting {self.cmd[-1]!r}: {err[-300:]}")
+        return False
+
+
+def _external_unzip(archive: Path, member: str, cause: Exception):
+    for tool, build in _UNZIP_TOOLS:
+        if shutil.which(tool):
+            return _ToolStream(build(archive, member))
+    raise DatasetNotReadyError(
+        f"archive member {member!r} uses a compression method Python's zipfile cannot "
+        f"read ({cause}); install unzip, 7z or bsdtar, which GraFlag uses instead"
+    ) from cause
 
 
 def _extract_archive_member(names, f, target, open_fn) -> None:
@@ -544,8 +649,17 @@ def _extract_archive_member(names, f, target, open_fn) -> None:
         # so a multi-member entry cannot overwrite itself.
         dest = target if i == 0 else target.parent / Path(member).name
         _reject_escaping_path(dest, target.parent)
-        with open_fn(member) as src, dest.open("wb") as dst:
-            shutil.copyfileobj(src, dst)
+        # Written beside the destination and renamed once complete: a copy that
+        # failed half-way used to leave a truncated file under the final name,
+        # which readiness (existence) then accepted.
+        part = dest.with_name(f".{dest.name}.part")
+        try:
+            with open_fn(member) as src, part.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+            os.replace(part, dest)
+        finally:
+            if part.exists():
+                part.unlink()
 
 
 def _reject_escaping_path(dest: Path, root: Path) -> None:

@@ -56,6 +56,12 @@ injected at 1, 5 and 10% by one shared generator (`opt-regimes`), and one
 temporal split: the first 50% of snapshots for training and the rest for
 testing, the TADDY and AddGraph convention. A method is scored on the test
 snapshots only. No Phase B run counts until these three exist.
+The organic regime is the three JODIE streams, MOOC, Wikipedia and Reddit,
+labelled by JODIE's `state_label`, with every interaction kept: the injected
+regime's first-occurrence cleaning would drop most of their labels
+(`datasets/SNAPSHOT_TRACK.md`, "The organic regime") *(decided 2026-12-11)*.
+Only a method whose adapter reads repeated pairs runs on them; the others are
+refused by the track's reader.
 
 ## Configuration
 
@@ -147,6 +153,15 @@ them markers.
   Nemenyi) are computed per track over the datasets every compared method
   finished, and each method's coverage, the datasets it finished, is shown
   beside them, so that a method is not ranked well for skipping hard graphs.
+- **One anomaly regime per table** *(decided 2026-12-10, `opt-regimes`, after
+  Phase A's and campaign 1's results)*. Every dataset has one regime
+  (`REGIME` in `benchmark/tables.py`): organic, the labels the data came with
+  (Books, Disney, Enron, Reddit, Weibo; the labelled attacks in DARPA and
+  ISCX), or injected (BOND's Cora, Amazon and Flickr and its generated
+  graphs; the snapshot track). Each table heading names one regime, so the
+  static node tables are split in two, and a table over both is refused. The
+  static node rank tests above, over both regimes, stay as fixed and say so;
+  the ranks within each regime are shown beside them, not instead of them.
 - **Methods that select on test labels** *(decided 2026-12-03)*. Where a
   method's own code picks what it publishes by the test labels (DiffGAD's
   timestep), it gets a second configuration that picks without them

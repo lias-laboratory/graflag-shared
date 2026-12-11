@@ -99,6 +99,21 @@ def dockerfile_path(d: pathlib.Path) -> pathlib.Path:
     return IMAGES / shared / "Dockerfile" if shared else d / "Dockerfile"
 
 
+def script_path(d: pathlib.Path) -> pathlib.Path:
+    """The integration script a method actually runs.
+
+    Its own `train_graflag.py`, unless its .env declares IMAGE= and that image
+    carries one -- the eight dyglib methods run images/dyglib/train_graflag.py
+    and choose their model from METHOD_NAME. Resolved the way dockerfile_path
+    is, so that a script serving eight methods is checked as eight methods'
+    script rather than as nobody's.
+    """
+    shared = parse_env(d / ".env").get("IMAGE", "") if (d / ".env").is_file() else ""
+    if shared and (IMAGES / shared / "train_graflag.py").is_file():
+        return IMAGES / shared / "train_graflag.py"
+    return d / "train_graflag.py"
+
+
 def dockerfile_text(d: pathlib.Path) -> str:
     """A method's Dockerfile with comments dropped and continuations joined.
 
@@ -344,7 +359,7 @@ class Dockerfiles(unittest.TestCase):
                 if "--pass-env-args" not in line:
                     continue
                 self.assertTrue(
-                    (d / "train_graflag.py").exists(),
+                    (script_path(d)).exists(),
                     "--pass-env-args but no train_graflag.py to receive them",
                 )
                 self.assertNotIn(
@@ -451,8 +466,8 @@ def result_types_published(tree):
 
 class IntegrationScripts(unittest.TestCase):
     def scripts(self):
-        return [(d, d / "train_graflag.py") for d in method_dirs()
-                if (d / "train_graflag.py").is_file()]
+        return [(d, script_path(d)) for d in method_dirs()
+                if (script_path(d)).is_file()]
 
     def test_scripts_parse(self):
         for d, f in self.scripts():
@@ -660,7 +675,7 @@ class SdkContract(unittest.TestCase):
     def test_experiment_paths_attributes_exist(self):
         members = self.sdk_members("ExperimentPaths")
         for d in method_dirs():
-            script = d / "train_graflag.py"
+            script = script_path(d)
             if not script.is_file():
                 continue
             tree = ast.parse(script.read_text(errors="replace"))
@@ -751,8 +766,8 @@ class GpuConvention(unittest.TestCase):
     """
 
     def scripts(self):
-        return [(d, d / "train_graflag.py") for d in method_dirs()
-                if (d / "train_graflag.py").is_file()]
+        return [(d, script_path(d)) for d in method_dirs()
+                if (script_path(d)).is_file()]
 
     @staticmethod
     def _parents(tree):
@@ -910,7 +925,7 @@ class ClonedSourceIsUsed(unittest.TestCase):
     def test_every_clone_is_referenced_somewhere(self):
         for d in method_dirs():
             dockerfile = dockerfile_text(d)
-            script = d / "train_graflag.py"
+            script = script_path(d)
 
             supplied = self.provided(dockerfile)
             from_clone = (self.imported(script) - supplied) if script.exists() else set()
@@ -1399,7 +1414,7 @@ class Provenance(unittest.TestCase):
                 continue
             with self.subTest(method=d.name):
                 self.assertTrue(
-                    (d / "train_graflag.py").is_file(),
+                    (script_path(d)).is_file(),
                     f"{d.name} is declared a reimplementation but has no "
                     f"train_graflag.py to be the implementation")
 
@@ -1454,7 +1469,7 @@ class ResultWriterOutputDir(unittest.TestCase):
 
     def test_result_writer_is_not_given_the_experiment_name(self):
         for d in method_dirs():
-            script = d / "train_graflag.py"
+            script = script_path(d)
             if not script.is_file():
                 continue
             tree = ast.parse(script.read_text(errors="replace"))

@@ -91,6 +91,61 @@ class LoadTrack(unittest.TestCase):
         rows = list(ROWS); rows[5] = (0, 4, 14, 2, 2)
         self.assertIn("label", self.refused(rows=rows))
 
+    def test_a_repeated_pair_is_refused_unless_the_track_records_them(self):
+        rows = list(ROWS); rows[6] = (0, 1, 15, 3, 0)
+        self.assertIn("repeated pair", self.refused(rows=rows))
+
+
+# The organic regime: one row per interaction, so (0, 1) repeats, and the
+# dataset's own labels, one of them in a training snapshot.
+ORGANIC_ROWS = [
+    (0, 1, 10, 0, 0), (0, 1, 11, 0, 1),
+    (0, 2, 12, 1, 0), (2, 3, 13, 1, 0),
+    (0, 1, 14, 2, 0), (0, 4, 14, 2, 1),
+    (3, 4, 15, 3, 0), (1, 4, 15, 3, 1),
+]
+ORGANIC_INFO = {"graph": "toy", "regime": "organic", "repeated_pairs": True, "nodes": 5, "snapshots": 4,
+                "first_test_snapshot": 2, "train_snapshots": 2, "train_edges": 4, "test_normal_edges": 2,
+                "test_anomalous_edges": 2, "train_labelled_edges": 1}
+
+
+class OrganicTrack(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def refused(self, repeated_pairs=True, **kwargs):
+        write(self.dir, **dict({"rows": ORGANIC_ROWS, "info": ORGANIC_INFO}, **kwargs))
+        with self.assertRaises(ValueError) as cm:
+            method.load_track(self.dir, repeated_pairs=repeated_pairs)
+        return str(cm.exception)
+
+    def test_read_only_by_an_adapter_that_takes_repeated_pairs(self):
+        self.assertIn("repeated pairs", self.refused(repeated_pairs=False))
+        track = method.load_track(self.dir, repeated_pairs=True)
+        np.testing.assert_array_equal(track["label"], [r[4] for r in ORGANIC_ROWS])
+        np.testing.assert_array_equal(track["train"], [True] * 4 + [False] * 4)
+
+    def test_its_labels_may_fall_in_training_and_are_counted_apart(self):
+        self.assertIn("counts", self.refused(info=dict(ORGANIC_INFO, train_labelled_edges=0)))
+        self.assertIn("counts", self.refused(info=dict(ORGANIC_INFO, test_anomalous_edges=3)))
+
+    def test_without_repeated_pairs_recorded_its_repeats_are_refused(self):
+        info = dict(ORGANIC_INFO); del info["repeated_pairs"]
+        self.assertIn("repeated pair", self.refused(info=info))
+
+    def test_an_unknown_regime_is_refused(self):
+        self.assertIn("regime", self.refused(info=dict(ORGANIC_INFO, regime="mixed")))
+
+    def test_a_time_unit_that_is_not_a_positive_number_is_refused(self):
+        for bad in (0, -0.001, "ms", True):
+            self.assertIn("time_unit_s", self.refused(info=dict(ORGANIC_INFO, time_unit_s=bad)))
+        write(self.dir, rows=ORGANIC_ROWS, info=dict(ORGANIC_INFO, time_unit_s=0.001))
+        self.assertEqual(method.load_track(self.dir, repeated_pairs=True)["info"]["time_unit_s"], 0.001)
+
 
 
 class TrackSnapshotSplit(unittest.TestCase):

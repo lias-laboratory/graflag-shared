@@ -1,0 +1,23 @@
+diff --git a/src/framework/anomaly_detection.py b/src/framework/anomaly_detection.py
+index 62d9146..cd121ab 100644
+--- a/src/framework/anomaly_detection.py
++++ b/src/framework/anomaly_detection.py
+@@ -111,7 +111,7 @@ def anomaly_detection(embedding, train, synthetic_test, k):
+     #ab_score = np.sum(res)/(1e-10 + len(res))
+     ab_score = np.sum(min_dist) / (1e-10 + len(min_dist))
+ 
+-    return scores, auc, n, c, res, ab_score
++    return scores, auc, n, c, res, ab_score, min_dist
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/src/framework/anomaly_detection_stream.py b/src/framework/anomaly_detection_stream.py
+index c38d1c6..ea59806 100644
+--- a/src/framework/anomaly_detection_stream.py
++++ b/src/framework/anomaly_detection_stream.py
+@@ -106,4 +106,4 @@ def anomaly_detection_stream(embedding, train, synthetic_test, k, alfa, n0, c0):
+     # ab_score = np.sum(res)/(1e-10 + len(res))
+     ab_score = np.sum(min_dist) / (1e-10 + len(min_dist))
+ 
+-    return scores, auc, n, c, res, ab_score
++    return scores, auc, n, c, res, ab_score, min_dist

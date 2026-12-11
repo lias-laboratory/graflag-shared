@@ -7,6 +7,9 @@ Read the first two sections before quoting a number from this method.
 
 ## This is not NetWalk's code
 
+`netwalk` runs the authors' code on the snapshot track; this method is the
+reimplementation beside it, and their rows are labelled apart.
+
 `.env` declares `SOURCE_CODE=https://github.com/chengw07/NetWalk`, but the
 Dockerfile clones nothing and no line of that repository runs here.
 `train_graflag.py` is a reimplementation written from the paper's description,
