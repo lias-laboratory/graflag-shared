@@ -1,0 +1,328 @@
+[
+ {
+  "method": "dyglib_jodie",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_dyrep",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tgn",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tgat",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_cawn",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tcl",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_graphmixer",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_dygformer",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "netwalk",
+  "dataset": "snap_uci_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_jodie",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_dyrep",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tgn",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tgat",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_cawn",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tcl",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_graphmixer",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_dygformer",
+  "dataset": "snap_reddit",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_jodie",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_dyrep",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tgn",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tgat",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_cawn",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_tcl",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_graphmixer",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "dyglib_dygformer",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0,
+   "NUM_EPOCHS": 2,
+   "TIME_BUDGET_S": 13500
+  },
+  "gpu": true,
+  "exclusive": true,
+  "build": true
+ },
+ {
+  "method": "netwalk",
+  "dataset": "snap_digg_inj10",
+  "label": "track-smoke",
+  "params": {
+   "SEED": 0
+  },
+  "gpu": false,
+  "exclusive": true,
+  "build": true
+ }
+]

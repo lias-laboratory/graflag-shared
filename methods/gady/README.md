@@ -243,17 +243,28 @@ stated:
 | `gady_uci` (upstream's preparation) | 142 | completed, verify 0 failed: 19,747 scores, 1,796 anomalies, AUROC 0.9213 (`best_auc` 0.9357) | `exp__gady__gady_uci__20261210_104105` |
 | `gady_email_dnc` | 142 | completed, 50 epochs early-stopped after 8 (2026-11-17) | `exp__gady__gady_email_dnc__20261117_111838` |
 
-Every stop is the same CUDA assertion, `input_val >= zero && input_val <=
-one` (an input to `GenFGANLoss`'s BCE outside [0, 1]), surfacing at
+Every stop is the same CUDA assertion, `input_val >= zero && input_val <= one`
+(an input to `GenFGANLoss`'s BCE outside [0, 1]), surfacing at
 `g_loss.backward()` or at the next CUDA call. The failure follows the seed,
 not the input: seed 0 stops GADY at its first generator step on every input
 tried, upstream's own preparation and `email_dnc` included, and seed 142, the
-`.env` default, trains on `uci` from either preparation. What happens inside
-the generator in this image was not measured; the hook described above ran
-in the torch 2.4 image. The snapshot track's campaign runs seeds 0 to 4 as
-fixed before these checks (`benchmark/snapshot_track/make_jobs.py`); a seed
-at which GADY stops is a failed run in its tables, kept as it is
-(`benchmark/PROTOCOL.md`: a run that started keeps its outcome).
+`.env` default, trains on `uci` from either preparation. A probe in this image
+(`benchmark/gady_seed/`, 2026-12-11, `snap_uci_inj10`, first generator step)
+measured why. At both seeds the generator's final `Tanh` is saturated on every
+unit and three of its four outputs are zero over the whole batch; only the
+fourth, ten time columns with values up to 1.08e9, can vary. At seed 0 all ten
+are constant across the batch, so `DL` is 0, `beta / DL` is infinite and so is
+the loss; at seed 142 six of the ten vary, `DL` is 0.40 and the loss is finite
+(25.66). The seed decides whether any generated column varies at all. The
+snapshot track's campaign runs seeds 0 to 4 as fixed before these checks
+(`benchmark/snapshot_track/make_jobs.py`); a seed at which GADY stops is a
+failed run in its tables, kept as it is (`benchmark/PROTOCOL.md`: a run that
+started keeps its outcome).
+
+In the snapshot track's campaign 2 (2026-12-10 to 2026-12-13) seed 0 failed
+with this assertion on all nine datasets, as published and label-free alike
+(18 runs), and seeds 1 to 4 completed and verified on all nine (72 runs). Its
+table cells therefore average four seeds and say so.
 
 ## Scores
 

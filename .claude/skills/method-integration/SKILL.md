@@ -130,7 +130,8 @@ Four operational facts that cost real time when forgotten:
   and on a devcluster every worker that pulls one keeps its own copy on the
   same disk. `graflag clear` reports what can be reclaimed and
   `graflag clear --apply --gc` reclaims it -- before a build, not after it
-  fails.
+  fails. Use graflag 1.5.0 or later for `--gc`: earlier versions removed the
+  manifests under every image's index (see `reference/traps.md`).
 
 ## Rules that are not negotiable
 

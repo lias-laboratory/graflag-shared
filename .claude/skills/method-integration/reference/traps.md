@@ -29,6 +29,7 @@ Two consequences worth internalising before reading the list:
 | `graflag copy -s ./methods --dest methods -r` | Copies the directory *into* the destination: `/shared/methods/methods`. | Pass the contents, or use `sync` |
 | No `.dockerignore` on the share | Build still succeeds, at 3.65 GB of context instead of 804 kB. | `graflag copy -s ./.dockerignore --dest .` once |
 | `registry garbage-collect` against a live registry | Deletes blobs the registry still answers `HEAD` for from cache. The next push reports "Layer already exists", uploads nothing, and leaves an image the manager can run and a worker cannot pull. | `graflag clear --apply --gc`, which scales the registry to 0 and back in a `finally` |
+| `registry garbage-collect --delete-untagged` (graflag `clear --gc` before 1.5.0) | An image pushed by Docker's containerd image store is an index listing a platform manifest and an attestation manifest, neither tagged. The flag deletes both under every index. The tag still answers 200 (`docker manifest inspect`, a `HEAD` on the tag), so nothing looks wrong until a node without a local copy fails to pull: `could not fetch content descriptor ... not found`. It happened to every image in a cluster's registry on 2026-12-11. | graflag 1.5.0's `clear --gc` (prunes through indexes, checks every image to its layers before and after). To repair, `docker push` the image again from a node whose local copy has the registry's digest |
 
 ## Python
 
@@ -125,7 +126,8 @@ what binds first.
   that pulls one keeps its own copy on the same disk. One `--build` can fill
   it outright, and when it does the host's `/tmp` goes with it, so tool output
   comes back empty. `graflag clear` reports what can go; reclaim first with
-  `graflag clear --apply --gc`.
+  `graflag clear --apply --gc` (graflag 1.5.0 or later; see the
+  `--delete-untagged` row above).
 - **`graflag stop -e <exp> --rm` deletes the experiment directory**, not just
   the service. Without `--rm` it leaves the directory alone.
 - **`graflag cleanup` keeps a service** unless the run is diagnosable from

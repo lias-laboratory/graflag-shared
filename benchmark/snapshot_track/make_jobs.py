@@ -3,6 +3,7 @@
 
     python3 benchmark/snapshot_track/make_jobs.py   # writes smoke.json and campaign-1.json
     python3 benchmark/snapshot_track/make_jobs.py campaign-2a BUILDS.json   # or campaign-2b
+    python3 benchmark/snapshot_track/make_jobs.py smoke-3
 
 Phase B's shared input (datasets/SNAPSHOT_TRACK.md) is read by TADDY,
 StrGNN, AddGraph, DynWalk, GADY and GeneralDyG through adapters checked by
@@ -79,6 +80,31 @@ on test labels"):
 * reported as in campaign 1, with GeneralDyG's selection gain on each 2b
   run's own training (label_selected_roc against its published AUROC) and
   each 2b run's pickle reuse stated.
+
+smoke-3.json (decided 2026-12-11, before any cluster run of either method):
+gates 2 to 4 and timings for the eight dyglib_* methods (one image,
+images/dyglib, built by the first job) and NetWalk, whose campaign follows
+campaign 2. Every run at seed 0, alone on its node, label "track-smoke";
+the DyGLib runs hold their node's GPU, NetWalk runs on the CPU with
+--exclusive. Every DyGLib run carries the time budget campaign 2b uses
+(TIME_BUDGET_S = 4 h less MARGIN_S), which the campaign will use too.
+
+* gates, 9 runs: each method on snap_uci_inj10 at its .env defaults
+  (DyGLib 100 epochs, early stopping on validation link prediction after 20
+  without gain);
+* timings, 17 runs: each DyGLib model for two epochs (NUM_EPOCHS=2) on the
+  largest graph of each regime, snap_reddit (organic) and snap_digg_inj10
+  (injected), and NetWalk at its defaults on snap_digg_inj10. NetWalk takes
+  repeated pairs nowhere, so it has no organic run.
+
+Fixed in advance, for every run: it completes, graflag verify reports 0
+failed, its summary says scored_split "test", and it publishes exactly the
+test part (TEST_EDGES, ORGANIC_TEST); a run that reaches the 4 h limit is
+reported as such, with how far it got. Reported: run time, peak memory, and
+for DyGLib the seconds per epoch, the epochs completed and what ended
+training. The AUROCs are not results (two epochs, one seed). The DyGLib and
+NetWalk campaign (methods, datasets, seeds) is sized from these timings
+alone, never from an AUROC, and fixed before any of its runs.
 """
 import json
 from pathlib import Path
@@ -93,6 +119,9 @@ TEST_EDGES = {
     "snap_btc_otc_inj10": (12641, 1149),
     "snap_digg_inj01": (43586, 431), "snap_digg_inj05": (45312, 2157), "snap_digg_inj10": (47470, 4315),
 }
+# (test interactions, labelled ones) per dataset of the organic regime, from its track.json
+# (datasets/SNAPSHOT_TRACK.md). Kept apart from TEST_EDGES, which is the injected regime.
+ORGANIC_TEST = {"snap_wikipedia": (78737, 104), "snap_mooc": (205874, 1824), "snap_reddit": (336223, 265)}
 GRAPHS = ("digg", "btc_otc", "btc_alpha", "uci")       # largest first
 RATES = ("10", "05", "01")
 
@@ -104,6 +133,8 @@ BUDGET_S = 4 * 3600
 MARGIN_S = 15 * 60      # of a label-free run's budget, kept for its final scoring and writing
 GENERALDYG_GRAPHS = ("btc_otc", "btc_alpha")            # upstream's split_indices covers these two
 GADY_GRAPHS = ("btc_otc", "btc_alpha", "uci")           # upstream's preparation covers these three
+DYGLIB = ("dyglib_jodie", "dyglib_dyrep", "dyglib_tgn", "dyglib_tgat", "dyglib_cawn", "dyglib_tcl",
+          "dyglib_graphmixer", "dyglib_dygformer")    # methods/DYGLIB.md; one image, images/dyglib
 
 
 def smoke_jobs():
@@ -153,6 +184,23 @@ def campaign2_jobs(stage, builds):
     return jobs
 
 
+def smoke3_jobs():
+    """The DyGLib and NetWalk gates on snap_uci_inj10, then their timings on each regime's largest graph."""
+    budget = {"TIME_BUDGET_S": BUDGET_S - MARGIN_S}
+    def dyglib(method, dataset, **params):
+        return {"method": method, "dataset": dataset, "label": "track-smoke",
+                "params": {"SEED": 0, **params, **budget}, "gpu": True, "exclusive": True, "build": True}
+    def netwalk(dataset):
+        return {"method": "netwalk", "dataset": dataset, "label": "track-smoke", "params": {"SEED": 0},
+                "gpu": False, "exclusive": True, "build": True}
+    gates = [dyglib(m, "snap_uci_inj10") for m in DYGLIB] + [netwalk("snap_uci_inj10")]
+    timings = ([dyglib(m, d, NUM_EPOCHS=2) for d in ("snap_reddit", "snap_digg_inj10") for m in DYGLIB]
+               + [netwalk("snap_digg_inj10")])
+    jobs = gates + timings
+    assert {j["dataset"] for j in jobs} <= set(TEST_EDGES) | set(ORGANIC_TEST)
+    return jobs
+
+
 def write(name, jobs):
     out = Path(__file__).with_name(name)
     out.write_text(json.dumps(jobs, indent=1) + "\n")
@@ -163,6 +211,8 @@ if __name__ == "__main__":
     import sys
     if len(sys.argv) == 3 and sys.argv[1] in ("campaign-2a", "campaign-2b"):
         write(f"{sys.argv[1]}.json", campaign2_jobs(sys.argv[1][-1], json.loads(Path(sys.argv[2]).read_text())))
+    elif sys.argv[1:] == ["smoke-3"]:
+        write("smoke-3.json", smoke3_jobs())
     elif len(sys.argv) == 1:
         write("smoke.json", smoke_jobs())
         write("campaign-1.json", campaign_jobs(CAMPAIGN_1))
