@@ -7,7 +7,8 @@ No cluster and no network: campaign.py runs against a fake GraFlag whose
   - --timeout-s counting running time only, and the first-seed skip after it;
   - the first-seed skip after running out of GPU memory (traceback in the log)
     or host memory (exit 137, no traceback; or a node that filled its RAM
-    until Swarm shut the task down, runner killed, no status recorded), and
+    until Swarm shut the task down, runner killed, no status recorded; or a
+    MemoryError only in the output the runner saved, not in the service's log), and
     rows written before failures were classified, or classified as None by an
     older classifier;
   - --resume adopting a run still going, and one that completed while no
@@ -46,7 +47,14 @@ METHODS = {"slow": (0.0, 3.0, "completed", None, []),
            "oomhost": (0.0, 0.1, "failed", "RuntimeError: Method execution failed with exit code 137", ["Starting training...", "Killed"]),
            "oomnode": (0.0, 0.1, "failed", None, []),
            "killed": (0.0, 0.1, "failed", None, []),
+           "oomsaved": (0.0, 0.1, "failed", "RuntimeError: Method execution failed with exit code 1",
+                        ["Starting training...", "WARNING: tf.Session is deprecated"]),
            "deploy": (0.0, 6.0, "completed", None, [])}   # longer than the workers' 2 s stagger x 2
+# What the runner saved in method_output.txt, where the service's log lacks it
+# (NetWalk's MemoryError on snap_digg_inj10, smoke-3, 2026-12-13).
+SAVED = {"oomsaved": "Traceback (most recent call last):\n  File \"train_graflag.py\", line 125, in main\n"
+                     "MemoryError: Unable to allocate 268. GiB for an array with shape (30360, 1186380) "
+                     "and data type int64\n"}
 BUILD_S = 0.5                                       # a build=True run's build, before its service exists
 STARTED, ENDED = {}, {}                             # (method, dataset) -> monotonic time its service was created / ended
 # A run Swarm shut down on a node: the runner never recorded an end, so
@@ -73,6 +81,8 @@ class FakeSSH:
         name = path.split("/")[1]
         with LOCK:
             e = SHARE.get(name)
+        if path.endswith("/method_output.txt"):
+            return SAVED.get(e["method"], "") if e else ""
         return json.dumps({"status": e.get("runner_status", e["status"]), "error": e.get("error"),
                            "node": e.get("node")}) if e else ""
 
@@ -202,7 +212,8 @@ if OUT.exists():
 # --- 1. a fresh campaign: time limit, memory limits, first-seed skips ----------
 jobs1 = ([job("slow", s) for s in range(3)] + [job("fast", s) for s in range(2)] +
          [job("queued", 0)] + [job("oomgpu", s) for s in range(3)] + [job("oomhost", s) for s in range(2)] +
-         [job("oomnode", s) for s in range(2)] + [job("killed", s) for s in range(2)])
+         [job("oomnode", s) for s in range(2)] + [job("killed", s) for s in range(2)] +
+         [job("oomsaved", s) for s in range(2)])
 main_with(jobs1)
 rows = rows_of(OUT)
 assert pick(rows, "slow", 0)["timed_out"] is True and pick(rows, "slow", 0)["status"] == "stopped"
@@ -220,7 +231,11 @@ assert pick(rows, "oomnode", 0)["resource_limit"] == "host_memory", \
 assert pick(rows, "oomnode", 1).get("skip_reason") == "host_memory", pick(rows, "oomnode", 1)
 assert pick(rows, "killed", 0)["resource_limit"] is None, "a run killed with memory to spare read as OOM"
 assert pick(rows, "killed", 1)["status"] == "failed", "the seed after a non-memory failure was skipped"
-assert not [r for r in RUNS if r[0] in ("oomgpu", "oomhost", "oomnode") and r[2] != 0], "a later seed of an OOM pair ran"
+assert pick(rows, "oomsaved", 0)["resource_limit"] == "host_memory", \
+    f"a MemoryError only in the saved output was not read as out of host memory: {pick(rows, 'oomsaved', 0)}"
+assert pick(rows, "oomsaved", 1).get("skip_reason") == "host_memory", pick(rows, "oomsaved", 1)
+assert not [r for r in RUNS if r[0] in ("oomgpu", "oomhost", "oomnode", "oomsaved") and r[2] != 0], \
+    "a later seed of an OOM pair ran"
 n1 = len(rows)
 
 # --- 2. resume: adoption, stale experiment, running time already spent --------

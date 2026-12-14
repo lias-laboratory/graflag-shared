@@ -2,7 +2,9 @@
 
     cd graflag-shared/benchmark && python3 -m unittest test_smoke3 -v
 """
+import fnmatch
 import importlib.util
+import json
 import re
 import unittest
 from pathlib import Path
@@ -83,6 +85,56 @@ class Smoke3(unittest.TestCase):
             self.assertEqual(int(cells[4].replace(",", "")), test, name)
             self.assertEqual(int(cells[5].split()[0].replace(",", "")), labelled, name)
         self.assertFalse(set(jobs.ORGANIC_TEST) & set(jobs.TEST_EDGES))
+
+
+class Campaign3(unittest.TestCase):
+    """campaign-3.json: fixed from smoke-3's timings, before any of its runs."""
+    def setUp(self):
+        self.jobs = jobs.campaign3_jobs()
+        self.dyglib = [j for j in self.jobs if j["method"] != "netwalk"]
+        self.netwalk = [j for j in self.jobs if j["method"] == "netwalk"]
+
+    def test_every_model_on_every_dataset_at_five_seeds(self):
+        self.assertEqual(len(self.jobs), 660)
+        every = set(jobs.TEST_EDGES) | set(jobs.ORGANIC_TEST)
+        self.assertEqual(sorted((j["method"], j["dataset"], j["params"]["SEED"]) for j in self.dyglib),
+                         sorted((m, d, s) for m in jobs.DYGLIB for d in every for s in range(5)))
+        # NetWalk takes repeated pairs nowhere: the injected regime only.
+        self.assertEqual(sorted((j["dataset"], j["params"]["SEED"]) for j in self.netwalk),
+                         sorted((d, s) for d in jobs.TEST_EDGES for s in range(5)))
+
+    def test_defaults_and_smoke3s_budget_nothing_else(self):
+        for j in self.dyglib:
+            self.assertEqual(set(j["params"]), {"SEED", "TIME_BUDGET_S"}, j)
+            self.assertEqual(j["params"]["TIME_BUDGET_S"], jobs.BUDGET_S - jobs.MARGIN_S)
+        for j in self.netwalk:
+            self.assertEqual(set(j["params"]), {"SEED"}, j)
+        smoke = {j["params"]["TIME_BUDGET_S"] for j in jobs.smoke3_jobs() if j["method"] != "netwalk"}
+        self.assertEqual(smoke, {jobs.BUDGET_S - jobs.MARGIN_S})
+
+    def test_alone_on_a_node_on_the_images_smoke3_built(self):
+        for j in self.jobs:
+            self.assertEqual((j["exclusive"], j["build"], j["label"]), (True, False, "track"), j)
+            self.assertEqual(j["gpu"], j["method"] != "netwalk", j)
+            self.assertNotIn("timeout_s", j)
+
+    def test_longest_expected_first(self):
+        order = list(dict.fromkeys(j["dataset"] for j in self.dyglib))
+        injected = [f"snap_{g}_inj{r}" for g in jobs.GRAPHS for r in jobs.RATES]
+        self.assertEqual(order, ["snap_reddit", "snap_mooc", "snap_wikipedia"] + injected)
+        self.assertEqual(self.jobs[-len(self.netwalk):], self.netwalk, "NetWalk is not last")
+        on_reddit = list(dict.fromkeys(j["method"] for j in self.dyglib if j["dataset"] == "snap_reddit"))
+        self.assertEqual(on_reddit[:2], ["dyglib_cawn", "dyglib_tgat"])
+        self.assertEqual(on_reddit[-1], "dyglib_jodie")
+
+    def test_every_dataset_is_one_the_method_accepts(self):
+        for j in self.jobs:
+            patterns = env(j["method"])["SUPPORTED_DATASETS"].split(",")
+            self.assertTrue(any(fnmatch.fnmatch(j["dataset"], p.strip()) for p in patterns), j)
+
+    def test_the_committed_job_file_is_what_the_rules_write(self):
+        written = json.loads((HERE / "snapshot_track" / "campaign-3.json").read_text())
+        self.assertEqual(written, self.jobs)
 
 
 if __name__ == "__main__":

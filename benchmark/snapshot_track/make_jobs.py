@@ -4,6 +4,7 @@
     python3 benchmark/snapshot_track/make_jobs.py   # writes smoke.json and campaign-1.json
     python3 benchmark/snapshot_track/make_jobs.py campaign-2a BUILDS.json   # or campaign-2b
     python3 benchmark/snapshot_track/make_jobs.py smoke-3
+    python3 benchmark/snapshot_track/make_jobs.py campaign-3
 
 Phase B's shared input (datasets/SNAPSHOT_TRACK.md) is read by TADDY,
 StrGNN, AddGraph, DynWalk, GADY and GeneralDyG through adapters checked by
@@ -105,6 +106,36 @@ for DyGLib the seconds per epoch, the epochs completed and what ended
 training. The AUROCs are not results (two epochs, one seed). The DyGLib and
 NetWalk campaign (methods, datasets, seeds) is sized from these timings
 alone, never from an AUROC, and fixed before any of its runs.
+
+campaign-3.json (decided 2026-12-13 from smoke-3's timings alone, before any
+of its runs): the eight DyGLib models on all 15 track datasets (the injected
+regime's 12 and the organic regime's 3) and NetWalk on the injected
+regime's 12, seeds 0 to 4, at their .env defaults -- DyGLib 100 epochs,
+early stopping after 20 without validation gain, with smoke-3's
+TIME_BUDGET_S -- 660 runs, label "track". Every run alone on its node; the
+DyGLib runs hold the GPU, NetWalk runs on the CPU. No image is built: the
+images smoke-3 built and passed (dyglib, netwalk) are run as the registry
+holds them, so the campaign runs the code smoke-3 checked.
+
+* Sizing, from smoke-3: seconds per epoch on snap_reddit from 90 (JODIE) to
+  963 (CAWN), on snap_digg_inj10 from 19 to 113, and an epoch's time grows
+  with a graph's training edges. At 100 epochs or the budget, whichever
+  comes first, the DyGLib runs take at most about 620 run-hours (about 9
+  days on three nodes), about 5 days if each stops where it stopped on
+  snap_uci_inj10 (the other graphs' epochs scaled from snap_digg_inj10 and
+  snap_reddit by their training edges). Twelve model and graph pairs of the organic regime reach
+  the budget before 100 epochs (CAWN on snap_reddit after about 14); like
+  every budget stop, each is reported with the epochs it completed.
+* NetWalk on snap_digg_inj10 asked for 268 GiB for one dense matrix in
+  smoke-3 and stopped with a MemoryError (a node has 98 GB): if its first
+  seed does so again it is out of host memory and the rules skip its other
+  seeds there.
+* Rules as campaign 1's. Ranked within each regime: the injected regime with
+  the methods ranked in campaigns 1 and 2, over the datasets all of them
+  finished; the organic regime among the DyGLib models alone, the only
+  methods that read repeated pairs.
+* Order: longest expected first -- the organic graphs, then digg, btc_otc,
+  btc_alpha, uci; within a graph the slowest model first; NetWalk last.
 """
 import json
 from pathlib import Path
@@ -201,6 +232,30 @@ def smoke3_jobs():
     return jobs
 
 
+# Slowest first by smoke-3's seconds per epoch on snap_reddit (on snap_digg_inj10 only TGN and
+# GraphMixer swap).
+DYGLIB_SLOWEST_FIRST = ("dyglib_cawn", "dyglib_tgat", "dyglib_dygformer", "dyglib_tcl",
+                        "dyglib_graphmixer", "dyglib_tgn", "dyglib_dyrep", "dyglib_jodie")
+ORGANIC_LARGEST_FIRST = ("snap_reddit", "snap_mooc", "snap_wikipedia")
+
+
+def campaign3_jobs():
+    """The eight DyGLib models on every track dataset and NetWalk on the injected ones, seeds 0 to 4."""
+    assert sorted(DYGLIB_SLOWEST_FIRST) == sorted(DYGLIB)
+    assert set(ORGANIC_LARGEST_FIRST) == set(ORGANIC_TEST)
+    budget = {"TIME_BUDGET_S": BUDGET_S - MARGIN_S}
+    injected = [f"snap_{g}_inj{r}" for g in GRAPHS for r in RATES]
+    jobs = [{"method": m, "dataset": d, "label": "track", "params": {"SEED": seed, **budget},
+             "gpu": True, "exclusive": True, "build": False}
+            for d in ORGANIC_LARGEST_FIRST + tuple(injected) for m in DYGLIB_SLOWEST_FIRST
+            for seed in range(5)]
+    jobs += [{"method": "netwalk", "dataset": d, "label": "track", "params": {"SEED": seed},
+              "gpu": False, "exclusive": True, "build": False}
+             for d in injected for seed in range(5)]
+    assert {j["dataset"] for j in jobs} == set(TEST_EDGES) | set(ORGANIC_TEST)
+    return jobs
+
+
 def write(name, jobs):
     out = Path(__file__).with_name(name)
     out.write_text(json.dumps(jobs, indent=1) + "\n")
@@ -213,6 +268,8 @@ if __name__ == "__main__":
         write(f"{sys.argv[1]}.json", campaign2_jobs(sys.argv[1][-1], json.loads(Path(sys.argv[2]).read_text())))
     elif sys.argv[1:] == ["smoke-3"]:
         write("smoke-3.json", smoke3_jobs())
+    elif sys.argv[1:] == ["campaign-3"]:
+        write("campaign-3.json", campaign3_jobs())
     elif len(sys.argv) == 1:
         write("smoke.json", smoke_jobs())
         write("campaign-1.json", campaign_jobs(CAMPAIGN_1))

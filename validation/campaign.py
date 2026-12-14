@@ -167,7 +167,8 @@ def resource_limit(gf, name: str):
     The kernel's OOM killer ends a run with SIGKILL (exit 137) and leaves no
     traceback, so status.json is read first. A run stopped on purpose ends
     "stopped", not "failed", so a 137 here is the kernel. Otherwise the
-    method's log names the allocator that gave up.
+    method's log, or the end of the output the runner saved, names the
+    allocator that gave up.
 
     A node can also run out of memory without the OOM killer firing: it
     thrashes until its Docker agent misses the manager's heartbeat, and Swarm
@@ -184,6 +185,16 @@ def resource_limit(gf, name: str):
     if "exit code 137" in str(status.get("error", "")):
         return "host_memory"
     text = "\n".join(gf.get_logs(name, tail=80) or [])
+    # The service's log can lack the end of the run when it is read: NetWalk's
+    # MemoryError on snap_digg_inj10 (smoke-3, 2026-12-13) was missing from it
+    # and recorded as a plain failure. The runner's saved output is complete
+    # once the run has failed, so its end is read as well.
+    try:
+        saved = gf.ssh.read_file(gf.config.remote_shared_dir,
+                                 f"experiments/{name}/method_output.txt") or ""
+    except Exception:
+        saved = ""
+    text += "\n" + "\n".join(saved.splitlines()[-80:])
     if any(s in text for s in GPU_OOM):
         return "gpu_memory"
     if any(s in text for s in HOST_OOM):
