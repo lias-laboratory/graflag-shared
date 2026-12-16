@@ -67,6 +67,11 @@ STREAMS = ["anograph_darpa", "anograph_iscx"]
 # each at 1, 5 and 10% injected anomalies, one shared copy and split.
 TRACK_GRAPHS = (("uci", "UCI"), ("btc_alpha", "BTC-Alpha"), ("btc_otc", "BTC-OTC"), ("digg", "Digg"))
 TRACK = [f"snap_{g}_inj{r}" for g, _ in TRACK_GRAPHS for r in ("01", "05", "10")]
+# The track's organic regime (decided 2026-12-11): JODIE's three graphs with every
+# interaction kept and the labels they came with, read only by the methods that
+# take repeated pairs (the DyGLib models). Ranked on its own, never with TRACK.
+TRACK_ORGANIC_GRAPHS = (("wikipedia", "Wikipedia"), ("mooc", "MOOC"), ("reddit", "Reddit"))
+TRACK_ORGANIC = [f"snap_{g}" for g, _ in TRACK_ORGANIC_GRAPHS]
 
 
 # Each dataset's anomaly regime (opt-regimes, decided 2026-12-10): "organic", the
@@ -75,7 +80,7 @@ TRACK = [f"snap_{g}_inj{r}" for g, _ in TRACK_GRAPHS for r in ("01", "05", "10")
 # and Flickr and its generated graphs, the snapshot track's shared generator).
 # A table heading names one regime; a table never mixes them under one name.
 REGIME = {**{d: "organic" for d in ("bond_books", "bond_disney", "bond_enron", "bond_reddit",
-                                     "bond_weibo", *STREAMS)},
+                                     "bond_weibo", *STREAMS, *TRACK_ORGANIC)},
           **{d: "injected" for d in ("bond_inj_cora", "bond_inj_amazon", "bond_inj_flickr",
                                       *GENERATED, *TRACK)}}
 REGIME_TEXT = {"organic": "organic anomalies", "injected": "injected anomalies"}
@@ -106,6 +111,7 @@ def _track_jobs():
 
 _TRACK_JOBS = _track_jobs()
 TRACK_TEST = _TRACK_JOBS.TEST_EDGES                  # {dataset: (test edges, injected edges)}
+TRACK_ORGANIC_TEST = _TRACK_JOBS.ORGANIC_TEST        # {dataset: (test interactions, labelled ones)}
 # A label-free GeneralDyG or GADY run's TIME_BUDGET_S (campaign 2b).
 TRACK_LABEL_FREE_BUDGET_S = _TRACK_JOBS.BUDGET_S - _TRACK_JOBS.MARGIN_S
 
@@ -117,6 +123,7 @@ DATASET_NAME = {
     "bond_gen_5000": "gen_5000", "bond_gen_10000": "gen_10000", "bond_gen_time": "gen_time",
     "anograph_darpa": "DARPA", "anograph_iscx": "ISCX",
     **{f"snap_{g}_inj{r}": f"{name} {int(r)}%" for g, name in TRACK_GRAPHS for r in ("01", "05", "10")},
+    **{f"snap_{g}": name for g, name in TRACK_ORGANIC_GRAPHS},
 }
 
 BOND_NAME = {
@@ -130,7 +137,12 @@ OTHER_NAME = {"ada_gad": "ADA-GAD", "diffgad": "DiffGAD", "rare": "RARE",
               "huge_gad": "HUGE-GAD", "f_fade": "F-FADE",
               "sedanspot": "SedanSpot", "penminer": "PENminer",
               "prem": "PREM", "gadam": "GADAM", "tam": "TAM",
-              "taddy": "TADDY", "strgnn": "StrGNN", "addgraph": "AddGraph", "dynwalk": "DynWalk"}
+              "taddy": "TADDY", "strgnn": "StrGNN", "addgraph": "AddGraph", "dynwalk": "DynWalk",
+              "netwalk": "NetWalk",
+              # methods/DYGLIB.md: the eight models of one image, each a method.
+              "dyglib_jodie": "JODIE", "dyglib_dyrep": "DyRep", "dyglib_tgn": "TGN",
+              "dyglib_tgat": "TGAT", "dyglib_cawn": "CAWN", "dyglib_tcl": "TCL",
+              "dyglib_graphmixer": "GraphMixer", "dyglib_dygformer": "DyGFormer"}
 VARIANT_NAME = {
     ("midas", "normal"): "MIDAS", ("midas", "relational"): "MIDAS-R",
     ("midas", "filtering"): "MIDAS-F",
@@ -213,7 +225,12 @@ def never_started(row):
     with an experiment and no status at all is a deployment failure (on
     2026-12-04, one node's NVIDIA driver no longer matched its library and
     the container could not be created), not an outcome of the method.
-    A run that was skipped or stopped at its time limit is an outcome."""
+    So is a service graflag could not create at all, which it records as
+    failed with that reason (campaign 3, 2026-12-16: three creates cut off
+    by a dropped connection). A run that was skipped or stopped at its time
+    limit is an outcome."""
+    if (row.get("status_error") or "").startswith("Could not create the service"):
+        return bool(row.get("experiment")) and not row.get("skipped")
     return (bool(row.get("experiment")) and not row.get("status")
             and not row.get("skipped") and not row.get("timed_out"))
 
@@ -272,8 +289,9 @@ def track_check(row):
     The rule fixed in snapshot_track/make_jobs.py before campaign 1: the run
     scores the test part (scored_split "test") and publishes exactly its
     edges, and the evaluator scores all of them with the track's anomalies
-    among them (no score excluded as non-finite)."""
-    want = TRACK_TEST.get(row.get("dataset"))
+    among them (no score excluded as non-finite). The organic regime's
+    datasets the same, with their labelled interactions as the anomalies."""
+    want = TRACK_TEST.get(row.get("dataset")) or TRACK_ORGANIC_TEST.get(row.get("dataset"))
     if want is None:
         return None
     test, injected = want
@@ -297,6 +315,11 @@ def outcome(row, kinds, overrides, reasons):
         return status, f"skipped: {row['skipped']}"
     st = row.get("status")
     if st == "completed":
+        if row.get("experiment") not in overrides and not isinstance(row.get("verify"), dict):
+            # Campaign 3 (2026-12-15): the driver lost the manager while it
+            # waited, recorded the run as unreachable and went on; the run
+            # completed on the cluster, unchecked. Only a verification counts.
+            return "verify", "never verified"
         if verify_failed(row, overrides):
             return "verify", reasons.get(pair(row)) or failed_check(row)
         wrong = track_check(row)
@@ -785,6 +808,17 @@ def latex_track(table, names, metric, title, label):
                        len(TRACK), caption, label)
 
 
+def latex_track_organic(table, names, metric, title, label):
+    """The snapshot track's organic regime: one column per graph."""
+    head = ["Method & " + " & ".join(tex(DATASET_NAME[d]) for d in TRACK_ORGANIC) + r" \\"]
+    caption = (f"Snapshot track, organic regime, {title} over seeds 0--4: JODIE's graphs with every "
+               "interaction kept and the labels they came with, read only by methods that take "
+               "repeated pairs, the first 7 of its 14 snapshots for training and the other 7 scored. "
+               "A run counts only if it publishes exactly the test interactions. " + LATEX_KEY)
+    return latex_table(head, latex_rows(table, [names], [(d, metric) for d in TRACK_ORGANIC]),
+                       len(TRACK_ORGANIC), caption, label)
+
+
 def latex_cost_cell(cell):
     """Running time (s) / peak RAM (GB) [/ peak GPU (GB)], or why there is none."""
     if cell is None:
@@ -905,10 +939,23 @@ def load_reasons(paths):
     return reasons
 
 
-def load_overrides(path):
-    """experiment -> failed-check count from a re-verification summary."""
+def load_overrides(paths):
+    """experiment -> failed-check count from re-verifications.
+
+    A .json file is a re-verification summary (a list whose entries hold the
+    report's lines under "verify"); a .jsonl file has one row per experiment
+    with the report as a dict, as snapshot_track's recover.py writes it. A
+    later row for the same experiment wins."""
     out = {}
-    if path and Path(path).is_file():
+    for path in [paths] if isinstance(paths, (str, Path)) else paths or []:
+        if not (path and Path(path).is_file()):
+            continue
+        if str(path).endswith(".jsonl"):
+            for line in Path(path).read_text().splitlines():
+                e = json.loads(line) if line.strip() else {}
+                if isinstance(e.get("verify"), dict):
+                    out[e["experiment"]] = int(e["verify"]["failed"])
+            continue
         for e in json.loads(Path(path).read_text()):
             for line in e.get("verify", []):
                 m = re.search(r"(\d+) failed", line)
@@ -932,7 +979,9 @@ def main() -> int:
     ap.add_argument("--reasons", nargs="*", default=[
         str(ROOT / "benchmark/phase_a/private/method-failures.txt"),
         str(ROOT / "benchmark/phase_a2/private/method-failures.txt")])
-    ap.add_argument("--reverified", default=str(ROOT / "benchmark/rescore_markers/private/summary.json"))
+    ap.add_argument("--reverified", nargs="*",
+                    default=[str(ROOT / "benchmark/rescore_markers/private/summary.json")],
+                    help="re-verification summaries (.json) or recover.py rows (.jsonl)")
     ap.add_argument("--seed-check", nargs="*", default=[
         str(ROOT / "benchmark/seed_scan/private/phase-a-all.json")])
     ap.add_argument("--repeats", nargs="*", default=[
@@ -1015,6 +1064,16 @@ def main() -> int:
     track_tests = {"all_12": rank_test(main_t, track_full, TRACK) if len(track_full) >= 3 else None}
     if len(track_full) < len(track_ranked) and len(track_ranked) >= 3 and len(track_shared) >= 2:
         track_tests["shared"] = rank_test(main_t, track_ranked, track_shared)
+    # The track's organic regime, ranked on its own by the same rule (campaign 3,
+    # make_jobs.py): only the methods that read repeated pairs run on it.
+    org_names = names_for(TRACK_ORGANIC, main_t)
+    org_cov = {n: sum(scored(main_t.get((n, d))) for d in TRACK_ORGANIC) for n in org_names}
+    org_ranked = [n for n in split_reference(org_names)[0] if org_cov[n]]
+    org_full = complete_block(main_t, org_ranked, TRACK_ORGANIC)
+    org_shared = [d for d in TRACK_ORGANIC if all(scored(main_t.get((n, d))) for n in org_ranked)]
+    org_tests = {"all_3": rank_test(main_t, org_full, TRACK_ORGANIC) if len(org_full) >= 3 else None}
+    if len(org_full) < len(org_ranked) and len(org_ranked) >= 3 and len(org_shared) >= 2:
+        org_tests["shared"] = rank_test(main_t, org_ranked, org_shared)
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -1097,6 +1156,29 @@ def main() -> int:
                 cd_diagram(t, out / f"cd-track-{key}.png")
         md += ["## Cost, snapshot track (median over scored seeds)", "",
                cost_markdown(main_t, track_names, TRACK), ""]
+    if org_names:
+        md += ["## Snapshot track, organic regime", "",
+               "JODIE's Wikipedia, MOOC and Reddit with every interaction kept and the labels they",
+               "came with (datasets/SNAPSHOT_TRACK.md). Only methods that take repeated pairs read",
+               "them, so they are ranked on their own, never with the injected regime.", ""]
+        for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"), ("recall_at_k", "Recall@k")):
+            md += [f"## Snapshot track, {one_regime(TRACK_ORGANIC)}, {title}", "",
+                   markdown(main_t, org_names, TRACK_ORGANIC, metric), ""]
+        md += [f"## Snapshot track, {one_regime(TRACK_ORGANIC)}, samples scored (labelled among them)", "",
+               samples_markdown(main_t, org_names, TRACK_ORGANIC), "",
+               f"## Coverage (snapshot track, organic regime, datasets scored of {len(TRACK_ORGANIC)})", "",
+               "| Method | Scored |", "|---|---|"] + [
+               f"| {n} | {c} |" for n, c in sorted(org_cov.items(), key=lambda kv: (-kv[1], kv[0]))] + [""]
+        for key, t in org_tests.items():
+            if t:
+                p_text = "not computable" if t["friedman_p"] is None else f"{t['friedman_p']:.3g}"
+                md += [f"## Ranks, snapshot track organic regime AUROC ({key}: {len(t['datasets'])} datasets, "
+                       f"{t['methods']} methods)", "",
+                       f"Friedman p = {p_text}; Nemenyi CD = {t['nemenyi_cd']:.2f} at alpha {t['alpha']}.", "",
+                       "| Method | Average rank |", "|---|---|"] + [f"| {n} | {r:.2f} |" for n, r in t["average_rank"].items()] + [""]
+                cd_diagram(t, out / f"cd-track-organic-{key}.png")
+        md += ["## Cost, snapshot track, organic regime (median over scored seeds)", "",
+               cost_markdown(main_t, org_names, TRACK_ORGANIC), ""]
     md += ["## Cost, static node (median over scored seeds)", "", cost_markdown(main_t, static_names, STATIC), "",
            "## Cost, generated graphs (seed 0)", "", cost_markdown(cost_t, gen_names, GENERATED), "",
            "## Cost, streams (median over scored seeds)", "", cost_markdown(main_t, edge_names + graph_names, STREAMS), "",
@@ -1128,6 +1210,11 @@ def main() -> int:
            + [latex_ranks(track_tests, track_cov, track_ranked, len(TRACK), "tab:track-ranks",
                           subject="Snapshot-track detectors", unit="datasets")]
            if track_names else [])
+        + ([latex_track_organic(main_t, org_names, metric, title, f"tab:track-organic-{metric.replace('_', '-')}")
+            for metric, title in (("auc_roc", "AUROC"), ("auc_pr", "AUPRC"))]
+           + [latex_ranks(org_tests, org_cov, org_ranked, len(TRACK_ORGANIC), "tab:track-organic-ranks",
+                          subject="Snapshot-track detectors, organic regime", unit="datasets")]
+           if org_names else [])
         + [latex_cost(main_t, static_names, [d for _, ds in by_regime(STATIC) for d in ds],
                       ["Method & " + " & ".join(tex(DATASET_NAME[d]) for _, ds in by_regime(STATIC)
                                                 for d in ds) + r" \\"],
@@ -1139,6 +1226,9 @@ def main() -> int:
                         "Method & " + " & ".join(rf"{int(r)}\%" for _ in TRACK_GRAPHS
                                                  for r in ("01", "05", "10")) + r" \\"],
                        "Cost, snapshot track.", "tab:cost-track")] if track_names else [])
+        + ([latex_cost(main_t, org_names, TRACK_ORGANIC,
+                       ["Method & " + " & ".join(tex(DATASET_NAME[d]) for d in TRACK_ORGANIC) + r" \\"],
+                       "Cost, snapshot track, organic regime.", "tab:cost-track-organic")] if org_names else [])
         + [latex_cost(main_t, edge_names + graph_names, STREAMS,
                       ["Method & " + " & ".join(tex(DATASET_NAME[d]) for d in STREAMS) + r" \\"],
                       "Cost, streams.", "tab:cost-streams")]) + "\n"
@@ -1150,6 +1240,8 @@ def main() -> int:
                        "repeats": reps,
                        "track": {f"{n}|{d}": c for (n, d), c in main_t.items() if d in TRACK},
                        "track_coverage": track_cov, "track_rank_tests": track_tests,
+                       "track_organic": {f"{n}|{d}": c for (n, d), c in main_t.items() if d in TRACK_ORGANIC},
+                       "track_organic_coverage": org_cov, "track_organic_rank_tests": org_tests,
                        "prime_buckets": {f"{n}|{d}": c for (n, d), c in prime_t.items()},
                        "universal_hash": {f"{n}|{d}": c for (n, d), c in uni_t.items()}},
                       indent=1, sort_keys=True)

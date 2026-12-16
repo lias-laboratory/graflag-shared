@@ -51,6 +51,20 @@ class Choose(unittest.TestCase):
         self.assertEqual(cell["scored"], 5)
         self.assertEqual(cell["experiments"]["3"], "rerun-3")
 
+    def test_a_service_that_could_not_be_created_gives_way_to_its_rerun(self):
+        # Campaign 3, 2026-12-16: graflag records a create cut off by a dropped
+        # connection as failed, with this reason; the method never ran.
+        first = run(label="track", status="failed", exp="first", metrics=None,
+                    status_error="Could not create the service: ('Connection aborted.', "
+                                 "ConnectionResetError(104, 'Connection reset by peer'))")
+        cell = build([first, run(label="track", auc=0.9, exp="rerun")], seeds=(0,))[("DOMINANT", "bond_books")]
+        self.assertEqual(cell["experiments"]["0"], "rerun")
+        self.assertEqual(cell["scored"], 1)
+        ran = run(label="track", status="failed", exp="first", metrics=None,
+                  status_error="Method exited with code 1")
+        cell = build([ran, run(label="track", auc=0.9, exp="rerun")], seeds=(0,))[("DOMINANT", "bond_books")]
+        self.assertEqual(cell["experiments"]["0"], "first")
+
     def test_a_run_that_started_keeps_its_outcome_over_a_rerun(self):
         for first in ({"status": "failed"}, {"status": "running", "timed_out": True},
                       {"status": "completed", "auc": 0.6}):
@@ -94,6 +108,33 @@ class Outcome(unittest.TestCase):
         rows = [run(auc=0.59, failed=1, exp="e1")]
         cell = build(rows, seeds=(0,), overrides={"e1": 0})[("DOMINANT", "bond_books")]
         self.assertEqual(cell["auc_roc"]["mean"], 0.59)
+
+    def test_a_completed_run_never_verified_gives_no_score(self):
+        # Campaign 3 (2026-12-15): the driver lost three waits and recorded no
+        # verify; the share then says completed. That is not a verified run.
+        lost = run(seed=0, auc=0.9, exp="lost")
+        del lost["verify"]
+        rows = [lost, run(seed=1, auc=0.8)]
+        cell = build(rows, seeds=(0, 1))[("DOMINANT", "bond_books")]
+        self.assertEqual(cell["auc_roc"]["mean"], 0.8)
+        self.assertEqual(cell["not_scored"]["0"], {"status": "verify", "detail": "never verified"})
+        recovered = build(rows, seeds=(0, 1), overrides={"lost": 0})[("DOMINANT", "bond_books")]
+        self.assertEqual(recovered["scored"], 2)
+
+    def test_overrides_come_from_summaries_and_recovered_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            summary, rows = Path(tmp) / "summary.json", Path(tmp) / "recovered.jsonl"
+            summary.write_text(json.dumps([{"experiment": "a", "verify": ["[INFO] 0 failed, 1 warned"]},
+                                           {"experiment": "b", "verify": ["[INFO] 2 failed, 0 warned"]}]))
+            rows.write_text("\n".join(json.dumps(r) for r in (
+                {"experiment": "b", "status": "completed", "verify": {"failed": 0, "warned": 0}},
+                {"experiment": "c", "status": "completed", "verify_error": "ManagerUnreachable: ..."},
+                {"experiment": "d", "status": "completed", "verify": {"failed": 1}},
+                {"experiment": "d", "status": "completed", "verify": {"failed": 0}})) + "\n")
+            got = tables.load_overrides([str(summary), str(rows)])
+            self.assertEqual(got, {"a": 0, "b": 0, "d": 0})
+            self.assertEqual(tables.load_overrides(str(summary)), {"a": 0, "b": 2})
+            self.assertEqual(tables.load_overrides([str(Path(tmp) / "absent.jsonl")]), {})
 
     def test_a_failure_without_its_kind_takes_it_from_skipped_siblings(self):
         rows = [run("bond_gaan", "bond_inj_flickr", status="failed")] + [skipped("gpu_memory", s) for s in range(1, 5)]
@@ -443,6 +484,106 @@ class SnapshotTrack(unittest.TestCase):
         self.assertEqual(sorted(tests["shared"]["average_rank"]), ["AddGraph", "DynWalk", "StrGNN", "TADDY"])
 
 
+def organic_run(method="dyglib_tgn", dataset="snap_wikipedia", seed=0, auc=0.8, **more):
+    test, labelled = tables.TRACK_ORGANIC_TEST[dataset]
+    r = run(method, dataset, seed=seed, auc=auc, label="track",
+            params=more.pop("params", {"TIME_BUDGET_S": tables.TRACK_LABEL_FREE_BUDGET_S}),
+            scored_split=more.pop("scored_split", "test"), scored_samples=more.pop("scored_samples", test))
+    r["metrics"].update(num_samples=more.pop("num_samples", test), num_anomalies=more.pop("num_anomalies", labelled))
+    r.update(more)
+    return r
+
+
+DYGLIB = ("dyglib_jodie", "dyglib_dyrep", "dyglib_tgn", "dyglib_tgat", "dyglib_cawn", "dyglib_tcl",
+          "dyglib_graphmixer", "dyglib_dygformer")
+
+
+def make_jobs():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "make_jobs", Path(__file__).resolve().parent / "snapshot_track" / "make_jobs.py")
+    jobs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(jobs)
+    return jobs
+
+
+class OrganicTrack(unittest.TestCase):
+    """Campaign 3: the track's organic regime, its own tables and its own rank test."""
+
+    def test_a_run_publishing_the_test_part_counts(self):
+        cell = build([organic_run(seed=s, auc=0.7 + s / 100) for s in range(5)])[("TGN", "snap_wikipedia")]
+        self.assertEqual(cell["scored"], 5)
+
+    def not_counted(self, row, expect):
+        cell = build([row])[("TGN", "snap_wikipedia")]
+        self.assertIsNone(cell["auc_roc"])
+        self.assertEqual(cell["not_scored"]["0"]["status"], "verify")
+        self.assertIn(expect, cell["not_scored"]["0"]["detail"])
+
+    def test_a_run_publishing_more_or_fewer_interactions_does_not_count(self):
+        self.not_counted(organic_run(scored_samples=78736), "the test part has 78,737")
+        self.not_counted(organic_run(scored_samples=157474), "published 157474 scores")
+
+    def test_labels_the_evaluator_did_not_see_do_not_count(self):
+        self.not_counted(organic_run(num_anomalies=103), "with 103 anomalies")
+
+    def test_the_counts_and_datasets_are_the_job_makers(self):
+        jobs = make_jobs()
+        self.assertEqual(tables.TRACK_ORGANIC_TEST, jobs.ORGANIC_TEST)
+        self.assertEqual(set(tables.TRACK_ORGANIC), set(jobs.ORGANIC_TEST))
+        self.assertEqual({j["dataset"] for j in jobs.campaign3_jobs()}, set(tables.TRACK) | set(tables.TRACK_ORGANIC))
+        for d in tables.TRACK_ORGANIC:
+            self.assertIn(d, tables.DATASET_NAME)
+
+    def test_every_campaign3_configuration_has_a_name(self):
+        names = {tables.display_name(dict(j, params=dict(j["params"]))) for j in make_jobs().campaign3_jobs()}
+        self.assertEqual(names, {"JODIE", "DyRep", "TGN", "TGAT", "CAWN", "TCL", "GraphMixer", "DyGFormer",
+                                 "NetWalk"})
+
+    def test_each_regime_is_ranked_on_its_own(self):
+        # Campaign 1's methods on the injected datasets, NetWalk on all but digg,
+        # the eight DyGLib models on every dataset of both regimes.
+        rows = [track_run(m, d, seed=s, auc=0.5 + 0.03 * i + 0.001 * (k % 4) + s / 1000)
+                for i, m in enumerate(("dynwalk", "taddy", "strgnn") + DYGLIB)
+                for k, d in enumerate(tables.TRACK) for s in range(5)]
+        rows += [track_run("netwalk", d, seed=s, auc=0.6 + s / 1000, params={})
+                 for d in tables.TRACK if "digg" not in d for s in range(5)]
+        rows += [organic_run(m, d, seed=s, auc=0.9 - 0.04 * i + 0.002 * k + s / 1000)
+                 for i, m in enumerate(DYGLIB) for k, d in enumerate(tables.TRACK_ORGANIC) for s in range(5)]
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "collected.json"
+            src.write_text(json.dumps(rows))
+            argv = sys.argv
+            sys.argv = ["tables.py", "--collected", str(src), "--out-dir", tmp, "--reasons",
+                        "--reverified", str(Path(tmp) / "none.json"), "--seed-check", "--repeats", "--repeat-check"]
+            try:
+                self.assertEqual(tables.main(), 0)
+            finally:
+                sys.argv = argv
+            blob = json.loads((Path(tmp) / "tables.json").read_text())
+            md = (Path(tmp) / "tables.md").read_text()
+            tex = (Path(tmp) / "tables.tex").read_text()
+        organic, injected = blob["track_organic_rank_tests"], blob["track_rank_tests"]
+        self.assertEqual(organic["all_3"]["datasets"], tables.TRACK_ORGANIC)
+        by_rank = lambda t: sorted(t["average_rank"], key=t["average_rank"].get)
+        self.assertEqual(by_rank(organic["all_3"]), ["JODIE", "DyRep", "TGN", "TGAT", "CAWN", "TCL",
+                                                     "GraphMixer", "DyGFormer"])
+        self.assertNotIn("shared", organic)
+        for t in injected.values():
+            self.assertFalse(set(t["datasets"]) & set(tables.TRACK_ORGANIC))
+        self.assertEqual(injected["all_12"]["methods"], 11)
+        self.assertNotIn("NetWalk", injected["all_12"]["average_rank"])
+        self.assertIn("NetWalk", injected["shared"]["average_rank"])
+        self.assertEqual(blob["track_coverage"]["NetWalk"], 9)
+        self.assertEqual(blob["track_organic_coverage"]["TGN"], 3)
+        self.assertNotIn("TADDY", blob["track_organic_coverage"])
+        self.assertIn("## Snapshot track, organic anomalies, AUROC", md)
+        self.assertIn("## Snapshot track, injected anomalies, AUROC", md)
+        self.assertIn(r"\label{tab:track-organic-auc-roc}", tex)
+        self.assertIn(r"\label{tab:track-organic-ranks}", tex)
+        self.assertIn(r"Method & Wikipedia & MOOC & Reddit \\", tex)
+
+
 class Latex(unittest.TestCase):
     """tables.tex: the same cells as tables.md, set for the paper."""
 
@@ -558,8 +699,9 @@ class Regimes(unittest.TestCase):
     """opt-regimes: every table heading names one anomaly regime, organic or injected."""
 
     def test_every_dataset_has_one_regime(self):
-        every = tables.STATIC + tables.GENERATED + tables.STREAMS + tables.TRACK
+        every = tables.STATIC + tables.GENERATED + tables.STREAMS + tables.TRACK + tables.TRACK_ORGANIC
         self.assertEqual(set(tables.REGIME), set(every))
+        self.assertTrue(all(tables.REGIME[d] == "organic" for d in tables.TRACK_ORGANIC))
         self.assertEqual(set(tables.REGIME.values()), {"organic", "injected"})
         self.assertEqual([d for d in tables.STATIC if tables.REGIME[d] == "injected"],
                          ["bond_inj_cora", "bond_inj_amazon", "bond_inj_flickr"])

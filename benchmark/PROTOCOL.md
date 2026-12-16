@@ -146,9 +146,12 @@ them markers.
   A service whose container was never created leaves no status at all; the
   runner writes `running` the moment it starts. Such a run is a deployment
   failure, not an outcome of the method, and is rerun unchanged; the rerun
-  takes its place (`benchmark/tables.py`, `never_started`). A run that
-  started, including one stopped at its time limit, keeps its outcome and is
-  never rerun until it passes.
+  takes its place (`benchmark/tables.py`, `never_started`). The same holds
+  for a service graflag could not create at all, which it records as failed
+  with "Could not create the service" *(decided 2026-12-16, when three
+  campaign-3 creates were cut off by a dropped connection, before they were
+  rerun)*. A run that started, including one stopped at its time limit, keeps
+  its outcome and is never rerun until it passes.
 - Average ranks and critical-difference diagrams (Friedman test, then
   Nemenyi) are computed per track over the datasets every compared method
   finished, and each method's coverage, the datasets it finished, is shown
