@@ -11,6 +11,7 @@ pair per line, which is the same file upstream's metrics.py reads to produce
 the AUCs in the paper.
 """
 
+import os
 import subprocess
 import sys
 from dataclasses import dataclass, asdict
@@ -58,6 +59,11 @@ ALGORITHMS = {
                  lambda c: [c.num_rows, c.num_buckets, c.threshold]),
 }
 
+#: The sketch's hash families. `upstream` is the authors' (a*x + b) mod B;
+#: `universal` is ((a*x + b) mod P) mod B with P = 2^31 - 1, which
+#: patches/0003 adds behind ANOGRAPH_HASH_FAMILY.
+HASH_FAMILIES = ('upstream', 'universal')
+
 #: What each granularity is called in results.json.
 RESULT_TYPES = {
     'graph': 'GRAPH_ANOMALY_SCORES',
@@ -76,7 +82,8 @@ class Config:
     edge_threshold: int = 100
     k: int = 5                  # anographk only
     threshold: float = 0.9      # anoedgeg / anoedgel only
-    seed: int = 42
+    seed: int = 0               # 0 = upstream's own hash functions, see README
+    hash_family: str = 'upstream'   # or 'universal' (patches/0003), see README
 
     def __post_init__(self):
         # argparse enforced this with choices=; without the check a typo would
@@ -85,6 +92,13 @@ class Config:
             raise ValueError(
                 f"Unknown algorithm: {self.algorithm!r}. "
                 f"Supported: {', '.join(ALGORITHMS)}"
+            )
+        if self.seed < 0:
+            raise ValueError(f"seed must be >= 0, got {self.seed}")
+        if self.hash_family not in HASH_FAMILIES:
+            raise ValueError(
+                f"Unknown hash_family: {self.hash_family!r}. "
+                f"Supported: {', '.join(HASH_FAMILIES)}"
             )
 
 
@@ -349,8 +363,17 @@ def run_anograph(dataset_name, config):
     print(f"Running AnoGraph: {' '.join(cmd)}")
     print(f"Working directory: {CODE_DIR}")
 
-    # Run from the code directory (so ../data and ../results resolve correctly)
-    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(CODE_DIR))
+    # Run from the code directory (so ../data and ../results resolve correctly).
+    # ANOGRAPH_SEED reaches srand() through patches/0002; without it every run
+    # draws the same hash functions whatever the seed. The +1 is because glibc
+    # reads srand(0) as srand(1), which would make seeds 0 and 1 one run; with
+    # it, seed 0 is srand(1), the sequence of upstream's never-seeded rand().
+    # ANOGRAPH_HASH_FAMILY selects patches/0003's hash; "upstream" leaves the
+    # authors' hash and draws untouched, and the binary refuses anything else.
+    env = dict(os.environ, ANOGRAPH_SEED=str(config.seed + 1),
+               ANOGRAPH_HASH_FAMILY=config.hash_family)
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(CODE_DIR),
+                            env=env)
 
     print(f"AnoGraph stdout:\n{result.stdout}")
     if result.stderr:
@@ -503,6 +526,7 @@ def main():
                 "subcommand": subcommand,
                 "num_rows": config.num_rows,
                 "num_buckets": config.num_buckets,
+                "hash_family": config.hash_family,
                 "time_window": config.time_window,
                 "edge_threshold": config.edge_threshold,
             },

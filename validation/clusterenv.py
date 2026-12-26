@@ -62,6 +62,19 @@ def private_values(env=None):
     return {v for v in values if v}
 
 
+def scrub(text, env=None):
+    """`text` with every real value replaced: a hostname by its node-N, the rest
+    by <private>. For free text that quotes the cluster (an error message naming
+    the manager), never for fields that identify a run."""
+    if not isinstance(text, str):
+        return text
+    env = env if env is not None else cluster_env()
+    names = aliases(env)
+    for value in sorted(private_values(env), key=len, reverse=True):
+        text = text.replace(value, names.get(value, "<private>"))
+    return text
+
+
 def assert_private(text, where, env=None):
     """Raise if `text`, about to be written to `where`, names the cluster."""
     found = sorted(v for v in private_values(env) if v in text)

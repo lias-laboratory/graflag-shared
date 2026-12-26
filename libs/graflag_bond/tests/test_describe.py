@@ -42,7 +42,7 @@ class DescribeGraph(unittest.TestCase):
     def test_sizes_and_binarized_labels(self):
         self.assertEqual(train.describe_graph(cora_like()), {
             "num_nodes": 4, "num_edges": 3, "num_features": 3,
-            "ground_truth": [0, 1, 0, 1]})
+            "node_ids": [0, 1, 2, 3], "ground_truth": [0, 1, 0, 1]})
 
     def test_plain_ints_for_json(self):
         record = train.describe_graph(cora_like())
@@ -80,7 +80,7 @@ class TheInputIsDescribedBeforeFit(unittest.TestCase):
         writer = mock.Mock()
         model = fit_like_dmgd("bond_dmgd", cora_like(), None, None)
         record = {"num_nodes": 4, "num_edges": 3, "num_features": 3,
-                  "ground_truth": [0, 1, 0, 1]}
+                  "node_ids": [0, 1, 2, 3], "ground_truth": [0, 1, 0, 1]}
         with mock.patch.object(train, "info"):
             train.save_results(model, record, Path("/tmp"), writer, "bond_dmgd",
                                "bond_inj_cora", seed=42)

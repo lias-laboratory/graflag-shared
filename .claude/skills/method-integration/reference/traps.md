@@ -29,6 +29,8 @@ Two consequences worth internalising before reading the list:
 | `graflag copy -s ./methods --dest methods -r` | Copies the directory *into* the destination: `/shared/methods/methods`. | Pass the contents, or use `sync` |
 | No `.dockerignore` on the share | Build still succeeds, at 3.65 GB of context instead of 804 kB. | `graflag copy -s ./.dockerignore --dest .` once |
 | `registry garbage-collect` against a live registry | Deletes blobs the registry still answers `HEAD` for from cache. The next push reports "Layer already exists", uploads nothing, and leaves an image the manager can run and a worker cannot pull. | `graflag clear --apply --gc`, which scales the registry to 0 and back in a `finally` |
+| `registry garbage-collect --delete-untagged` (graflag `clear --gc` before 1.5.0) | An image pushed by Docker's containerd image store is an index listing a platform manifest and an attestation manifest, neither tagged. The flag deletes both under every index. The tag still answers 200 (`docker manifest inspect`, a `HEAD` on the tag), so nothing looks wrong until a node without a local copy fails to pull: `could not fetch content descriptor ... not found`. It happened to every image in a cluster's registry on 2026-12-11. | graflag 1.5.0's `clear --gc` (prunes through indexes, checks every image to its layers before and after). To repair, `docker push` the image again from a node whose local copy has the registry's digest |
+| A method and dataset whose names total more than 33 characters (graflag before 1.5.0) | The experiment `exp__<method>__<dataset>__<time>` is 58 characters or more, and Swarm caps a service name at 63: the run completes and verifies, and its evaluation service `eval__<exp>` is refused ("name must be 63 characters or fewer"). `dyglib_graphmixer` on `snap_btc_otc_inj10` did this. Past 39 characters the run itself is refused. | graflag 1.5.0 or later, which shortens the evaluation's name and refuses an over-long run before building; or a shorter method name |
 
 ## Python
 
@@ -72,6 +74,43 @@ compares it against a method that does hold one out.
 so the scored inputs matched neither training nor test features. Upstream
 draws random features by design; drawing them a *third* time was ours.
 
+**A seed that reaches nothing.** Every method ran at five seeds, and for
+some the seed changed nothing; nothing failed, the five runs simply agreed.
+`anograph`'s C++ draws its hash functions with a `rand()` it never seeds;
+`f_fade`'s `train_graflag.py` called `seed_all()` and then ran upstream's
+`main.py` as a subprocess, which `seed_all()` does not reach (so its runs
+differed even at one seed). Seed every process that draws: pass the seed to a
+binary, and have a Python subprocess call `seed_all()` itself.
+`validation/seed_check.py` hashes the published scores and flags a
+configuration whose seeds all agree, or one seed that gives two results.
+
+**`srand(0)` is `srand(1)`.** glibc treats a zero seed as 1, so a driver that
+calls `srand(seed)` makes seeds 0 and 1 the same run: `midas` did, in all six
+of its configurations. Pass `seed + 1`. (A `rand()` never seeded is also
+`srand(1)`, which is why `anograph`'s seed 0 reproduces upstream's run.)
+
+**A hash mod a power of two.** `anograph` hashes with `(a*x + b) mod 32`,
+`midas` with `mod 1024`. Any odd `a` buckets keys by `x mod 2^k`, so
+different seeds give the same partition. This is upstream's design and is not patched;
+record it in the README so a spread over seeds is read for what it is.
+
+**Threads that add in no fixed order.** With torch 2.14's default 20 CPU
+threads, `f_fade` at one seed on one node gave three different runs: the sums
+differ in the eighth digit and the method's thresholds amplify it. One thread gave identical runs on every node, at 1.3 to 2.4
+times the run time; `f_fade` now defaults to `_THREADS=1` and says so. Repeat a run at
+one seed before trusting a spread over seeds.
+
+**A local check in another method's image.** To save a build, `gady` was
+checked locally on the snapshot track in an image made for a different
+method (torch 2.4; GADY's own image pins torch 1.9). It stopped in its first
+epoch on all three graphs with an infinite generator loss, a hook traced the
+mechanism, and the finding went into the README, the protocol and the
+research record as GADY's behaviour. The same check on `gady_email_dnc`,
+where GADY's own image trains normally (generator loss 18.2 in epoch 1),
+collapsed the same way: the environment, not the method. Run the control a
+known-good dataset gives before explaining a failure, and run a method's
+checks in its own image.
+
 ## The cluster
 
 The first two are facts about the development cluster (`graflag devcluster`:
@@ -86,7 +125,8 @@ what binds first.
   that pulls one keeps its own copy on the same disk. One `--build` can fill
   it outright, and when it does the host's `/tmp` goes with it, so tool output
   comes back empty. `graflag clear` reports what can go; reclaim first with
-  `graflag clear --apply --gc`.
+  `graflag clear --apply --gc` (graflag 1.5.0 or later; see the
+  `--delete-untagged` row above).
 - **`graflag stop -e <exp> --rm` deletes the experiment directory**, not just
   the service. Without `--rm` it leaves the directory alone.
 - **`graflag cleanup` keeps a service** unless the run is diagnosable from

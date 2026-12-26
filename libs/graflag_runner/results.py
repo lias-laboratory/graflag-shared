@@ -95,6 +95,11 @@ class ResultWriter:
             scores: Anomaly scores (list, StreamableArray, or generator)
                    Can be a generator for memory-efficient handling of large arrays
             **kwargs: Additional fields (timestamps, node_ids, edges, etc.)
+                   ``markers``: the reserved values this result uses, a list
+                   holding -1 (a score the method could not assign) and/or -2
+                   (an entity absent at a step). The evaluator drops scores
+                   equal to a declared marker, and only those: without the
+                   declaration a score of -1 or -2 is an ordinary score.
         """
         if result_type not in self.VALID_RESULT_TYPES:
             raise ValueError(
@@ -102,6 +107,15 @@ class ResultWriter:
                 f"Must be one of {self.VALID_RESULT_TYPES}"
             )
         
+        markers = kwargs.pop("markers", None)
+        if markers is not None:
+            if not isinstance(markers, (list, tuple, set)) or any(
+                    isinstance(m, bool) or m not in (-1, -2) for m in markers):
+                raise ValueError(
+                    f"markers may hold only -1 and -2, got {markers!r}")
+            if markers:
+                self.results["markers"] = sorted({int(m) for m in markers})
+
         self.results["result_type"] = result_type
         
         # Wrap raw generators/iterators in StreamableArray

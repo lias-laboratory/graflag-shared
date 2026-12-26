@@ -4,10 +4,16 @@ Metrics and plots used to flatten and filter independently, with different
 rules, so the AUC printed on a plot could disagree with the AUC written to
 ``evaluation.json`` for the same input. Both now go through :func:`prepare_pairs`.
 
-The filtering is explicit rather than inferred. It removes exactly the sentinel
-values defined in ``RESULTS_STANDARD.md`` plus anything non-finite, and reports
-what it dropped so the evaluation can record it instead of silently shrinking
-the sample.
+The filtering is explicit rather than inferred. It removes anything
+non-finite, and the reserved values of ``RESULTS_STANDARD.md`` (-1 unknown,
+-2 inactive) only where the result declares them in its ``markers`` field,
+and reports what it dropped so the evaluation can record it instead of
+silently shrinking the sample.
+
+Markers used to be dropped from every result. A method whose real scores can
+equal -1 or -2 then lost those samples without anything failing: HUGE-GAD on
+Reddit lost two nodes per run, CoLA on Books one, and no method in the library
+writes markers at all. A score is now a score unless its result says otherwise.
 """
 
 import logging
@@ -24,6 +30,26 @@ SENTINEL_INACTIVE = -2.0  # Inactive / unseen at this time step
 SENTINELS = (SENTINEL_UNKNOWN, SENTINEL_INACTIVE)
 
 
+def declared_markers(results: Dict[str, Any]) -> tuple:
+    """The reserved values a results.json declares, as a tuple of floats.
+
+    Absent or empty means none: every finite score is scored. Anything other
+    than a list of -1 and/or -2 is an error, not a guess.
+    """
+    raw = results.get("markers")
+    if raw in (None, []):
+        return ()
+    if not isinstance(raw, (list, tuple)):
+        raise ValueError(f"results.json 'markers' must be a list, got {raw!r}")
+    values = []
+    for v in raw:
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or float(v) not in SENTINELS:
+            raise ValueError(
+                f"results.json 'markers' may hold only -1 and -2, got {v!r}")
+        values.append(float(v))
+    return tuple(sorted(set(values)))
+
+
 @dataclass
 class FilterReport:
     """What :func:`prepare_pairs` removed, so callers can record it."""
@@ -33,6 +59,8 @@ class FilterReport:
     dropped_unknown: int = 0
     dropped_inactive: int = 0
     dropped_non_finite: int = 0
+    # Scores equal to -1 or -2 kept because the result declares no such marker.
+    kept_marker_values: int = 0
 
     @property
     def dropped(self) -> int:
@@ -45,6 +73,7 @@ class FilterReport:
             "dropped_unknown": self.dropped_unknown,
             "dropped_inactive": self.dropped_inactive,
             "dropped_non_finite": self.dropped_non_finite,
+            "kept_marker_values": self.kept_marker_values,
         }
 
 
@@ -75,8 +104,12 @@ def _is_ragged_sequence(arr: Any) -> bool:
     return len(lengths) > 1
 
 
-def prepare_pairs(scores: Any, ground_truth: Any):
-    """Flatten both arrays and drop sentinel / non-finite entries.
+def prepare_pairs(scores: Any, ground_truth: Any, markers=()):
+    """Flatten both arrays and drop non-finite entries and declared markers.
+
+    ``markers`` is what :func:`declared_markers` returns for the result: the
+    reserved values (-1, -2) this result uses. Scores equal to an undeclared
+    one are ordinary scores and are kept.
 
     Returns ``(scores_valid, gt_valid, report)`` as float and int arrays plus a
     :class:`FilterReport`.
@@ -99,9 +132,14 @@ def prepare_pairs(scores: Any, ground_truth: Any):
 
     report = FilterReport(total=int(scores_flat.shape[0]))
 
-    is_unknown = scores_flat == SENTINEL_UNKNOWN
-    is_inactive = scores_flat == SENTINEL_INACTIVE
+    markers = {float(m) for m in markers}
+    unknown_valued = scores_flat == SENTINEL_UNKNOWN
+    inactive_valued = scores_flat == SENTINEL_INACTIVE
+    is_unknown = unknown_valued if SENTINEL_UNKNOWN in markers else np.zeros_like(unknown_valued)
+    is_inactive = inactive_valued if SENTINEL_INACTIVE in markers else np.zeros_like(inactive_valued)
     is_non_finite = ~np.isfinite(scores_flat)
+    report.kept_marker_values = int(np.count_nonzero(
+        (unknown_valued & ~is_unknown) | (inactive_valued & ~is_inactive)))
 
     report.dropped_unknown = int(np.count_nonzero(is_unknown))
     report.dropped_inactive = int(np.count_nonzero(is_inactive))

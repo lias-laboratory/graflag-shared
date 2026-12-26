@@ -1,0 +1,32 @@
+{
+  "name": "fraud_elliptic",
+  "description": "Elliptic: Bitcoin transactions and payment flows over 49 time steps; 4,545 illicit and 42,019 licit of 203,769 nodes, the rest unlabelled.",
+  "source": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+  "license": "Not established; see the Kaggle page",
+  "compatible_methods": [
+    "bond_*",
+    "baselines"
+  ],
+  "format": "CSV: features (no header), classes, edge list",
+  "files": [
+    {
+      "name": "elliptic_txs_classes.csv",
+      "url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_classes.csv.zip",
+      "extract": "zip",
+      "sha256": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493"
+    },
+    {
+      "name": "elliptic_txs_edgelist.csv",
+      "url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_edgelist.csv.zip",
+      "extract": "zip",
+      "sha256": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e"
+    },
+    {
+      "name": "elliptic_txs_features.csv",
+      "url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_features.csv.zip",
+      "extract": "zip",
+      "sha256": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0"
+    }
+  ],
+  "notes": "Read by graflag_runner.load_attributed_graph (libs/graflag_runner/fraud_graphs.py), edges made undirected. Unlabelled nodes stay in the graph and are never scored: a method publishes graflag_runner.evaluated_nodes only. PyTorch Geometric's mirror; the files have the CRC-32s of the Kaggle archive's."
+}

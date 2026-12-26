@@ -40,10 +40,40 @@ identical runs. It was removed rather than left to look meaningful.
 
 ## Datasets
 
-`SUPPORTED_DATASETS=*_snapshot`. The loader wants a snapshot series
-(`acc_graph.npy`) plus a train/test split (`split.npz`); `sta_graph.npy`, the
-static graph, is deliberately not used. Verified end to end on `uci_snapshot`
-(AUC 0.7514).
+`SUPPORTED_DATASETS=*_snapshot,snap_*`. On a `*_snapshot` dataset the loader
+wants a snapshot series (`acc_graph.npy`) plus a train/test split
+(`split.npz`); `sta_graph.npy`, the static graph, is deliberately not used.
+
+On a `snap_*` dataset, the input every snapshot method is to share
+(`datasets/SNAPSHOT_TRACK.md`), `load_track_data()` gets the same two from
+`graflag_runner.track_snapshot_split()`: accumulated snapshots holding every
+edge so far, the injected ones included, and a split whose targets are every
+training edge, each against a random non-edge of its snapshot seeded by
+`_SEED`, then the test part's normal and injected edges. The injected edges
+are already in their snapshots there, so `injected_entries_added_to_adjacency`
+is 0 and `dataset_info.track` records the graph, rate, data seed and the
+file's sha256.
+
+## The injected edges are edges of their snapshot
+
+The `*_snapshot` files (built by `datasets/convert_to_strgnn.py`, and StrGNN's
+own email data) put every normal test edge into the snapshot adjacency
+(`acc_*.npy`) and none of the injected ones. Asking whether a test edge is in
+its own snapshot's adjacency separates the two classes. StrGNN cannot use this: it removes
+the link between the two target nodes from every subgraph it extracts.
+AddGraph can. It scores an edge from the attention embeddings of the snapshot
+that holds the edge, and its margin loss teaches it that edges of the
+adjacency are normal and non-edges are not. In the paper the anomalies are
+edges of the snapshots they are scored in.
+
+So `load_data()` puts each injected test edge (`test_neg`) into the adjacency
+of its snapshot and, in a cumulative series, of every later one
+(`add_injected_edges()`). `dataset_info.injected_entries_added_to_adjacency`
+records how many entries that added: 108 on `uci_snapshot`, for 37 edges. The
+training negatives stay non-edges, as sampled negatives are.
+
+Numbers recorded before 2026-12-05 (`VERIFICATION.md`,
+`validation/results/coverage-final.md`) come from the old behaviour.
 
 ## Scores
 

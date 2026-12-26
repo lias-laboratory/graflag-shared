@@ -65,6 +65,48 @@ would exit 0 on no match and produce a binary that scores the repository's own
 DARPA copy instead of the mounted dataset — the same number every run, for the
 wrong reason.
 
+## What the seed changes
+
+The seed reaches the driver as `srand()`, and `srand(seed + 1)` since
+2026-12-03. Before, it was `srand(seed)`, and glibc reads `srand(0)` as
+`srand(1)`, so seeds 0 and 1 were the same run.
+
+What `rand()` then draws is less random than it looks. Each sketch row
+hashes a key `k` (an edge, or a node for the relational and filtering cores'
+node sketches) to `(k * p1 + p2) mod 1024` (`src/CountMinSketch.hpp:47-48,82`),
+with `p1 = rand() + 1`, and 1024 is a power of two. An odd `p1` is invertible
+mod 1024, so the row buckets keys by `k mod 1024`, whatever `p1` and `p2` are;
+an even `p1` buckets them more coarsely, each of its buckets a union of the
+odd row's. A count-min sketch answers with the minimum over its rows, and a
+coarser bucket never holds less, so **a sketch with at least one odd row
+answers exactly as `k mod 1024` would**, and its other row and the seed no
+longer matter.
+
+The seed therefore decides little more than which hash families have no odd
+row. The normal core draws one family (edge); the relational and filtering
+cores draw three (edge, source, destination), in that order, two rows each:
+
+| Seed | `srand` | edge | source | destination |
+|---|---|---|---|---|
+| 0 | 1 | even, even | even, odd | even, odd |
+| 1 | 2 | odd, odd | even, odd | even, odd |
+| 2 | 3 | odd, odd | even, odd | even, odd |
+| 3 | 4 | even, odd | even, even | odd, odd |
+| 4 | 5 | even, odd | odd, odd | even, odd |
+
+The filtering core writes scores back into its sketches (`ConditionalMerge`),
+which breaks the minimum argument there.
+
+**With 1021 columns the seed does draw a different sketch**, though not for
+the obvious reason. `Hash()` computes
+`(k * p1 + p2) % c` in 32-bit `int`, with `p1` up to 2^31, so the product
+wraps modulo 2^32 for almost every key. At `c = 1024`, a divisor of 2^32, the
+wrap changes nothing and an odd `p1` gives the split `k mod 1024`. At
+`c = 1021` it does not divide out, and the split depends on `p1`: simulated
+on the ids of DARPA and ISCX, every draw gave a different one. A prime `c`
+alone would not do it (AnoGraph's 31 buckets show that, in its README); the
+wrap does.
+
 ## DARPA is 60% anomalous
 
 `anograph_darpa` carries 2,737,209 anomalous edges out of 4,554,344 — **60.10%**.

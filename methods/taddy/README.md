@@ -65,6 +65,21 @@ cached in the container at
 `data/percent/<dataset>_<train_per>_<anomaly_per>.pkl` and reused when the same
 two ratios come round again.
 
+### The snapshot track
+
+The `snap_<graph>_inj<rate>` datasets (`datasets/SNAPSHOT_TRACK.md`) are the
+input every snapshot method is to share: one edge stream per graph and rate,
+already cleaned, cut into snapshots and injected, by TADDY's own cleaning and
+generator with two corrections. On one of them (`graflag_runner.is_track()`)
+this script skips its preprocessing and `anomaly_generation` and writes
+upstream's pickle straight from `edges.csv` (`track_pickle()`): each
+snapshot's edges and labels, and `headtail` from the training snapshots.
+`_ANOMALY_PER` and `_TRAIN_PER` take the track's values, since the track
+fixes both; `dataset_info.track` records the graph, rate, data seed and the
+file's sha256. TADDY builds each snapshot's adjacency from that snapshot's
+rows, injected ones included, on either input. `tests/test_taddy_track.py`
+checks the pickle against the track.
+
 ## Scores
 
 `result_type` is `TEMPORAL_EDGE_ANOMALY_SCORES`: one list of scores per test

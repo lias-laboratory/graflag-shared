@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import io
 import json
 import shutil
@@ -304,6 +305,32 @@ class DownloaderTests(unittest.TestCase):
         self.assertEqual(produced, [])
         self.assertEqual((d / "out.csv").read_bytes(), b"pre-existing")
 
+    def test_built_outputs_need_no_upstream_fetch(self):
+        """Outputs present: the build will not run, so its input is not fetched.
+
+        The snapshot track is built off the cluster and copied to the share,
+        where digg's raw file is absent; fetching snap_digg_* must not
+        download it.
+        """
+        _write_dataset(self.tmp, "base3", {
+            "name": "base3",
+            "files": [{"name": "raw.csv", "url": f"{self.base}/raw.csv"}],
+        })
+        d = _write_dataset(self.tmp, "derived3", {
+            "name": "derived3",
+            "derived": True,
+            "derived_from": "base3",
+            "files": [],
+            "build": {"command": ["false"], "produces": ["out.csv"]},
+        })
+        (d / "out.csv").write_bytes(b"built elsewhere")
+        self.assertEqual(fetch(d, verbose=False), [])
+        self.assertFalse((self.tmp / "base3" / "raw.csv").exists())
+        # --force rebuilds, so it fetches the input again.
+        with self.assertRaises(DatasetNotReadyError):
+            fetch(d, force=True, verbose=False)  # the build is `false`
+        self.assertTrue((self.tmp / "base3" / "raw.csv").exists())
+
     def test_build_step_failure_raises(self):
         _write_dataset(self.tmp, "base3", {
             "name": "base3",
@@ -487,3 +514,67 @@ class ResidentFileVerification(unittest.TestCase):
         meta["files"][0].pop("sha256")
         (d / "metadata.json").write_text(json.dumps(meta))
         self.assertEqual(corrupt_files(d), [])
+
+
+class PinnedChecksums(unittest.TestCase):
+    """sha256 pins the resident file; archive_checksum pins the download.
+
+    For an extracted entry sha256 used to be checked against the archive at
+    download and against the extracted file by corrupt_files(), so no value
+    passed both: an extracted file could not be pinned at all.
+    """
+
+    MEMBER = b"1 2 100\n3 4 200\n"   # the one member of /single.zip
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="graflag-data-pin-"))
+        self.srv = _ServerThread()
+        self.base = self.srv.__enter__()
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.addCleanup(self.srv.__exit__, None, None, None)
+        self.archive = FIXTURES["/single.zip"]
+
+    def _ds(self, name, **entry):
+        e = {"name": "only.edges", "url": f"{self.base}/single.zip", "extract": "zip"}
+        e.update(entry)
+        return _write_dataset(self.tmp, name, {"name": name, "files": [e]})
+
+    def test_sha256_of_an_extracted_entry_pins_the_extracted_file(self):
+        from graflag_data.downloader import corrupt_files
+        d = self._ds("pin_member", sha256=hashlib.sha256(self.MEMBER).hexdigest())
+        fetch(d, verbose=False)
+        self.assertEqual((d / "only.edges").read_bytes(), self.MEMBER)
+        self.assertEqual(corrupt_files(d), [])     # download and verify agree
+
+    def test_the_archive_hash_given_as_sha256_is_refused_and_nothing_stays(self):
+        d = self._ds("pin_archive", sha256=hashlib.sha256(self.archive).hexdigest())
+        with self.assertRaises(DatasetNotReadyError):
+            fetch(d, verbose=False)
+        self.assertFalse((d / "only.edges").exists())
+        self.assertFalse(is_ready(d))
+
+    def test_archive_checksum_accepts_zenodo_md5(self):
+        d = self._ds("md5_ok", archive_checksum="md5:" + hashlib.md5(self.archive).hexdigest(),
+                     sha256=hashlib.sha256(self.MEMBER).hexdigest())
+        fetch(d, verbose=False)
+        self.assertTrue(is_ready(d))
+
+    def test_a_wrong_archive_checksum_stops_before_extraction(self):
+        d = self._ds("md5_bad", archive_checksum="md5:" + "0" * 32)
+        with self.assertRaises(DatasetNotReadyError):
+            fetch(d, verbose=False)
+        self.assertFalse((d / "only.edges").exists())
+        self.assertEqual([p.name for p in d.iterdir()], ["metadata.json"])   # no temp file left
+
+    def test_an_unknown_checksum_algorithm_is_refused(self):
+        d = self._ds("crc", archive_checksum="crc32:deadbeef")
+        with self.assertRaises(DatasetNotReadyError):
+            fetch(d, verbose=False)
+        self.assertFalse((d / "only.edges").exists())
+
+    def test_a_plain_download_still_checks_its_sha256(self):
+        d = _write_dataset(self.tmp, "raw_bad", {"name": "raw_bad", "files": [
+            {"name": "data.csv", "url": f"{self.base}/raw.csv", "sha256": "0" * 64}]})
+        with self.assertRaises(DatasetNotReadyError):
+            fetch(d, verbose=False)
+        self.assertFalse((d / "data.csv").exists())

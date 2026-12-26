@@ -1,3 +1,0 @@
-# Raw campaign records name the cluster's machines, so they stay in private/;
-# validation/clusterenv.py writes the scrubbed copies that are tracked.
-private/

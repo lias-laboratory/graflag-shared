@@ -1,0 +1,31 @@
+{
+  "name": "snap_btc_alpha_inj10",
+  "description": "btc_alpha as one edge stream in 14 snapshots of 1000 edges, with 712 anomalous edges injected into its test half (10% of its normal test edges); the dynamic snapshot track's shared input.",
+  "source": "https://snap.stanford.edu/data/soc-sign-bitcoin-alpha.html",
+  "license": "SNAP research license (see source page)",
+  "format": "CSV: src,dst,time,snapshot,label (edges.csv); build record (track.json)",
+  "derived": true,
+  "derived_from": "btc_alpha",
+  "files": [],
+  "build": {
+    "command": [
+      "python3",
+      "../build_snapshot_track.py",
+      "--graph",
+      "btc_alpha",
+      "--raw",
+      "../btc_alpha/soc-sign-bitcoinalpha.csv",
+      "--rate",
+      "0.1",
+      "--seed",
+      "0",
+      "--out",
+      "."
+    ],
+    "produces": [
+      "edges.csv",
+      "track.json"
+    ]
+  },
+  "notes": "Built by ../build_snapshot_track.py; see ../SNAPSHOT_TRACK.md. The build needs scikit-learn where it runs. The files on the share were built with numpy 1.26.4, scipy 1.17.0 and scikit-learn 1.7.2: edges.csv sha256 33089daa0f3b6b3f2face4e4748e54b54e7c80cd79c5af1b12e687423e541610."
+}

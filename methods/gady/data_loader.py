@@ -20,6 +20,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+
 
 # Dataset configuration: maps GraFlag dataset names to GADY internal names and file patterns
 DATASET_CONFIG = {
@@ -101,6 +103,39 @@ def setup_data_directories(data_path: Path, dataset_name: str):
     print(f'[OK] Data directories ready\n')
 
 
+# The graphs upstream's get_data_settings (utils/utils.py) knows; any other
+# name falls off its if/elif chain with UnboundLocalError.
+UPSTREAM_GRAPHS = ('uci', 'btc_otc', 'btc_alpha', 'email_dnc')
+
+
+def write_track_data(track, dataset_name: str, anomaly_per: float):
+    """Write the files prepare_data.py would, from a snapshot-track dataset.
+
+    The track (datasets/SNAPSHOT_TRACK.md in graflag-shared) is already
+    cleaned, split and injected, so upstream's preprocessDataset and
+    anomaly_generation are not run. Their output format is kept: rows
+    ``[u, i, ts, label, idx]`` with ``label`` 1 for a normal edge and 0 for
+    an injected one (get_data flips it back), ``idx`` numbering the edges of
+    the whole stream from 1, and node ids from 1 as in upstream's raw files
+    (the track numbers them from 0). Training is the track's training
+    snapshots, test the rest; node features are zeros, as upstream writes.
+    """
+    if dataset_name not in UPSTREAM_GRAPHS:
+        raise ValueError(f"GADY's upstream code knows {', '.join(UPSTREAM_GRAPHS)}; "
+                         f"the track's graph {dataset_name!r} is not one of them")
+    for directory in ('data', 'pos_features', 'results', 'log'):
+        os.makedirs(directory, exist_ok=True)
+    n = len(track['src'])
+    rows = np.column_stack([track['src'] + 1, track['dst'] + 1, track['time'],
+                            1 - track['label'], np.arange(1, n + 1)]).astype(np.int64)
+    train = track['train']
+    np.save(f'data/{dataset_name}{anomaly_per}train.npy', rows[train])
+    np.save(f'data/{dataset_name}{anomaly_per}test.npy', rows[~train])
+    np.save(f'data/ml_{dataset_name}_node.npy', np.zeros((int(track['info']['nodes']) + 1, 172)))
+    print(f'[OK] Snapshot track written for GADY: {int(train.sum())} training and '
+          f'{int((~train).sum())} test edges, {int(track["label"].sum())} injected')
+
+
 def run_prepare_data(dataset_name: str, anomaly_per: float = 0.1, 
                      train_per: float = 0.7, batch_size: int = 200):
     """
@@ -110,7 +145,8 @@ def run_prepare_data(dataset_name: str, anomaly_per: float = 0.1,
     - data/{dataset}.csv - preprocessed edge list
     - data/{dataset}{anomaly_per}train.npy - training data with labels
     - data/{dataset}{anomaly_per}test.npy - test data with injected anomalies
-    - data/ml_{dataset}_node.npy - node features (random 172-dim)
+    - data/ml_{dataset}_node.npy - node features: 172 zeros per node (upstream's
+      `rand_feat` is np.zeros)
     
     Args:
         dataset_name: Dataset name (uci, btc_alpha, email_dnc)
@@ -199,7 +235,8 @@ def run_preproc_positional_features(dataset_name: str, anomaly_per: float = 0.1,
 
 def ensure_data_ready(data_path: Path, dataset_name: str, 
                       anomaly_per: float = 0.1, train_per: float = 0.7,
-                      batch_size: int = 200, r_dim: int = 4, gpu: int = 0):
+                      batch_size: int = 200, r_dim: int = 4, gpu: int = 0,
+                      track=None):
     """
     Ensure all data is ready for GADY training.
     
@@ -217,11 +254,15 @@ def ensure_data_ready(data_path: Path, dataset_name: str,
         r_dim: Positional feature dimension
         gpu: GPU index
     """
-    # Step 1: Setup directories
-    setup_data_directories(data_path, dataset_name)
-    
-    # Step 2: Prepare data with anomaly injection
-    run_prepare_data(dataset_name, anomaly_per, train_per, batch_size)
+    if track is not None:
+        # Steps 1 and 2 from the snapshot track instead of the raw file.
+        write_track_data(track, dataset_name, anomaly_per)
+    else:
+        # Step 1: Setup directories
+        setup_data_directories(data_path, dataset_name)
+
+        # Step 2: Prepare data with anomaly injection
+        run_prepare_data(dataset_name, anomaly_per, train_per, batch_size)
     
     # Step 3: Compute positional features
     run_preproc_positional_features(dataset_name, anomaly_per, r_dim, batch_size, gpu)

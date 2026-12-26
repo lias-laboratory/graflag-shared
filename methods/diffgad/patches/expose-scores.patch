@@ -16,6 +16,11 @@ records where that trial sits among them.
 Stored on self rather than widened into the return tuple, so the call sites
 are untouched.
 
+It also keeps every timestep's AUC and the mean of the 500 score vectors,
+for the label-free configuration (_SELECT=mean_over_timesteps in
+train_graflag.py), which publishes that mean: a score chosen without looking
+at a label, beside upstream's.
+
 Nothing about what the method computes changes. The selection rule is still
 upstream's -- argmax over the AUCs it printed, measured against the test
 labels -- and README.md says plainly what that means for the published number.
@@ -23,7 +28,7 @@ labels -- and README.md says plainly what that means for the published number.
 Generated with `git diff` against the tree SOURCE_REF pins, not written by hand.
 
 diff --git a/DiffGAD.py b/DiffGAD.py
-index b0568e2..aa6745d 100644
+index b0568e2..6b9bc52 100644
 --- a/DiffGAD.py
 +++ b/DiffGAD.py
 @@ -113,6 +113,7 @@ class DiffGAD(BaseTransform):
@@ -50,12 +55,14 @@ index b0568e2..aa6745d 100644
  
              print("timestep:{},pyg_AUC: {:.4f}, pyg_AP: {:.4f}, pyg_Recall: {:.4f}, AUPRC: {:.4f}".format(i, pyg_auc, pyg_ap, pyg_rec, auc(r, p)))                      
  
-@@ -335,5 +338,8 @@ class DiffGAD(BaseTransform):
+@@ -335,5 +338,10 @@ class DiffGAD(BaseTransform):
          this_ap = np.max(ap)
          this_rec = np.max(rec)
          this_auprc = np.max(auprc)
 +        self.selected_timestep = int(np.argmax(auc_pygod))
 +        self.selected_scores = scores_per_t[self.selected_timestep]
 +        self.selected_auc = float(auc_pygod[self.selected_timestep])
++        self.auc_by_timestep = [float(a) for a in auc_pygod]
++        self.mean_scores = np.mean(np.stack(scores_per_t), axis=0)
          return this_auc, this_ap, this_rec, this_auprc
  

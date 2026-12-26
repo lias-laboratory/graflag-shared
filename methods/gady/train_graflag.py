@@ -31,8 +31,13 @@ import torch
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from graflag_runner import (
-    ResultWriter, device, info, params, paths, seed_all, upstream, warning,
+    ResultWriter, device, info, is_track, load_track, params, paths, seed_all,
+    upstream, warning,
 )
+from epoch_rule import SELECTIONS, EpochRule, TimeBudget
+
+# The run's clock for _TIME_BUDGET_S: data preparation and positional features count.
+STARTED = time.monotonic()
 
 # The GADY clone. upstream() anchors on this file's directory and raises if the
 # checkout is missing, instead of failing later with an unexplained ImportError.
@@ -98,6 +103,11 @@ class Config:
     n_runs: int = 1
     lr: float = 0.0001
     patience: int = 5
+    # Which epoch's scores are published (epoch_rule.py): upstream's best
+    # test AP with early stopping, or the last of n_epoch, reading no label.
+    select: str = 'test_labels'
+    # Seconds of running time, last_epoch only (epoch_rule.TimeBudget); 0 is none.
+    time_budget_s: float = 0.0
     seed: int = 142
     gpu: int = 0
 
@@ -443,11 +453,16 @@ def run_gady_training(args, logger, writer):
         d_optimizer = torch.optim.Adam(disc_params, lr=args.lr_d)
         g_optimizer = torch.optim.Adam(discriminator.Generator.parameters(), lr=args.lr_g)
 
-        early_stopper = EarlyStopMonitor(max_round=args.patience)
+        # Upstream's rule (best test AP, early stopping on it) or the
+        # label-free one, and a replay of upstream's in either case.
+        rule = EpochRule(args.select, EarlyStopMonitor(max_round=args.patience))
+        budget = TimeBudget(args.time_budget_s, STARTED)
+        stopped_by = 'epochs'
 
         run_auc, run_ap, run_scores = -1.0, -1.0, None
 
         for epoch in range(args.n_epoch):
+            budget.start_epoch()
             logger.info(f'Epoch {epoch + 1}/{args.n_epoch}')
 
             # V and R accumulate over an epoch; starting the next one on the
@@ -598,19 +613,31 @@ def run_gady_training(args, logger, writer):
                 metrics['g_loss'] = float(np.mean(g_losses)) if g_losses else float('nan')
             writer.spot("training", **metrics)
 
-            # The published scores come from the checkpoint the early stopper
-            # selects on, so `graflag evaluate` and the summary below describe
-            # the same epoch. Reporting a maximum taken from a different epoch
+            # The published scores come from the epoch the rule keeps, so
+            # `graflag evaluate` and the summary below describe the same
+            # epoch: the best test AP under test_labels, the last under
+            # last_epoch. Reporting a maximum taken from a different epoch
             # than the scores would make results.json and the summary disagree.
-            if scores is not None and test_ap > run_ap:
+            keep, stop = rule.after_epoch(test_ap, test_auc, scored=scores is not None)
+            if keep:
                 run_ap, run_auc = test_ap, test_auc
                 run_scores = (scores, labels, edges_out, ts_out)
 
-            if early_stopper.early_stop_check(test_ap):
+            budget.end_epoch()
+            if stop:
+                stopped_by = 'early_stopping'
                 logger.info(f'Early stopping at epoch {epoch + 1}')
                 break
+            if epoch + 1 < args.n_epoch and not budget.room_for_another():
+                # Label-free runs only: the last completed epoch is published.
+                stopped_by = 'time_budget'
+                logger.info(f'Stopping after epoch {epoch + 1}: another would not fit in '
+                            f'_TIME_BUDGET_S={args.time_budget_s:.0f}')
+                break
 
-        all_results.append({'run': run_idx, 'auc': run_auc, 'ap': run_ap})
+        all_results.append({'run': run_idx, 'auc': run_auc, 'ap': run_ap,
+                            'epochs': epoch + 1, 'stopped_by': stopped_by,
+                            'selection': rule.record(), **budget.record()})
         logger.info(f'Run {run_idx + 1} - AUC: {run_auc:.4f}, AP: {run_ap:.4f}')
 
         if run_scores is not None and run_ap >= best_ap:
@@ -651,9 +678,27 @@ def main():
 
     run = paths()
     config = Config(**params(Config))
+    if config.select not in SELECTIONS:
+        raise ValueError(f"_SELECT must be one of {', '.join(SELECTIONS)}, got {config.select!r}")
+    if config.select == 'last_epoch' and config.n_runs != 1:
+        # Across runs upstream keeps the best AP too; a label-free choice
+        # among runs is not defined here, so it is refused, not improvised.
+        raise ValueError(f"_SELECT=last_epoch takes _N_RUNS=1, got {config.n_runs}")
+    if config.time_budget_s and config.select != 'last_epoch':
+        # Upstream's rule runs as published; a budget would change when it stops.
+        raise ValueError(f"_TIME_BUDGET_S applies to _SELECT=last_epoch only, not {config.select!r}")
+    TimeBudget(config.time_budget_s, STARTED)   # refuses a negative budget before the preparation
     # The dataset name comes from the mount, not from a parameter: GraFlag
-    # sets DATA, and the folder `gady_uci` is what GADY knows as `uci`.
-    config.data = get_dataset_name_from_path(run.data)
+    # sets DATA, and the folder `gady_uci` is what GADY knows as `uci`. On a
+    # snapshot-track dataset (snap_uci_inj10) it is the track's graph, and the
+    # track fixes the anomaly rate and the split: _ANOMALY_PER takes its rate,
+    # and _TRAIN_PER plays no part (the training snapshots are the training part).
+    track = load_track(run.data) if is_track(run.data) else None
+    if track is not None:
+        config.data = track['info']['graph']
+        config.anomaly_per = float(track['info']['rate'])
+    else:
+        config.data = get_dataset_name_from_path(run.data)
     warn_about_inert_params(config)
 
     info(f'Dataset: {config.data} (from {run.data})')
@@ -676,6 +721,7 @@ def main():
             batch_size=config.bs,
             r_dim=config.r_dim,
             gpu=config.gpu,
+            track=track,
         )
 
         results = run_gady_training(config, logger, writer)
@@ -714,6 +760,9 @@ def main():
                     "scored_split": "test",
                     "scored_samples": len(results['scores']),
                     "n_anomalies": sum(results['labels']),
+                    "input": "snapshot track" if track is not None else "prepare_data.py",
+                    **({"track": {k: track['info'][k] for k in ('graph', 'rate', 'data_seed', 'edges_sha256')}}
+                       if track is not None else {}),
                 },
                 # best_auc and mean_auc are upstream's statistic: the mean of
                 # per-batch AUCs over consecutive batches of `bs` test edges
@@ -725,12 +774,23 @@ def main():
                 "auc_batch_size": int(config.bs),
                 "training_info": {
                     "n_runs": config.n_runs,
-                    "best_auc": float(results['best_auc']),
-                    "best_ap": float(results['best_ap']),
+                    "select": config.select,
+                    # The published epoch's AUC and AP: the best test AP's
+                    # epoch under test_labels (hence the names), the last
+                    # under last_epoch.
+                    **({"best_auc": float(results['best_auc']),
+                        "best_ap": float(results['best_ap'])}
+                       if config.select == 'test_labels' else
+                       {"test_auc": float(results['best_auc']),
+                        "test_ap": float(results['best_ap'])}),
                     "mean_auc": float(results['mean_auc']),
                     "std_auc": float(results['std_auc']),
                     "mean_ap": float(results['mean_ap']),
                     "std_ap": float(results['std_ap']),
+                    # Upstream's rule replayed per run, under keys
+                    # graflag verify does not match (epoch_rule.py).
+                    "runs": [{k: v for k, v in r.items() if k not in ('auc', 'ap')}
+                             for r in results['all_runs']],
                 },
             },
         )

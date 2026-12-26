@@ -20,7 +20,7 @@ from pathlib import Path
 # metadata fields the runner owns.
 
 # Import graflag_runner utilities
-from graflag_runner import ResultWriter, seed_all
+from graflag_runner import ResultWriter, evaluated_nodes, load_attributed_graph, seed_all
 from graflag_runner import info, warning, error
 
 # Import PyGOD
@@ -74,8 +74,11 @@ def load_graph_data(data_dir):
 
     info(f"Loading dataset: {dataset_name} from {data_dir}")
 
-    # Load data using PyGOD's load_data
-    data = load_data(dataset_name, cache_dir=data_dir)
+    # The fraud graphs are not PyGOD's: its load_data would try to download them.
+    if dataset_name.startswith("fraud_"):
+        data = load_attributed_graph(data_dir)
+    else:
+        data = load_data(dataset_name, cache_dir=data_dir)
     info(f"Graph: {data.num_nodes} nodes, {data.num_edges} edges, {data.num_features} features")
     
     return data
@@ -146,12 +149,15 @@ def describe_graph(data) -> dict:
     and 11,060. Everything published about the input is taken from here
     instead, labels included.
     """
-    labels = data.y.cpu() if hasattr(data.y, "cpu") else data.y
+    node_ids, truth = evaluated_nodes(data)
     return {
         "num_nodes": int(data.num_nodes),
         "num_edges": int(data.num_edges),
         "num_features": int(data.num_features),
-        "ground_truth": [1 if label != 0 else 0 for label in labels],
+        # The nodes whose scores are published: all of them, or the labelled
+        # ones of a graph that labels only some.
+        "node_ids": node_ids.tolist(),
+        "ground_truth": truth.tolist(),
     }
 
 
@@ -218,6 +224,10 @@ def save_results(model, graph, exp_dir, writer, method_name, dataset_name,
 
     # Get anomaly scores
     scores = model.decision_score_
+    if len(scores) != graph["num_nodes"]:
+        raise ValueError(f"{len(scores)} scores for {graph['num_nodes']} nodes")
+    node_ids = graph["node_ids"]
+    scores = scores[node_ids]
 
     # `graph` is describe_graph()'s record, taken before fit(): labels
     # binarized, 0 = normal and any non-zero = anomaly.
@@ -228,7 +238,7 @@ def save_results(model, graph, exp_dir, writer, method_name, dataset_name,
         result_type="NODE_ANOMALY_SCORES",
         scores=scores.tolist(),
         ground_truth=ground_truth,
-        node_ids=list(range(len(scores)))
+        node_ids=node_ids
     )
 
     # Get detector info
@@ -263,7 +273,8 @@ def save_results(model, graph, exp_dir, writer, method_name, dataset_name,
                 "num_anomalies": sum(ground_truth),
                 # PyGOD's detectors fit on the graph they score: every node,
                 # the BOND protocol.
-                "scored_split": "all_nodes",
+                "scored_split": ("all_nodes" if len(node_ids) == graph["num_nodes"]
+                                 else "labelled_nodes"),
                 "scored_samples": len(scores),
                 # What the detector was given differs from the file only for
                 # the detectors in DEDUPLICATE_EDGES, and then says by how much.

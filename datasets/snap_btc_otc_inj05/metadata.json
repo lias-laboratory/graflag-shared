@@ -1,0 +1,31 @@
+{
+  "name": "snap_btc_otc_inj05",
+  "description": "btc_otc as one edge stream in 11 snapshots of 2000 edges, with 574 anomalous edges injected into its test half (5% of its normal test edges); the dynamic snapshot track's shared input.",
+  "source": "https://snap.stanford.edu/data/soc-sign-bitcoin-otc.html",
+  "license": "SNAP research license (see source page)",
+  "format": "CSV: src,dst,time,snapshot,label (edges.csv); build record (track.json)",
+  "derived": true,
+  "derived_from": "btc_otc",
+  "files": [],
+  "build": {
+    "command": [
+      "python3",
+      "../build_snapshot_track.py",
+      "--graph",
+      "btc_otc",
+      "--raw",
+      "../btc_otc/soc-sign-bitcoinotc.csv",
+      "--rate",
+      "0.05",
+      "--seed",
+      "0",
+      "--out",
+      "."
+    ],
+    "produces": [
+      "edges.csv",
+      "track.json"
+    ]
+  },
+  "notes": "Built by ../build_snapshot_track.py; see ../SNAPSHOT_TRACK.md. The build needs scikit-learn where it runs. The files on the share were built with numpy 1.26.4, scipy 1.17.0 and scikit-learn 1.7.2: edges.csv sha256 fe281cdc8029973ce62f36a55af63d71789dd1acc5d95fcafce6b19c4512ded0."
+}

@@ -24,7 +24,10 @@ from pathlib import Path
 from graflag.config import GraflagConfig as Config
 from graflag.ssh import SSHManager
 
-from clusterenv import alias, aliases, assert_private
+from clusterenv import alias, aliases, assert_private, cluster_env, scrub
+
+# Messages that may quote the cluster (a lost connection names the manager).
+FREE_TEXT = ("run_error", "status_error")
 
 PROBE = r'''
 import datetime, json, os, subprocess, sys
@@ -165,12 +168,16 @@ def main() -> int:
         raise SystemExit(f"[ERROR] probe failed: {result.stderr}")
     remote = json.loads(result.stdout)
 
-    names_of = aliases()
+    env = cluster_env()
+    names_of = aliases(env)
     table = []
     for e in entries:
         row = dict(e)
         row.update(remote.get(e.get("experiment"), {}))
         row["node"] = alias(row.get("node"), names_of)
+        for key in FREE_TEXT:
+            if key in row:
+                row[key] = scrub(row[key], env)
         table.append(row)
     text = json.dumps(table, indent=1, sort_keys=True)
     assert_private(text, args.out)

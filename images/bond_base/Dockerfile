@@ -53,6 +53,16 @@ RUN pip install --no-cache-dir --break-system-packages \
 RUN pip install --no-cache-dir --break-system-packages \
     git+https://github.com/pygod-team/pygod.git@c84dccafa9bf587cd03cfd3e89b9be7a8f3337e8
 
+# Local fixes to the installed PyGOD, one file per fix in patches/, each
+# saying what it changes and why. They are a layer of their own, after every
+# install above, so that adding one reuses the cached layers instead of
+# reinstalling torch and PyG at whatever versions are current: those are not
+# pinned, and a rebuild from scratch would move all seventeen detectors onto
+# new packages. git apply exits non-zero on a patch that does not apply.
+COPY images/bond_base/patches/ /patches/
+RUN cd "$(python3 -c 'import os, pygod; print(os.path.dirname(pygod.__path__[0]))')" && \
+    git apply --verbose /patches/*.patch && rm -rf /patches
+
 WORKDIR /app
 
 # Install your custom libraries

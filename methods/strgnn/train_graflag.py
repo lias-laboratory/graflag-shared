@@ -17,8 +17,8 @@ import torch
 import torch.optim as optim
 
 from graflag_runner import (
-    ResultWriter, device, info, params, paths, seed_all, snapshot_files,
-    split_test_edges, upstream,
+    ResultWriter, device, info, is_track, load_track, params, paths, seed_all,
+    snapshot_files, split_test_edges, track_snapshot_split, upstream,
 )
 
 # The StrGNN clone. upstream() anchors on this file's directory, so the
@@ -106,6 +106,31 @@ def load_strgnn_data(data_path):
     return net, None
 
 
+def track_inputs(track, window, seed):
+    """StrGNN's net and split from a snapshot-track dataset.
+
+    graflag_runner.track_snapshot_split() builds upstream's two inputs from
+    the track's one stream (datasets/SNAPSHOT_TRACK.md in graflag-shared):
+    accumulated snapshots, as upstream's acc_*.npy, holding the injected
+    edges like any other; training edges against as many random non-edges
+    of their snapshot, upstream's own sample_neg scheme, seeded by _SEED;
+    the test part's normal and injected edges.
+
+    Training targets start at window - 1, the first snapshot whose window
+    (snapshots id-window+1..id, dyn_links2subgraphs) holds no snapshot
+    before 0. Upstream's sample_dyn starts one later, at window, which
+    leaves btc_otc (5 training snapshots) nothing to train on at the
+    default window of 5. _TEST_RATIO plays no part: the track fixes the split.
+    """
+    if window < 1:
+        raise ValueError(f"window {window}: StrGNN needs at least one snapshot per target")
+    snapshots, split = track_snapshot_split(track, first_target=window - 1, seed=seed)
+    net = np.empty(len(snapshots), dtype=object)
+    for k, snapshot in enumerate(snapshots):
+        net[k] = snapshot
+    return net, split
+
+
 def generate_split(net, test_ratio, window_size):
     """Generate train/test split from graph snapshots."""
     from util_functions import sample_neg
@@ -182,7 +207,13 @@ def main():
 
     # Load data
     print("\nLoading data...")
-    net, split_data = load_strgnn_data(run.data)
+    track = load_track(run.data) if is_track(run.data) else None
+    if track is not None:
+        net, split_data = track_inputs(track, config['window'], config['seed'])
+        print(f"Snapshot track {run.data.name}: {len(net)} accumulated snapshots, "
+              f"{track['info']['injected_edges']} injected edges")
+    else:
+        net, split_data = load_strgnn_data(run.data)
 
     # From the clone that upstream() put on sys.path. `cmd_args` is the
     # namespace upstream builds at import time; the block below fills it
@@ -201,8 +232,9 @@ def main():
         test_pos = split_data['test_pos']
         test_neg = split_data['test_neg']
 
-        # Handle (2, N) vs (N, 2) format - ensure we have (N, 2)
-        if train_pos.shape[0] == 2 and len(train_pos.shape) == 2:
+        # Handle (2, N) vs (N, 2) format - ensure we have (N, 2). The track's
+        # split is built (N, 2) and would be transposed here at N == 2.
+        if track is None and train_pos.shape[0] == 2 and len(train_pos.shape) == 2:
             train_pos = train_pos.T
             train_neg = train_neg.T
             test_pos = test_pos.T
@@ -422,6 +454,9 @@ def main():
                 "test_edges": len(test_pos) + len(test_neg),
                 "scored_split": "test",
                 "scored_samples": len(all_scores),
+                "input": ("snapshot track" if track is not None else "acc_*.npy and its split"),
+                **({"track": {k: track['info'][k] for k in ('graph', 'rate', 'data_seed', 'edges_sha256')}}
+                   if track is not None else {}),
             },
             "training_info": {
                 "best_auc": float(best_auc),

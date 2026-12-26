@@ -1,0 +1,23 @@
+Keep the score vector TAM computes, and the AUC it prints for it.
+
+After each truncation, train.py averages every model's local affinity so far
+into a node score, 1 - min-max(affinity), prints its AUC, and keeps nothing.
+The patch saves the last truncation's vector and that AUC after the loop.
+GraFlag publishes the scores the method computed, and `graflag verify` checks
+them against the AUC upstream measured. Nothing TAM computes changes.
+
+Generated with `git diff` against the tree seed.patch leaves.
+
+diff --git a/train.py b/train.py
+index ea9d203..21c797e 100644
+--- a/train.py
++++ b/train.py
+@@ -220,3 +220,8 @@ with tqdm(total=args.num_epoch) as pbar:
+ 
+     end = time.time()
+     print(end - start)
++
++# GraFlag: keep the last truncation's score vector and the AUC printed for it.
++np.save('graflag_scores.npy', score)
++with open('graflag_auc.txt', 'w') as f:
++    f.write(repr(float(auc)))

@@ -41,19 +41,25 @@ class AgreesWithTheEvaluator(unittest.TestCase):
             self.skipTest(f"graflag_evaluator not importable: {exc}")
         self.prepare_pairs = prepare_pairs
 
-    def assert_agrees(self, scores, truth):
-        _, _, report = self.prepare_pairs(scores, truth)
-        mine = checks._summarise_pairs(scores, truth)
+    def assert_agrees(self, scores, truth, markers=None):
+        from graflag_evaluator.preprocessing import declared_markers
+        declared = declared_markers({"markers": markers})
+        _, _, report = self.prepare_pairs(scores, truth, declared)
+        mine = checks._summarise_pairs(scores, truth, markers)
         self.assertEqual(mine["kept"], report.kept, "kept count differs")
         self.assertEqual(mine["dropped_unknown"], report.dropped_unknown)
         self.assertEqual(mine["dropped_inactive"], report.dropped_inactive)
         self.assertEqual(mine["dropped_non_finite"], report.dropped_non_finite)
+        self.assertEqual(mine["kept_marker_values"], report.kept_marker_values)
 
     def test_a_plain_column(self):
         self.assert_agrees([0.1, 0.9, 0.4, 0.7], [0, 1, 0, 1])
 
-    def test_the_two_sentinels_are_dropped_the_same_way(self):
-        self.assert_agrees([0.1, -1.0, 0.4, -2.0, 0.7], [0, 1, 0, 1, 1])
+    def test_the_two_sentinels_are_treated_the_same_way(self):
+        # Undeclared, each declared alone, both declared.
+        for markers in (None, [-1], [-2], [-1, -2]):
+            with self.subTest(markers=markers):
+                self.assert_agrees([0.1, -1.0, 0.4, -2.0, 0.7], [0, 1, 0, 1, 1], markers)
 
     def test_non_finite_scores_are_dropped_the_same_way(self):
         self.assert_agrees([0.1, float("nan"), float("inf"), 0.7],

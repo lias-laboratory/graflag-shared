@@ -1,0 +1,31 @@
+{
+  "name": "snap_digg_inj01",
+  "description": "digg as one edge stream in 14 snapshots of 6000 edges, with 431 anomalous edges injected into its test half (1% of its normal test edges); the dynamic snapshot track's shared input.",
+  "source": "http://konect.cc/networks/munmun_digg_reply/",
+  "license": "CC BY-SA 4.0 (KONECT)",
+  "format": "CSV: src,dst,time,snapshot,label (edges.csv); build record (track.json)",
+  "derived": true,
+  "derived_from": "digg",
+  "files": [],
+  "build": {
+    "command": [
+      "python3",
+      "../build_snapshot_track.py",
+      "--graph",
+      "digg",
+      "--raw",
+      "../digg/digg",
+      "--rate",
+      "0.01",
+      "--seed",
+      "0",
+      "--out",
+      "."
+    ],
+    "produces": [
+      "edges.csv",
+      "track.json"
+    ]
+  },
+  "notes": "Built by ../build_snapshot_track.py; see ../SNAPSHOT_TRACK.md. The build needs scikit-learn where it runs. The files on the share were built with numpy 1.26.4, scipy 1.17.0 and scikit-learn 1.7.2: edges.csv sha256 9489936961ff7da4f187844bb20902fd544e5d533dc476e34b0ff04a4df88b83."
+}

@@ -1,0 +1,23 @@
+Let train.py see the GPU the container is given.
+
+Upstream sets CUDA_VISIBLE_DEVICES to 3 at import, the fourth GPU of the
+authors' machine. A GraFlag service sees exactly one GPU, device 0, so with
+that line torch.cuda.is_available() is False. TAM then fails, because its model
+loop appends models only when CUDA is available, and the first training step
+indexes an empty list. Removing the line lets torch use the GPU Swarm gives the
+service. `device_ids = [3]` is left in place: nothing reads it.
+
+Generated with `git diff` against the tree SOURCE_REF pins.
+
+diff --git a/train.py b/train.py
+index 4a97efa..0c752de 100644
+--- a/train.py
++++ b/train.py
+@@ -9,7 +9,6 @@ import argparse
+ from tqdm import tqdm
+ import time
+ 
+-os.environ["CUDA_VISIBLE_DEVICES"] = ','.join(map(str, [3]))
+ os.environ["KMP_DUPLICATE_LnIB_OK"] = "TRUE"
+ device_ids = [3]
+ # Set argument

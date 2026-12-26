@@ -189,6 +189,19 @@ and RARE's are not computed over the same positives: on `bond_inj_cora` that
 is 70 against 138. `--params TASK=all-anomaly` evaluates RARE against the
 `bond_*` labels.
 
+**The labels do not reach the scores.** At the pinned commit the pipeline
+does read them before the search: `_load_or_generate_embeddings()` samples
+and embeds a neighbourhood around every true anomaly (`anom_embs`). Those
+embeddings are cached and never read again; the starting-node detection and
+the beam search use only the tree-sampled ones. The sampler's draws come
+from Python's `random`, which `run()` reseeds, with NumPy and torch, before
+the beam search, and nothing in between draws from it. The per-batch
+statistics computed against the labels go to logs and callbacks only. So
+`_TASK` changes which positives the published scores are measured against,
+not the scores.
+
+That was read from the code.
+
 **Unverified nodes tie at 0.** Only verified anchors receive a score, and
 every other node scores exactly 0, so below the verified set the ranking is a
 tie. On Cora every verified anchor also scored the same value (0.9993 or

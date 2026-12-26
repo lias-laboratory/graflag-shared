@@ -83,7 +83,7 @@ only way either becomes visible.
 
 | Method | Dataset | Status | AUC-ROC | AUC-PR | Note |
 |---|---|---|---|---|---|
-| `addgraph` | `email_snapshot` | completed | 0.8143 | 0.0304 | reimplementation, not the cited repository; `NUM_EPOCHS=2` |
+| `addgraph` | `email_snapshot` | completed | 0.8143 | 0.0304 | reimplementation, not the cited repository; `NUM_EPOCHS=2`; before the 2026-12-05 fix that puts the injected test edges into the adjacency (its README) |
 | `anograph` | `anograph_iscx` | completed | 0.9480 | 0.5230 | upstream's binary, reproduced exactly (see below) |
 | `dynwalk` | `email_snapshot` | completed | 0.8378 | 0.0030 | reimplementation, not the cited repository; `EPOCHS=2` |
 | `example` | `email_snapshot` | completed | 0.4812 | 0.0008 | `EPOCHS=2`; placeholder random scores over the held-out half (18,837 edges, 10 anomalous), `graflag verify` 0 failed, 0 warned |
@@ -478,7 +478,16 @@ Same configuration and seed, replayed with `graflag run --from-config`
 | StrGNN | GPU | 10 (6 recorded with their node: 3 on node-2, 2 on node-3, 1 on node-1) | differ by up to 0.62 | 0.8963 to 0.9088 |
 | DiffGAD | GPU | 2 | differ by up to 0.047 | 0.6743 |
 
-The randomness of these six methods is seeded through GraFlag. What is left
+The randomness of five of these methods is seeded through GraFlag. AnoGraph's
+was not reached by the seed at all: its hash functions came from a `rand()`
+upstream never seeds, the same in every run, so its replays agree for that
+reason (2026-12-03: `methods/anograph/patches/0002-seed-hash-functions.patch`
+now seeds it, with the default seed 0 drawing upstream's own hash functions).
+F-FADE, not replayed here, ran upstream's `main.py` unseeded in a subprocess;
+since the same date it is seeded there and runs single-threaded, because with
+torch's 20 CPU threads runs at one seed differ
+(`methods/f_fade/README.md`). `validation/seed_check.py` now finds such cases
+from the published scores. What is left
 is GPU floating point, and for StrGNN training amplifies it: runs on the same
 node differ as much as runs on different nodes, and a StrGNN number from a GPU
 is one draw from a band about 0.013 wide (`methods/strgnn/README.md`;

@@ -1,0 +1,27 @@
+{
+  "name": "snap_mooc",
+  "description": "MOOC from JODIE (students' actions on the units of a MOOC over about one month) as one interaction stream in 14 snapshots, every interaction kept, labelled by JODIE's state_label (the student's last action before dropping out); the snapshot track's organic regime.",
+  "source": "https://snap.stanford.edu/jodie/",
+  "license": "CC BY 4.0",
+  "format": "CSV: src,dst,time,snapshot,label (edges.csv); build record (track.json)",
+  "derived": true,
+  "derived_from": "jodie_mooc",
+  "files": [],
+  "build": {
+    "command": [
+      "python3",
+      "../build_organic_track.py",
+      "--graph",
+      "mooc",
+      "--raw",
+      "../jodie_mooc/mooc.csv",
+      "--out",
+      "."
+    ],
+    "produces": [
+      "edges.csv",
+      "track.json"
+    ]
+  },
+  "notes": "Built by ../build_organic_track.py (pure Python); see ../SNAPSHOT_TRACK.md, 'The organic regime'. Pairs repeat, so graflag_runner.load_track reads it only for an adapter that passes repeated_pairs=True. Its time column is in whole seconds (time_unit_s 1). The files on the share were built with ../build_organic_track.py: edges.csv sha256 3e8cbdffd7cc909ca816ef79a9930d98916e724123d5ad1b72dc25e69e85bc32."
+}

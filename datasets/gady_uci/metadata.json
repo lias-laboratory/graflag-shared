@@ -1,0 +1,23 @@
+{
+  "name": "gady_uci",
+  "description": "UC Irvine message network, as the raw file GADY's own prepare_data.py reads: GADY injects its anomalies and splits it itself.",
+  "source_repo": "https://github.com/mufeng-74/GADY",
+  "compatible_methods": [
+    "gady"
+  ],
+  "derived": true,
+  "derived_from": "uci",
+  "format": "Space-separated: source target weight timestamp (KONECT out.opsahl-ucsocial)",
+  "files": [],
+  "build": {
+    "command": [
+      "cp",
+      "../uci/uci",
+      "uci"
+    ],
+    "produces": [
+      "uci"
+    ]
+  },
+  "notes": "A copy of ../uci/uci; nothing is downloaded beyond what the uci dataset fetches."
+}

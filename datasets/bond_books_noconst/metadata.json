@@ -1,0 +1,18 @@
+{
+  "name": "bond_books_noconst",
+  "description": "bond_books without its one constant node feature (column 15, 193,978 on every node); a sensitivity variant, not a benchmark graph.",
+  "source": "https://github.com/pygod-team/pygod",
+  "source_repo": "https://github.com/pygod-team/data",
+  "compatible_methods": [
+    "bond_*"
+  ],
+  "format": "PyTorch-Geometric Data object (.pt)",
+  "derived": true,
+  "derived_from": "bond_books",
+  "files": [],
+  "build": {
+    "command": ["python3", "build.py"],
+    "produces": ["bond_books_noconst.pt"]
+  },
+  "notes": "Built by build.py from ../bond_books/bond_books.pt; needs torch and torch_geometric where it runs."
+}

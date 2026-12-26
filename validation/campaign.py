@@ -20,7 +20,10 @@ experiment created since the campaign began, with no outcome recorded, whose
 method, dataset, device and parameters match a pending job is waited for,
 evaluated and verified as that job's run (`adopted` in its row) instead of
 being launched a second time. If the share cannot be scanned for them, resume
-refuses to start rather than risk duplicates.
+refuses to start rather than risk duplicates. "Since the campaign began" is the
+earliest experiment --out records; --since STAMP (an experiment name's
+YYYYmmdd_HHMMSS) sets it when --out records none yet, as when a driver is
+restarted before its first job has ended.
 
 Creating <out>.drain (or --drain FILE) makes the workers take no new job and
 exit once their current one has ended, for a restart that leaves nothing behind.
@@ -29,6 +32,11 @@ JOBS.json is a list of objects:
 
     {"method": "bond_dominant", "dataset": "bond_inj_cora",
      "params": {"SEED": 1}, "gpu": true, "build": true, "repeat": 1}
+
+"gpu": true reserves the node's one GPU, which also keeps the run alone on
+its node. "exclusive": true (graflag run --exclusive) instead reserves more
+than half of a node's CPUs, so a CPU method runs alone without holding a GPU;
+the key is passed to graflag only when a job sets it.
 
 or, to replay a finished experiment through the CLI exactly as a user would
 (`graflag run --from-config`), with "from_config" naming a local copy of its
@@ -40,8 +48,11 @@ service_config.json:
 Every job goes through the public client API (`graflag.core.GraFlag`), the
 same calls `graflag run`, `graflag evaluate` and `graflag verify` make, with
 `follow=False` so that several run at once. Jobs that share an image (the
-seventeen `bond_*` methods share `bond_base`) wait for the first of them to
-build it. Each finished job appends one JSON line to --out with its outcome;
+seventeen `bond_*` methods share `bond_base`, and every job of one method its
+image) wait for the first of them to build it: until that run's service
+exists, which Swarm creates only once the image is built and pushed, not
+until the run ends. (They used to wait for the whole first run: a 4 h first
+run of a method held every other worker that had taken one of its jobs.) Each finished job appends one JSON line to --out with its outcome;
 `collect.py` later joins those lines with what the experiments wrote on the
 share. A job that fails is recorded with its error and the campaign goes on:
 the point is to know which methods run, not to stop at the first that does
@@ -156,7 +167,8 @@ def resource_limit(gf, name: str):
     The kernel's OOM killer ends a run with SIGKILL (exit 137) and leaves no
     traceback, so status.json is read first. A run stopped on purpose ends
     "stopped", not "failed", so a 137 here is the kernel. Otherwise the
-    method's log names the allocator that gave up.
+    method's log, or the end of the output the runner saved, names the
+    allocator that gave up.
 
     A node can also run out of memory without the OOM killer firing: it
     thrashes until its Docker agent misses the manager's heartbeat, and Swarm
@@ -173,6 +185,15 @@ def resource_limit(gf, name: str):
     if "exit code 137" in str(status.get("error", "")):
         return "host_memory"
     text = "\n".join(gf.get_logs(name, tail=80) or [])
+    # The service's log can lack the end of the run when it is read: a
+    # MemoryError missing from it was recorded as a plain failure. The runner's saved output is complete
+    # once the run has failed, so its end is read as well.
+    try:
+        saved = gf.ssh.read_file(gf.config.remote_shared_dir,
+                                 f"experiments/{name}/method_output.txt") or ""
+    except Exception:
+        saved = ""
+    text += "\n" + "\n".join(saved.splitlines()[-80:])
     if any(s in text for s in GPU_OOM):
         return "gpu_memory"
     if any(s in text for s in HOST_OOM):
@@ -222,6 +243,7 @@ for d in sorted(glob.glob(os.path.join(root, "experiments", "exp__*"))):
     env = cfg.get("env_contents") or {}
     print(json.dumps({"name": name, "method": cfg.get("method_name"),
                       "dataset": cfg.get("dataset"), "gpu": cfg.get("gpu_required"),
+                      "exclusive": cfg.get("exclusive"),
                       "tag": cfg.get("tag"), "status": st.get("status"),
                       "status_ts": st.get("timestamp"),
                       "env": {k: v for k, v in env.items() if k.startswith("_")}}))
@@ -259,6 +281,8 @@ def match_adoptions(jobs: list, candidates: list, known: set) -> int:
                 continue
             if bool(c.get("gpu")) != bool(job.get("gpu", True)):
                 continue
+            if bool(c.get("exclusive")) != bool(job.get("exclusive")):
+                continue
             if (c.get("tag") or "latest") != job.get("tag", "latest"):
                 continue
             if any(str((c.get("env") or {}).get("_" + k)) != str(v) for k, v in params.items()):
@@ -287,6 +311,34 @@ def wait_terminal(gf, name: str, poll_s: float, limit_s: float) -> str:
             return status
         time.sleep(poll_s)
     raise RuntimeError(f"{name} did not end within the wait cap")
+
+
+class DeployWatch(threading.Thread):
+    """Call `callback` once the run's Swarm service exists.
+
+    graflag run creates the service only after the image is built and pushed,
+    so from then on the method's other jobs can use the image. Polls with its
+    own GraFlag instance, like Watchdog; stops when `done` is set (the run
+    ended, and the worker calls the callback itself) or after max_polls."""
+
+    def __init__(self, make_gf, name: str, callback, poll_s: float = 30.0, max_polls: int = 20000):
+        super().__init__(daemon=True)
+        self.make_gf, self.name, self.callback = make_gf, name, callback
+        self.poll_s, self.max_polls = min(poll_s, 15.0), max_polls
+        self.done = threading.Event()
+
+    def run(self):
+        gf = None
+        for _ in range(self.max_polls):
+            try:
+                gf = gf or self.make_gf()
+                if gf.docker.service_exists(self.name):
+                    self.callback()
+                    return
+            except Exception:
+                gf = None
+            if self.done.wait(self.poll_s):
+                return
 
 
 class Watchdog(threading.Thread):
@@ -373,10 +425,12 @@ def replay(config: str, path: str, log: Path, row: dict) -> str:
 
 def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
             logdir: Path = Path("."), limit_s: float = 0, make_gf=None,
-            poll_s: float = 30.0) -> dict:
+            poll_s: float = 30.0, on_deployed=None) -> dict:
     row = {"method": job["method"], "dataset": job["dataset"],
            "params": job.get("params") or {}, "gpu": job.get("gpu", True),
            "build": build, "label": job.get("label", "")}
+    if job.get("exclusive"):
+        row["exclusive"] = True
     limit_s = float(job.get("timeout_s") or limit_s or 0)
     if limit_s:
         row["timeout_s"] = limit_s
@@ -394,7 +448,13 @@ def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
         row["experiment"] = name
         if adopt:
             row["adopted"] = True
-        dog = None
+        dog, deployed = None, None
+        if on_deployed is not None:
+            if adopt:
+                on_deployed()          # an adopted run's image exists already
+            elif make_gf is not None:
+                deployed = DeployWatch(make_gf, name, on_deployed, poll_s=poll_s)
+                deployed.start()
         if limit_s and make_gf is not None:
             since = epoch(adopt.get("status_ts")) if adopt and adopt.get("status") == "running" else None
             dog = Watchdog(make_gf, name, limit_s, poll_s=poll_s, running_since=since)
@@ -408,12 +468,16 @@ def run_job(gf: GraFlag, job: dict, build: bool, config: str = "",
             else:
                 gf.run(job["method"], job["dataset"], build=build,
                        gpu=job.get("gpu", True), method_params=row["params"] or None,
-                       exp_name=name, follow=False, tag=job.get("tag", "latest"))
+                       exp_name=name, follow=False, tag=job.get("tag", "latest"),
+                       # Only when asked: a graflag older than --exclusive refuses the keyword.
+                       **({"exclusive": True} if job.get("exclusive") else {}))
                 row["run_ok"] = True
         except Exception as exc:  # recorded, not raised: see the module docstring
             row["run_ok"] = False
             row["run_error"] = f"{type(exc).__name__}: {exc}"
         finally:
+            if deployed is not None:
+                deployed.done.set()
             if dog is not None:
                 dog.done.set()
                 dog.join(timeout=5)
@@ -475,6 +539,9 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true",
                     help="skip jobs --out already records an outcome for, and adopt "
                          "their runs still on the cluster")
+    ap.add_argument("--since", default=None,
+                    help="with --resume: adopt runs named at or after this YYYYmmdd_HHMMSS "
+                         "stamp, for a campaign whose --out records no experiment yet")
     ap.add_argument("--drain", default=None,
                     help="when this file exists, take no new job (default: OUT.drain)")
     ap.add_argument("--poll-s", type=float, default=30.0, help=argparse.SUPPRESS)
@@ -536,6 +603,10 @@ def main() -> int:
                  if r.get("skipped") or r.get("status") in TERMINAL}
         stamps = [r["experiment"].rsplit("__", 1)[-1] for r in rows
                   if r.get("experiment") and STAMP.fullmatch(r["experiment"].rsplit("__", 1)[-1])]
+        if args.since:
+            if not STAMP.fullmatch(args.since):
+                raise SystemExit(f"[ERROR] --since {args.since!r} is not a YYYYmmdd_HHMMSS stamp")
+            stamps.append(args.since)
         if expanded and stamps:
             gf0 = gf0 or make_gf()
             try:
@@ -608,7 +679,8 @@ def main() -> int:
             try:
                 row = run_job(gf, job, build, config=args.config,
                               logdir=out.parent, limit_s=args.timeout_s,
-                              make_gf=make_gf, poll_s=args.poll_s)
+                              make_gf=make_gf, poll_s=args.poll_s,
+                              on_deployed=builders[key].set if build else None)
             except Exception:
                 row = {"method": job["method"], "dataset": job["dataset"],
                        "run_ok": False, "run_error": traceback.format_exc()}

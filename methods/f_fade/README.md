@@ -77,6 +77,20 @@ installs a current CPU build. The operations F-FADE uses are stable across that
 gap, but this is a substitution rather than the authors' declared environment,
 and a number from it should be read with that in mind.
 
+## The seed reaches main.py
+
+Upstream's `main.py` is a separate interpreter, and it draws from Python's
+`random` and from torch's weight initialisation. The subprocess therefore seeds
+itself (`random`, NumPy, torch, and `PYTHONHASHSEED` through the environment)
+and then runs `main.py` unchanged as `__main__`.
+
+torch's multithreaded CPU kernels do not add in a fixed order, so the seed alone
+does not make a run reproducible. `_THREADS=1` is the default:
+`train_graflag.py` sets `OMP_NUM_THREADS` and `MKL_NUM_THREADS` for upstream's
+process, and a seed then reproduces a run. Run times are therefore
+single-threaded; `_THREADS=0` leaves torch its default, faster and not
+reproducible.
+
 ## CPU only
 
 `_GPU=-1`. F-FADE trains a small embedding online rather than a GPU model and

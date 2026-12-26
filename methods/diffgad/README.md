@@ -73,12 +73,34 @@ number, and not its best trial. `training_info.trial_auc_roc` records all 20
 maxima and `published_trial` which one was published, so a reader can compute
 upstream's summary and see where the published trial sits in it.
 
+## A label-free configuration
+
+`_SELECT=mean_over_timesteps` publishes the mean of the 500 per-timestep score
+vectors of the last trial instead of the one with the highest AUC. It looks at
+no label, so its AUC is a measurement rather than an upper bound. The training,
+the 20 trials and the 500 timesteps are exactly upstream's; only the choice of
+which computed scores to publish differs, and that choice is GraFlag's, not the
+authors'. Each timestep is a noise level (the latent is noised to level t, then
+denoised in `_SAMPLE_STEPS` steps and decoded), so there is no final step that
+a sampler would naturally output; averaging the 500 picks none of them.
+
+The same run records, for its published trial, the timestep and AUC upstream's
+rule would have chosen (`label_selected_timestep`, `label_selected_roc`) and
+the AUC at every timestep (`roc_by_timestep`), so the selection gain is
+measured on one training rather than across two. Those keys avoid the substring
+`auc` on purpose: `graflag verify` accepts a run when any scalar `*auc*` value
+in the summary matches the evaluator, and the label-selected AUC must not be
+the value a wrong score vector gets checked against.
+
+The rule was fixed on 2026-12-03, before any run with it.
+
 ## The patch
 
-`patches/expose-scores.patch` adds five lines to `sample()` -- a list, an
-append, and three assignments onto `self` (the selected timestep, its scores
-and the AUC upstream measured for them) -- and one to `forward()`, which keeps
-the 20 per-trial AUCs before they become a tensor. Upstream keeps only
+`patches/expose-scores.patch` adds seven lines to `sample()` -- a list, an
+append, three assignments onto `self` (the selected timestep, its scores and
+the AUC upstream measured for them), and two for the label-free configuration
+(every timestep's AUC, and the mean of the 500 score vectors) -- and one to
+`forward()`, which keeps the 20 per-trial AUCs before they become a tensor. Upstream keeps only
 `np.max` of the metrics and discards every score vector behind them; GraFlag
 publishes the scores a method computed rather than recomputing them.
 

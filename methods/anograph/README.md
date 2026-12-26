@@ -60,6 +60,70 @@ there is as quiet as everywhere else in this codebase — the binary runs, print
 its timings, and leaves nothing behind. `mkdir -p ../results` first. The
 container has always created it; only a manual run is exposed.
 
+## The seed reaches the hash functions
+
+Upstream draws its count-min hash functions with `rand()` (`hcms.cpp:19-20,
+33-34`) and never calls `srand`, so before 2026-12-03 every run drew the same
+ones whatever `_SEED` said.
+`patches/0002-seed-hash-functions.patch` seeds `rand()` from
+`ANOGRAPH_SEED`, which `train_graflag.py` sets to `_SEED + 1`. Besides the
+missing includes, it is the only change to upstream's code that a default run
+executes; `patches/0003` (below) is inert unless `_HASH_FAMILY=universal`.
+
+The offset is there because glibc reads `srand(0)` as `srand(1)`: handing the
+binary the seed itself would make seeds 0 and 1 the same run. And a `rand()`
+never seeded gives the sequence `srand(1)` gives (C standard, 7.22.2.2), so
+seed 0, now the default instead of 42, draws exactly the hash functions
+upstream's own run draws, and the comparison above still holds score for
+score.
+
+### What the seed changes: less than a random sketch
+
+The hash family is `hash(x) = (a*x + b) mod buckets` (`hcms.cpp:19-20,41-44`),
+with `a` drawn from 1 to 31 and `b` from 0 to 31, and `buckets` is 32, a power
+of two. When `a` is odd it is invertible mod 32, so the row puts node `x` in
+the bucket of `x mod 32`: every odd `a` gives the same partition of the nodes,
+and `a` and `b` only relabel its buckets. An even `a = 2^k * m` partitions by
+`x mod 2^(5-k)`, a coarser one. So the seed does not draw a random partition
+of the nodes; per row it draws how many trailing zero bits `a` has, and a row
+with an odd `a` buckets by node id whatever the seed.
+
+A prime number of buckets does not change this: with 31 buckets every `a` is
+invertible mod 31, so every row of every seed puts node `x` in the bucket of
+`x mod 31`, relabelled.
+
+### A hash family that draws a split per seed (not upstream's)
+
+`patches/0003-universal-hash-family.patch` adds `_HASH_FAMILY=universal`:
+the bucket becomes `((a*x + b) mod P) mod 32` with `P = 2^31 - 1`, `a` drawn
+from 1 to `P - 1` and `b` from 0 to `P - 1`, in 64-bit arithmetic. That is the
+Carter-Wegman family, under which each seed draws its own split of the node
+ids and every bucket is used. It is GraFlag's change to the method, for
+sensitivity runs only: the default, `_HASH_FAMILY=upstream`, leaves the
+authors' hash and draws untouched, and any other value stops the binary
+(exit 2) rather than falling back to either family.
+
+Checked before any cluster run, on builds with and without the patch:
+
+- At the default, all four algorithms at two seeds wrote score files
+  byte-identical to the unpatched binary, on a uniform and on a heavy-tailed
+  synthetic stream, and the hash put ids 0 to 29,999 in the same buckets at
+  seven seeds.
+- Under `universal`, 10 sketch rows (five seeds, two rows) gave 10 different
+  splits, none of them `x mod 32`, the fullest bucket within 1.4% of an even
+  share. Upstream's draws at the same seeds gave 3 splits, half of them
+  `x mod 32`, and a fullest bucket of up to four times its share.
+
+That second line is more than a lost bucket. The two `anograph*` algorithms
+draw a new sketch for every time window and score the window by the density
+of the sketch's densest block. When both rows of a window's sketch draw an
+even `a`, the same edges are squeezed into a quarter, an eighth or fewer of
+the cells, and the block is denser for a reason that has nothing to do with
+the graph. On a synthetic stream of uniform edges with two anomalous windows,
+upstream's hash scored the normal windows 75, 150 or 300 by that draw alone,
+so several outranked the anomalous windows' 103; under the universal family
+every normal window scored 75 and both anomalous ones 103.
+
 ## The sketch is 32 buckets, not 1024
 
 `_NUM_BUCKETS` was `1024` in this `.env`, a number with no upstream provenance:

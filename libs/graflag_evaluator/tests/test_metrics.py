@@ -11,11 +11,14 @@ import unittest
 import numpy as np
 
 from graflag_evaluator.metrics import compute_classification_metrics as compute
-from graflag_evaluator.preprocessing import prepare_pairs
+from graflag_evaluator.preprocessing import declared_markers, prepare_pairs
+
+BOTH = (-1.0, -2.0)  # a result that declares both reserved values
 
 
 class SentinelAndNonFiniteFiltering(unittest.TestCase):
-    """RESULTS_STANDARD.md defines -1 as unknown and -2 as inactive."""
+    """RESULTS_STANDARD.md defines -1 as unknown and -2 as inactive, dropped
+    where a result declares them."""
 
     def test_negative_scores_are_evaluated_not_discarded(self):
         """Regression: a heuristic keyed on max<=1 discarded every sample.
@@ -35,7 +38,7 @@ class SentinelAndNonFiniteFiltering(unittest.TestCase):
         """Regression: with any score > 1 the old mask was `> -2`, keeping -1."""
         scores = np.array([5.0, 3.0, -1.0, -2.0, 4.0, 0.5])
         gt = np.array([1, 0, 1, 0, 1, 0])
-        r = compute(scores, gt)
+        r = compute(scores, gt, markers=BOTH)
 
         self.assertEqual(r["filtering"]["dropped_unknown"], 1)
         self.assertEqual(r["filtering"]["dropped_inactive"], 1)
@@ -44,14 +47,14 @@ class SentinelAndNonFiniteFiltering(unittest.TestCase):
     def test_sentinels_removed_when_scores_are_probabilities(self):
         scores = np.array([0.1, 0.9, -1.0, 0.4, -2.0, 0.8])
         gt = np.array([0, 1, 1, 0, 0, 1])
-        r = compute(scores, gt)
+        r = compute(scores, gt, markers=BOTH)
         self.assertEqual(r["num_samples"], 4)
 
     def test_one_nan_does_not_change_treatment_of_other_values(self):
         """Regression: np.max returning nan flipped the branch for the whole array."""
         scores = np.array([0.1, 0.9, np.nan, -1.0, 0.7, 0.2])
         gt = np.array([0, 1, 0, 1, 1, 0])
-        r = compute(scores, gt)
+        r = compute(scores, gt, markers=BOTH)
 
         self.assertEqual(r["filtering"]["dropped_non_finite"], 1)
         self.assertEqual(r["filtering"]["dropped_unknown"], 1)
@@ -67,9 +70,66 @@ class SentinelAndNonFiniteFiltering(unittest.TestCase):
     def test_filtering_is_reported_not_silent(self):
         scores = np.array([0.1, -1.0, 0.9, -2.0])
         gt = np.array([0, 1, 1, 0])
-        r = compute(scores, gt)
+        r = compute(scores, gt, markers=BOTH)
         self.assertEqual(r["filtering"]["total"], 4)
         self.assertEqual(r["filtering"]["kept"], 2)
+
+
+class UndeclaredMarkersAreScores(unittest.TestCase):
+    """A -1 or -2 is a marker only where the result declares it.
+
+    Every result used to lose its scores equal to -1 or -2. No method in the
+    library writes markers, so the samples lost were real: HUGE-GAD on Reddit
+    lost two nodes per run (its own AUC counts them, so verify flagged the
+    mismatch), CoLA on Books one. Values asserted below are counted by hand.
+    """
+
+    def test_undeclared_values_are_kept_and_counted(self):
+        # positives 0.9 and -1; negatives 0.5 and -2. Pairs: 0.9 beats both
+        # negatives, -1 beats -2 only: 3 of 4 -> 0.75.
+        scores = np.array([0.9, 0.5, -1.0, -2.0])
+        gt = np.array([1, 0, 1, 0])
+        r = compute(scores, gt)
+        self.assertEqual(r["num_samples"], 4)
+        self.assertEqual(r["filtering"]["dropped_unknown"], 0)
+        self.assertEqual(r["filtering"]["dropped_inactive"], 0)
+        self.assertEqual(r["filtering"]["kept_marker_values"], 2)
+        self.assertAlmostEqual(r["auc_roc"], 0.75, places=12)
+
+    def test_declaring_one_marker_keeps_the_other(self):
+        # -1 declared and dropped; -2 kept. Left: positive 0.9 against
+        # negatives 0.5 and -2: 2 of 2 -> 1.0.
+        scores = np.array([0.9, 0.5, -1.0, -2.0])
+        gt = np.array([1, 0, 1, 0])
+        r = compute(scores, gt, markers=(-1.0,))
+        self.assertEqual(r["filtering"]["dropped_unknown"], 1)
+        self.assertEqual(r["filtering"]["dropped_inactive"], 0)
+        self.assertEqual(r["filtering"]["kept_marker_values"], 1)
+        self.assertEqual(r["num_samples"], 3)
+        self.assertEqual(r["auc_roc"], 1.0)
+
+    def test_non_finite_is_dropped_whatever_is_declared(self):
+        r = compute(np.array([0.9, np.nan, 0.1]), np.array([1, 0, 0]))
+        self.assertEqual(r["filtering"]["dropped_non_finite"], 1)
+        self.assertEqual(r["num_samples"], 2)
+
+
+class DeclaredMarkersField(unittest.TestCase):
+    """results.json 'markers' is read strictly: a bad declaration is an error."""
+
+    def test_absent_or_empty_declares_nothing(self):
+        self.assertEqual(declared_markers({}), ())
+        self.assertEqual(declared_markers({"markers": []}), ())
+        self.assertEqual(declared_markers({"markers": None}), ())
+
+    def test_valid_declarations(self):
+        self.assertEqual(declared_markers({"markers": [-2, -1]}), (-2.0, -1.0))
+        self.assertEqual(declared_markers({"markers": [-1]}), (-1.0,))
+
+    def test_anything_else_raises(self):
+        for bad in ([0], [-3], ["-1"], [True], -1, "both"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                declared_markers({"markers": bad})
 
 
 class AtKMetrics(unittest.TestCase):
@@ -195,7 +255,7 @@ class DegenerateInputs(unittest.TestCase):
         self.assertEqual(r["num_anomalies"], 0)
 
     def test_all_samples_filtered_out_is_distinguishable_from_single_class(self):
-        r = compute(np.array([-1.0, -2.0]), np.array([0, 1]))
+        r = compute(np.array([-1.0, -2.0]), np.array([0, 1]), markers=BOTH)
         self.assertEqual(set(r), self.EXPECTED_KEYS)
         self.assertEqual(r["num_samples"], 0)
         self.assertEqual(r["filtering"]["kept"], 0)

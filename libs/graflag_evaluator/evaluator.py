@@ -8,6 +8,7 @@ from typing import Dict, Any, Optional
 import logging
 
 from .metrics import MetricCalculator
+from .preprocessing import declared_markers
 from .plots import PlotGenerator
 
 logger = logging.getLogger(__name__)
@@ -57,6 +58,9 @@ class Evaluator:
             self.results = json.load(f)
         
         self.result_type = self.results.get("result_type")
+        # Reserved values (-1, -2) this result declares; none means every
+        # finite score is scored. An invalid declaration stops here.
+        self.markers = declared_markers(self.results)
         if not self.result_type:
             raise ValueError("result_type not found in results.json")
 
@@ -145,6 +149,7 @@ class Evaluator:
             "edges": self.results.get("edges"),
             "node_ids": self.results.get("node_ids"),
             "graph_ids": self.results.get("graph_ids"),
+            "markers": self.markers,
         }
         
         # Compute metrics
@@ -168,17 +173,17 @@ class Evaluator:
 
         # ROC curve
         roc_path = self.eval_dir / "roc_curve.png"
-        PlotGenerator.plot_roc_curve(scores, ground_truth, roc_path,
+        PlotGenerator.plot_roc_curve(scores, ground_truth, roc_path, markers=self.markers,
                                      title=f"ROC Curve - {self.experiment_path.name}")
 
         # PR curve
         pr_path = self.eval_dir / "pr_curve.png"
-        PlotGenerator.plot_pr_curve(scores, ground_truth, pr_path,
+        PlotGenerator.plot_pr_curve(scores, ground_truth, pr_path, markers=self.markers,
                                    title=f"PR Curve - {self.experiment_path.name}")
 
         # Score distribution
         dist_path = self.eval_dir / "score_distribution.png"
-        PlotGenerator.plot_score_distribution(scores, ground_truth, dist_path,
+        PlotGenerator.plot_score_distribution(scores, ground_truth, dist_path, markers=self.markers,
                                              title=f"Score Distribution - {self.experiment_path.name}")
 
         # Spot curves from spot files (generates separate files)

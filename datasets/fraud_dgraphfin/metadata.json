@@ -1,0 +1,18 @@
+{
+  "name": "fraud_dgraphfin",
+  "description": "DGraph-Fin: users of a lending platform and their emergency contacts; 15,509 fraudsters and 1,210,092 normal users of 3,700,550 nodes, the rest background users without a label.",
+  "source": "https://dgraph.xinye.com/",
+  "license": "The publisher's terms: non-commercial, by agreement (site offline since at least 2026-10-27)",
+  "compatible_methods": [
+    "bond_*",
+    "baselines"
+  ],
+  "format": "NumPy .npz: x, y, edge_index, edge_type, edge_timestamp, masks",
+  "files": [
+    {
+      "name": "dgraphfin.npz",
+      "sha256": "95470dab2c48523f7118a92204c090de37a957bb053bd5841c7bdba09558ba85"
+    }
+  ],
+  "notes": "Read by graflag_runner.load_attributed_graph (libs/graflag_runner/fraud_graphs.py), edges made undirected. Unlabelled nodes stay in the graph and are never scored: a method publishes graflag_runner.evaluated_nodes only. No download URL: obtain it under the publisher's terms and place it here. The pinned file comes from an individual's copy on Kaggle; its counts match the published ones, but no official checksum was found."
+}
